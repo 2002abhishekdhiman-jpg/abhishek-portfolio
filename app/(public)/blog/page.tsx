@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { BlogExplorer } from "@/features/blog/blog-explorer";
 import { PageHeader } from "@/features/shared/page-header";
 import { portfolioService } from "@/services";
@@ -38,11 +39,13 @@ async function BlogContent() {
 
   if (posts.length === 0) {
     return (
-      <EmptyState
-        icon={FileText}
-        title="No posts yet"
-        description="New articles will appear here when they are published."
-      />
+      <GlassCard tilt={4}>
+        <EmptyState
+          icon={FileText}
+          title="No posts yet"
+          description="New articles will appear here when they are published."
+        />
+      </GlassCard>
     );
   }
 

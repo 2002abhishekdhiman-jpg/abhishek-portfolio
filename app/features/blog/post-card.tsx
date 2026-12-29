@@ -1,7 +1,8 @@
 import { ArrowUpRight, Clock } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import type { BlogPost } from "@/types/portfolio";
 import { formatDate, getReadingTime } from "@/utils/format";
 import { cn } from "@/lib/utils";
@@ -15,11 +16,10 @@ export function PostCard({ post, className }: PostCardProps) {
   const readingTime = getReadingTime(post.content);
 
   return (
-    <Card
-      className={cn(
-        "group flex h-full flex-col transition-colors hover:border-foreground/20",
-        className,
-      )}
+    <GlassCard
+      className={cn("group", className)}
+      contentClassName="flex h-full flex-col"
+      tilt={6}
     >
       <CardHeader className="flex-1 gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -66,6 +66,6 @@ export function PostCard({ post, className }: PostCardProps) {
           </Link>
         </div>
       </CardContent>
-    </Card>
+    </GlassCard>
   );
 }

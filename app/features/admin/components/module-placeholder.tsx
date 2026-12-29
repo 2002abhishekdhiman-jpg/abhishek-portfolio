@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 
 export function AdminModulePlaceholder({
   icon: Icon,
@@ -11,7 +11,7 @@ export function AdminModulePlaceholder({
   note?: string;
 }) {
   return (
-    <Card className="flex flex-col items-center justify-center gap-3 border-dashed px-6 py-14 text-center">
+            <GlassCard contentClassName="flex flex-col items-center justify-center gap-3 border-dashed px-6 py-14 text-center" tilt={4}>
       <span className="flex size-11 items-center justify-center rounded-full border border-border bg-secondary/60 text-accent">
         <Icon aria-hidden="true" className="size-5" />
       </span>
@@ -25,6 +25,6 @@ export function AdminModulePlaceholder({
           {note}
         </p>
       ) : null}
-    </Card>
+    </GlassCard>
   );
 }

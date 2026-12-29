@@ -2,6 +2,7 @@ import { ArrowUpRight, Database, Layers, Server } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Profile } from "@/types/portfolio";
 
@@ -44,11 +45,11 @@ export function AboutPreview({ profile }: { profile: Profile }) {
           </Button>
         </div>
 
-        <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
+        <div className="flex flex-col gap-4">
           {focusAreas.map((area) => {
             const Icon = area.icon;
             return (
-              <li key={area.title} className="flex gap-4 p-6">
+              <GlassCard key={area.title} contentClassName="flex gap-4 p-6" tilt={4}>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-accent">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
@@ -58,10 +59,10 @@ export function AboutPreview({ profile }: { profile: Profile }) {
                   </h3>
                   <p className="type-small text-muted-foreground">{area.text}</p>
                 </div>
-              </li>
+              </GlassCard>
             );
           })}
-        </ul>
+        </div>
       </Container>
     </section>
   );

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { SampleNotice } from "@/features/shared/sample-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -41,15 +42,17 @@ export function SkillsOverview({
         ) : null}
 
         {categories.length === 0 ? (
-          <EmptyState
-            icon={Wrench}
-            title="No skills added yet"
-            description="Skills will appear here once they are added."
-          />
+          <GlassCard tilt={4}>
+            <EmptyState
+              icon={Wrench}
+              title="No skills added yet"
+              description="Skills will appear here once they are added."
+            />
+          </GlassCard>
         ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
-            <Card key={category.id}>
+            <GlassCard key={category.id} tilt={6}>
               <CardHeader className="pb-3">
                 <CardTitle>{category.title}</CardTitle>
               </CardHeader>
@@ -69,7 +72,7 @@ export function SkillsOverview({
                   ) : null}
                 </ul>
               </CardContent>
-            </Card>
+            </GlassCard>
           ))}
         </div>
         )}

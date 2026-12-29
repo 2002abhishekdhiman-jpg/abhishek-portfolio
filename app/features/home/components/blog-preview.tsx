@@ -5,6 +5,7 @@ import { SampleNotice } from "@/features/shared/sample-notice";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { BlogPost } from "@/types/portfolio";
 
@@ -42,11 +43,13 @@ export function BlogPreview({ posts }: { posts: BlogPost[] }) {
             ))}
           </div>
         ) : (
-          <EmptyState
-            icon={FileText}
-            title="No posts yet"
-            description="New articles will appear here when they are published."
-          />
+          <GlassCard tilt={4}>
+            <EmptyState
+              icon={FileText}
+              title="No posts yet"
+              description="New articles will appear here when they are published."
+            />
+          </GlassCard>
         )}
       </Container>
     </section>

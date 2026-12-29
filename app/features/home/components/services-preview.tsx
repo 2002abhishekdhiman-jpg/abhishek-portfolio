@@ -4,6 +4,7 @@ import { ServiceIcon } from "@/features/services/service-icon";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Service } from "@/types/portfolio";
 
@@ -26,17 +27,20 @@ export function ServicesPreview({ services }: { services: Service[] }) {
         />
 
         {services.length === 0 ? (
-          <EmptyState
-            icon={Wrench}
-            title="Services are coming soon"
-            description="Service details will appear here once they are added."
-          />
+          <GlassCard tilt={4}>
+            <EmptyState
+              icon={Wrench}
+              title="Services are coming soon"
+              description="Service details will appear here once they are added."
+            />
+          </GlassCard>
         ) : (
         <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {services.slice(0, 3).map((service) => (
-            <article
+            <GlassCard
               key={service.slug}
-              className="flex flex-col gap-4 bg-surface p-6 lg:p-8"
+              contentClassName="flex flex-col gap-4 p-6 lg:p-8"
+              tilt={4}
             >
               <span className="flex size-10 items-center justify-center rounded-lg border border-border bg-secondary text-accent">
                 <ServiceIcon name={service.icon} className="size-5" />
@@ -54,7 +58,7 @@ export function ServicesPreview({ services }: { services: Service[] }) {
                 Learn more
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
-            </article>
+            </GlassCard>
           ))}
         </div>
         )}

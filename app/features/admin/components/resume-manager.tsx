@@ -9,7 +9,7 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { CheckboxField, Field } from "@/components/admin/form-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -284,7 +284,7 @@ export function ResumeManager() {
       />
 
       {uploading ? (
-        <Card className="mb-6 p-4">
+        <GlassCard className="mb-6" contentClassName="p-4" tilt={4}>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-foreground">Uploading resume…</span>
@@ -294,7 +294,7 @@ export function ResumeManager() {
               <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${progress}%` }} />
             </div>
           </div>
-        </Card>
+        </GlassCard>
       ) : null}
 
       {loading ? (
@@ -315,7 +315,7 @@ export function ResumeManager() {
       ) : (
         <div className="flex flex-col gap-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Card className="p-6">
+            <GlassCard contentClassName="p-6" tilt={4}>
               <h2 className="type-subsection-title mb-4 text-foreground">Current resume</h2>
               {doc.fileUrl ? (
                 <div className="flex flex-col gap-4">
@@ -352,9 +352,9 @@ export function ResumeManager() {
                   No resume uploaded yet. Use the upload button to add a PDF.
                 </p>
               )}
-            </Card>
+            </GlassCard>
 
-            <Card className="p-6">
+            <GlassCard contentClassName="p-6" tilt={4}>
               <h2 className="type-subsection-title mb-4 text-foreground">Resume settings</h2>
               <form onSubmit={handleSaveMeta} className="flex flex-col gap-4">
                 <CheckboxField
@@ -381,7 +381,7 @@ export function ResumeManager() {
                   </Button>
                 </div>
               </form>
-            </Card>
+            </GlassCard>
           </div>
 
           <div className="flex flex-col gap-3">

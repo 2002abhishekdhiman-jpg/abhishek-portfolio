@@ -6,6 +6,7 @@ import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { ExperienceTimeline } from "@/features/experience/timeline";
 import { PageHeader } from "@/features/shared/page-header";
 import { portfolioService } from "@/services";
@@ -20,16 +21,18 @@ async function ExperienceContent() {
 
   if (experience.length === 0) {
     return (
-      <EmptyState
-        icon={Briefcase}
-        title="Experience details coming soon"
-        description="Verified work experience has not been added yet. Details will appear here once they are supplied."
-        action={
-          <Button asChild variant="outline">
-            <Link href="/contact">Get in touch</Link>
-          </Button>
-        }
-      />
+      <GlassCard tilt={4}>
+        <EmptyState
+          icon={Briefcase}
+          title="Experience details coming soon"
+          description="Verified work experience has not been added yet. Details will appear here once they are supplied."
+          action={
+            <Button asChild variant="outline">
+              <Link href="/contact">Get in touch</Link>
+            </Button>
+          }
+        />
+      </GlassCard>
     );
   }
 

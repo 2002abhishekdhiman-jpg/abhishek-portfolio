@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FeaturedProject } from "@/features/projects/featured-project";
 import { ProjectsExplorer } from "@/features/projects/projects-explorer";
@@ -22,11 +23,13 @@ async function ProjectsContent() {
 
   if (projects.length === 0) {
     return (
-      <EmptyState
-        icon={FolderGit2}
-        title="No projects yet"
-        description="Projects will appear here once they are added from the dashboard."
-      />
+      <GlassCard tilt={4}>
+        <EmptyState
+          icon={FolderGit2}
+          title="No projects yet"
+          description="Projects will appear here once they are added from the dashboard."
+        />
+      </GlassCard>
     );
   }
 

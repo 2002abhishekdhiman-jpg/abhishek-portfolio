@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/features/shared/page-header";
@@ -30,7 +31,7 @@ async function ResumeContent() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
       {downloadAvailable && resume.fileUrl ? (
-        <Card className="flex flex-col justify-between gap-6 p-6 sm:p-8">
+        <GlassCard contentClassName="flex flex-col justify-between gap-6 p-6 sm:p-8" tilt={6}>
           <div className="flex flex-col gap-3">
             <span className="flex size-11 items-center justify-center rounded-lg border border-border bg-secondary text-accent">
               <FileText aria-hidden="true" className="size-5" />
@@ -55,7 +56,7 @@ async function ResumeContent() {
               </a>
             </Button>
           </div>
-        </Card>
+        </GlassCard>
       ) : (
         <EmptyState
           icon={FileText}
@@ -69,7 +70,7 @@ async function ResumeContent() {
         />
       )}
 
-      <Card>
+      <GlassCard tilt={6}>
         <CardHeader>
           <CardTitle>What the resume includes</CardTitle>
         </CardHeader>
@@ -86,7 +87,7 @@ async function ResumeContent() {
             ))}
           </ul>
         </CardContent>
-      </Card>
+      </GlassCard>
     </div>
   );
 }

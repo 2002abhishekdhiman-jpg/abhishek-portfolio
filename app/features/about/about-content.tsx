@@ -1,7 +1,8 @@
 import { ArrowUpRight, Compass, Rocket, Sparkles, Target } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { portfolioService } from "@/services";
 
@@ -88,7 +89,7 @@ export async function AboutContent() {
           {blocks.map((block) => {
             const Icon = block.icon;
             return (
-              <Card key={block.id} id={block.id} className="scroll-mt-24">
+              <GlassCard key={block.id} id={block.id} className="scroll-mt-24" tilt={6}>
                 <CardHeader>
                   <span className="flex size-10 items-center justify-center rounded-lg border border-border bg-secondary text-accent">
                     <Icon aria-hidden="true" className="size-5" />
@@ -99,13 +100,13 @@ export async function AboutContent() {
                 <CardContent>
                   <p className="type-body text-muted-foreground">{block.text}</p>
                 </CardContent>
-              </Card>
+              </GlassCard>
             );
           })}
         </div>
       </section>
 
-      <section className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
+      <GlassCard contentClassName="flex flex-col gap-5 p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10" tilt={6}>
         <div className="flex max-w-xl flex-col gap-2">
           <h2 className="type-section-title text-foreground">
             Technical interests
@@ -117,7 +118,7 @@ export async function AboutContent() {
         <Button asChild variant="outline" className="shrink-0">
           <Link href="/skills">Explore my toolkit</Link>
         </Button>
-      </section>
+      </GlassCard>
     </div>
   );
 }

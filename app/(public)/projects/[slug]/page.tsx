@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/features/projects/project-gallery";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
 import { Separator } from "@/components/ui/separator";
 import { ApiClientError } from "@/lib/api-client";
@@ -145,7 +146,7 @@ export default async function ProjectDetailPage({
         </div>
 
         <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-          <Card>
+          <GlassCard tilt={6}>
             <CardHeader>
               <CardTitle>Project details</CardTitle>
             </CardHeader>
@@ -212,7 +213,7 @@ export default async function ProjectDetailPage({
                 )}
               </div>
             </CardContent>
-          </Card>
+          </GlassCard>
         </aside>
       </Container>
     </>

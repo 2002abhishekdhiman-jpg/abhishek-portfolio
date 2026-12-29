@@ -5,6 +5,7 @@ import { SampleNotice } from "@/features/shared/sample-notice";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Project } from "@/types/portfolio";
 
@@ -42,11 +43,13 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
             ))}
           </div>
         ) : (
-          <EmptyState
-            icon={ArrowUpRight}
-            title="Projects are coming soon"
-            description="Project details will appear here once they are added."
-          />
+          <GlassCard tilt={4}>
+            <EmptyState
+              icon={ArrowUpRight}
+              title="Projects are coming soon"
+              description="Project details will appear here once they are added."
+            />
+          </GlassCard>
         )}
       </Container>
     </section>

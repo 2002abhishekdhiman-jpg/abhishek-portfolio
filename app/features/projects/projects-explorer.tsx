@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, SearchX } from "lucide-react";
+import { GlassCard } from "@/components/ui/glass-card";
 import { useMemo, useState } from "react";
 import { ProjectCard } from "./project-card";
 import { Button } from "@/components/ui/button";
@@ -140,22 +141,24 @@ export function ProjectsExplorer({ projects }: ProjectExplorerProps) {
           ))}
         </div>
       ) : (
-        <EmptyState
-          icon={SearchX}
-          title={projects.length === 0 ? "No projects yet" : "No projects match your filters"}
-          description={
-            projects.length === 0
-              ? "Projects will appear here once they are added."
-              : "Try a different search term or clear the filters to see every project."
-          }
-          action={
-            projects.length > 0 && hasFilters ? (
-              <Button variant="outline" onClick={clearFilters}>
-                Clear filters
-              </Button>
-            ) : undefined
-          }
-        />
+        <GlassCard tilt={4}>
+          <EmptyState
+            icon={SearchX}
+            title={projects.length === 0 ? "No projects yet" : "No projects match your filters"}
+            description={
+              projects.length === 0
+                ? "Projects will appear here once they are added."
+                : "Try a different search term or clear the filters to see every project."
+            }
+            action={
+              projects.length > 0 && hasFilters ? (
+                <Button variant="outline" onClick={clearFilters}>
+                  Clear filters
+                </Button>
+              ) : undefined
+            }
+          />
+        </GlassCard>
       )}
     </div>
   );

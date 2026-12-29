@@ -7,7 +7,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { Field } from "@/components/admin/form-field";
 import { ImageUploader } from "@/components/admin/image-uploader";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -219,7 +219,7 @@ export function ProfileManager() {
         />
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <h2 className="type-subsection-title mb-5 text-foreground">Basic information</h2>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field label="Name" htmlFor="profile-name" required error={fieldError.name}>
@@ -295,9 +295,9 @@ export function ProfileManager() {
                 </Field>
               </div>
             </div>
-          </Card>
+          </GlassCard>
 
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <h2 className="type-subsection-title mb-5 text-foreground">Profile image</h2>
             <div className="max-w-sm">
               <ImageUploader
@@ -305,9 +305,9 @@ export function ProfileManager() {
                 onChange={(url) => update("profileImage", url)}
               />
             </div>
-          </Card>
+          </GlassCard>
 
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <div className="mb-5 flex items-center justify-between gap-3">
               <h2 className="type-subsection-title text-foreground">Social links</h2>
               <Button
@@ -377,9 +377,9 @@ export function ProfileManager() {
                 ))}
               </ul>
             )}
-          </Card>
+          </GlassCard>
 
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <h2 className="type-subsection-title mb-5 text-foreground">About section</h2>
             <div className="grid grid-cols-1 gap-5">
               {(
@@ -408,7 +408,7 @@ export function ProfileManager() {
                 </Field>
               ))}
             </div>
-          </Card>
+          </GlassCard>
 
           <div className="sticky bottom-4 z-10 flex justify-end">
             <Button type="submit" variant="accent" disabled={saving}>

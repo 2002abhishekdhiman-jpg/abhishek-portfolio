@@ -6,6 +6,7 @@ import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { ContactCtaSection } from "@/features/home/components/contact-cta-section";
 import { ServiceIcon } from "@/features/services/service-icon";
 import { PageHeader } from "@/features/shared/page-header";
@@ -22,21 +23,25 @@ async function ServicesContent() {
 
   if (services.length === 0) {
     return (
-      <EmptyState
-        icon={Wrench}
-        title="Services are coming soon"
-        description="Service details will appear here once they are added."
-      />
+      <GlassCard tilt={4}>
+        <EmptyState
+          icon={Wrench}
+          title="Services are coming soon"
+          description="Service details will appear here once they are added."
+        />
+      </GlassCard>
     );
   }
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map((service, index) => (
-        <article
+        <GlassCard
           key={service.slug}
           id={service.slug}
-          className="flex scroll-mt-24 flex-col gap-5 rounded-xl border border-border bg-surface p-6 lg:p-8"
+          className="scroll-mt-24"
+          contentClassName="flex flex-col gap-5 p-6 lg:p-8"
+          tilt={4}
         >
           <div className="flex items-start justify-between gap-4">
             <span className="flex size-11 items-center justify-center rounded-lg border border-border bg-secondary text-accent">
@@ -76,7 +81,7 @@ async function ServicesContent() {
               <Link href="/contact">Discuss this service</Link>
             </Button>
           </div>
-        </article>
+        </GlassCard>
       ))}
     </div>
   );

@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import {
-  Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/portfolio";
 
@@ -23,11 +23,10 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
   const extraTech = project.technologies.length - visibleTech.length;
 
   return (
-    <Card
-      className={cn(
-        "group flex h-full flex-col overflow-hidden transition-colors hover:border-foreground/20",
-        className,
-      )}
+    <GlassCard
+      className={cn("group", className)}
+      contentClassName="flex h-full flex-col"
+      tilt={6}
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -106,6 +105,6 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
       </CardFooter>
-    </Card>
+    </GlassCard>
   );
 }

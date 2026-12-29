@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { ContactForm } from "@/features/contact/contact-form";
 import { PageHeader } from "@/features/shared/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
@@ -50,7 +51,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <Card>
+          <GlassCard tilt={6}>
             <CardHeader>
               <CardTitle>What I can help with</CardTitle>
             </CardHeader>
@@ -74,7 +75,7 @@ export default function ContactPage() {
                 );
               })}
             </CardContent>
-          </Card>
+          </GlassCard>
         </div>
 
         <ContactForm />

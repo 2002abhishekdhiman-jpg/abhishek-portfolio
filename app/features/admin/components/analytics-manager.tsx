@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { AdminDataTable, type DataTableColumn } from "@/components/admin/admin-data-table";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Input } from "@/components/ui/input";
 import { buildListUrl, formatDateTime } from "@/features/admin/lib/list-query";
 import { useAdminList } from "@/features/admin/hooks/use-admin-list";
@@ -77,7 +77,7 @@ function ActivityLogSection() {
   ];
 
   return (
-    <Card className="p-5">
+    <GlassCard contentClassName="p-5" tilt={4}>
       <div className="mb-4 flex items-center gap-2">
         <Activity aria-hidden="true" className="size-4 text-accent" />
         <h2 className="type-subsection-title text-foreground">Admin activity log</h2>
@@ -95,7 +95,7 @@ function ActivityLogSection() {
         onPageChange={setPage}
         caption="Admin activity log"
       />
-    </Card>
+    </GlassCard>
   );
 }
 
@@ -168,7 +168,7 @@ export function AnalyticsManager() {
       />
 
       <div className="flex flex-col gap-6">
-        <Card className="p-5">
+        <GlassCard contentClassName="p-5" tilt={4}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <BarChart3 aria-hidden="true" className="size-4 text-accent" />
@@ -222,12 +222,12 @@ export function AnalyticsManager() {
             onPageChange={setPage}
             caption="Portfolio traffic events"
           />
-        </Card>
+        </GlassCard>
 
         {isAdmin ? (
           <ActivityLogSection />
         ) : (
-          <Card className="p-5">
+          <GlassCard contentClassName="p-5" tilt={4}>
             <div className="mb-2 flex items-center gap-2">
               <Activity aria-hidden="true" className="size-4 text-accent" />
               <h2 className="type-subsection-title text-foreground">Admin activity log</h2>
@@ -235,7 +235,7 @@ export function AnalyticsManager() {
             <p className="type-small text-muted-foreground">
               Activity logs are available to admin accounts only.
             </p>
-          </Card>
+          </GlassCard>
         )}
       </div>
     </>

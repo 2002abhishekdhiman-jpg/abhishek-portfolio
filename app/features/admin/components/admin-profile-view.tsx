@@ -4,7 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { useAuth } from "@/providers/auth-provider";
 
 export function AdminProfileView() {
@@ -27,7 +27,7 @@ export function AdminProfileView() {
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card className="flex flex-col items-center gap-3 p-6 text-center">
+        <GlassCard contentClassName="flex flex-col items-center gap-3 p-6 text-center" tilt={4}>
           <Avatar name={user.name} size="xl" />
           <div className="flex flex-col gap-1">
             <p className="text-lg font-semibold tracking-tight text-foreground">
@@ -39,9 +39,9 @@ export function AdminProfileView() {
             <ShieldCheck aria-hidden="true" className="size-3.5" />
             {user.role === "admin" ? "Admin" : "Editor"}
           </Badge>
-        </Card>
+        </GlassCard>
 
-        <Card className="p-6 lg:col-span-2">
+        <GlassCard className="lg:col-span-2" contentClassName="p-6" tilt={4}>
           <h2 className="type-subsection-title text-foreground">
             Account details
           </h2>
@@ -71,7 +71,7 @@ export function AdminProfileView() {
             Profile editing and password changes will be added with account
             management.
           </p>
-        </Card>
+        </GlassCard>
       </div>
     </>
   );

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Bot, Loader2, MessageCircle, Send, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Input } from "@/components/ui/input";
 import { getApiBaseUrl } from "@/lib/api-client";
 
@@ -163,7 +163,7 @@ export function AskAbhishek() {
       {/* Chat panel */}
       {isOpen && (
         <div className="fixed bottom-6 right-6 z-50 w-full max-w-md">
-          <Card className="flex flex-col h-[600px] max-h-[80vh] shadow-2xl">
+          <GlassCard className="h-[600px] max-h-[80vh]" contentClassName="flex flex-col" tilt={4}>
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div className="flex items-center gap-2">
@@ -276,7 +276,7 @@ export function AskAbhishek() {
                 </Button>
               </div>
             </form>
-          </Card>
+          </GlassCard>
         </div>
       )}
     </>

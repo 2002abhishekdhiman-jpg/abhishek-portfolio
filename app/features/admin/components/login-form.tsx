@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -95,7 +96,7 @@ export function AdminLoginForm() {
           </span>
         </div>
 
-        <Card className="rounded-2xl bg-surface-elevated shadow-lg">
+        <GlassCard tilt={4}>
           <CardHeader className="gap-2 p-7 pb-4">
             <p className="type-label text-accent">Secure access</p>
             <CardTitle className="text-2xl">Admin sign in</CardTitle>
@@ -219,7 +220,7 @@ export function AdminLoginForm() {
               </Link>
             </p>
           </CardContent>
-        </Card>
+        </GlassCard>
       </div>
     </div>
   );

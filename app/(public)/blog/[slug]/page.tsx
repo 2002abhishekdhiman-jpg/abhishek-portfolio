@@ -6,7 +6,8 @@ import { PostCard } from "@/features/blog/post-card";
 import { PostContent } from "@/features/blog/post-content";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { portfolioService } from "@/services";
@@ -150,7 +151,7 @@ export default async function BlogPostPage({
           </article>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-            <Card>
+            <GlassCard tilt={6}>
               <CardHeader>
                 <CardTitle>About the author</CardTitle>
               </CardHeader>
@@ -176,7 +177,7 @@ export default async function BlogPostPage({
                   More about {profile.name.split(" ")[0]}
                 </Link>
               </CardContent>
-            </Card>
+            </GlassCard>
           </aside>
         </div>
 

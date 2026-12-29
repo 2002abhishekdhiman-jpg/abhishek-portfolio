@@ -7,7 +7,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { CheckboxField, Field } from "@/components/admin/form-field";
 import { TagInput } from "@/components/admin/tag-input";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -236,7 +236,7 @@ export function SettingsManager() {
         />
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <h2 className="type-subsection-title mb-5 text-foreground">Website and SEO defaults</h2>
             <div className="grid grid-cols-1 gap-5">
               <Field label="Website title" htmlFor="settings-title">
@@ -266,9 +266,9 @@ export function SettingsManager() {
                 />
               </Field>
             </div>
-          </Card>
+          </GlassCard>
 
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <h2 className="type-subsection-title mb-5 text-foreground">Contact information</h2>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field label="Contact email" htmlFor="settings-email" error={emailError}>
@@ -313,9 +313,9 @@ export function SettingsManager() {
                 </select>
               </Field>
             </div>
-          </Card>
+          </GlassCard>
 
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <div className="mb-5 flex items-center justify-between gap-3">
               <h2 className="type-subsection-title text-foreground">Social links</h2>
               <Button
@@ -391,9 +391,9 @@ export function SettingsManager() {
                 ))}
               </ul>
             )}
-          </Card>
+          </GlassCard>
 
-          <Card className="p-6">
+          <GlassCard contentClassName="p-6" tilt={4}>
             <h2 className="type-subsection-title mb-2 text-foreground">Public display preferences</h2>
             <p className="type-small mb-5 text-muted-foreground">
               Choose which sections visitors should see on the public website.
@@ -429,7 +429,7 @@ export function SettingsManager() {
                 disabled={saving}
               />
             </div>
-          </Card>
+          </GlassCard>
 
           <div className="sticky bottom-4 z-10 flex justify-end">
             <Button type="submit" variant="accent" disabled={saving}>

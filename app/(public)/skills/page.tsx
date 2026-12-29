@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { GlassCard } from "@/components/ui/glass-card";
 import { SkillsGrid } from "@/features/skills/skills-grid";
 import { PageHeader } from "@/features/shared/page-header";
 import { portfolioService } from "@/services";
@@ -19,11 +20,13 @@ async function SkillsContent() {
 
   if (categories.length === 0) {
     return (
-      <EmptyState
-        icon={Wrench}
-        title="No skills added yet"
-        description="Skills will appear here once they are added from the dashboard."
-      />
+      <GlassCard tilt={4}>
+        <EmptyState
+          icon={Wrench}
+          title="No skills added yet"
+          description="Skills will appear here once they are added from the dashboard."
+        />
+      </GlassCard>
     );
   }
 

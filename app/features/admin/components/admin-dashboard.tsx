@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -269,7 +269,7 @@ export function AdminDashboard() {
             {stats.map((stat) => {
               const Icon = stat.icon;
               return (
-                <Card key={stat.label} className="p-5">
+                <GlassCard key={stat.label} contentClassName="p-5" tilt={4}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex flex-col gap-1">
                       <p className="type-label text-muted-foreground">
@@ -290,13 +290,13 @@ export function AdminDashboard() {
                   <p className="type-small mt-3 text-muted-foreground">
                     {stat.hint}
                   </p>
-                </Card>
+                </GlassCard>
               );
             })}
           </div>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-            <Card className="flex flex-col">
+            <GlassCard contentClassName="flex flex-col" tilt={4}>
               <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
                 <div className="flex items-center gap-2">
                   <Inbox aria-hidden="true" className="size-4 text-accent" />
@@ -323,11 +323,13 @@ export function AdminDashboard() {
                     Recent messages are available to admin accounts only.
                   </p>
                 ) : state.recentMessages.length === 0 ? (
-                  <EmptyState
-                    icon={Inbox}
-                    title="No messages yet"
-                    description="New contact form submissions will appear here."
-                  />
+                  <GlassCard tilt={4}>
+                    <EmptyState
+                      icon={Inbox}
+                      title="No messages yet"
+                      description="New contact form submissions will appear here."
+                    />
+                  </GlassCard>
                 ) : (
                   <ul className="flex flex-col divide-y divide-border">
                     {state.recentMessages.map((message) => (
@@ -361,9 +363,9 @@ export function AdminDashboard() {
                   </ul>
                 )}
               </div>
-            </Card>
+            </GlassCard>
 
-            <Card className="flex flex-col">
+            <GlassCard contentClassName="flex flex-col" tilt={4}>
               <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
                 <div className="flex items-center gap-2">
                   <Activity aria-hidden="true" className="size-4 text-accent" />
@@ -390,11 +392,13 @@ export function AdminDashboard() {
                     Recent activity logs are available to admin accounts only.
                   </p>
                 ) : state.recentActivity.length === 0 ? (
-                  <EmptyState
-                    icon={Activity}
-                    title="No activity recorded yet"
-                    description="Sign-ins and content changes will be listed here."
-                  />
+                  <GlassCard tilt={4}>
+                    <EmptyState
+                      icon={Activity}
+                      title="No activity recorded yet"
+                      description="Sign-ins and content changes will be listed here."
+                    />
+                  </GlassCard>
                 ) : (
                   <ul className="flex flex-col divide-y divide-border">
                     {state.recentActivity.map((item) => (
@@ -418,10 +422,10 @@ export function AdminDashboard() {
                   </ul>
                 )}
               </div>
-            </Card>
+            </GlassCard>
           </div>
 
-          <Card>
+          <GlassCard tilt={4}>
             <div className="flex items-center gap-2 border-b border-border px-5 py-4">
               <BarChart3 aria-hidden="true" className="size-4 text-accent" />
               <h2 className="type-subsection-title text-foreground">
@@ -439,11 +443,13 @@ export function AdminDashboard() {
                   Traffic data is not available right now.
                 </p>
               ) : state.trafficEvents === 0 ? (
-                <EmptyState
-                  icon={BarChart3}
-                  title="No traffic data yet"
-                  description="Page view events recorded by the analytics endpoint will appear here."
-                />
+                <GlassCard tilt={4}>
+                  <EmptyState
+                    icon={BarChart3}
+                    title="No traffic data yet"
+                    description="Page view events recorded by the analytics endpoint will appear here."
+                  />
+                </GlassCard>
               ) : (
                 <div className="flex flex-col gap-2">
                   <p className="text-3xl font-semibold tracking-tight text-foreground">
@@ -456,7 +462,7 @@ export function AdminDashboard() {
                 </div>
               )}
             </div>
-          </Card>
+          </GlassCard>
         </div>
       )}
     </>

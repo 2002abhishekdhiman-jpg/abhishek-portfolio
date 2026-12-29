@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, SearchX } from "lucide-react";
+import { GlassCard } from "@/components/ui/glass-card";
 import { useMemo, useState } from "react";
 import { PostCard } from "./post-card";
 import { Button } from "@/components/ui/button";
@@ -127,22 +128,24 @@ export function BlogExplorer({ posts }: { posts: BlogPost[] }) {
           ))}
         </div>
       ) : (
-        <EmptyState
-          icon={SearchX}
-          title={posts.length === 0 ? "No posts yet" : "No posts match your filters"}
-          description={
-            posts.length === 0
-              ? "New articles will appear here when they are published."
-              : "Try a different search term or clear the filters to see every post."
-          }
-          action={
-            posts.length > 0 && hasFilters ? (
-              <Button variant="outline" onClick={clearFilters}>
-                Clear filters
-              </Button>
-            ) : undefined
-          }
-        />
+        <GlassCard tilt={4}>
+          <EmptyState
+            icon={SearchX}
+            title={posts.length === 0 ? "No posts yet" : "No posts match your filters"}
+            description={
+              posts.length === 0
+                ? "New articles will appear here when they are published."
+                : "Try a different search term or clear the filters to see every post."
+            }
+            action={
+              posts.length > 0 && hasFilters ? (
+                <Button variant="outline" onClick={clearFilters}>
+                  Clear filters
+                </Button>
+              ) : undefined
+            }
+          />
+        </GlassCard>
       )}
     </div>
   );

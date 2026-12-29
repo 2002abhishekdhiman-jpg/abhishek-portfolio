@@ -5,7 +5,7 @@ import { Sparkles } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
@@ -133,7 +133,7 @@ export default function AdminAiStudioPage() {
 
       <div className="py-6">
         {/* Provider Configuration Card */}
-        <Card className="mb-6">
+        <GlassCard className="mb-6" tilt={4}>
           <div className="p-5">
             <h2 className="type-subsection-title text-foreground mb-4">
               Provider Configuration
@@ -143,11 +143,13 @@ export default function AdminAiStudioPage() {
               <p className="type-small text-muted-foreground">Loading provider status...</p>
             ) : providerStatus === "not-configured" ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-                <EmptyState
-                  icon={Sparkles}
-                  title="AI provider not configured"
-                  description="Set up an AI provider to enable the Ask Abhishek chatbot."
-                />
+                <GlassCard tilt={4}>
+                  <EmptyState
+                    icon={Sparkles}
+                    title="AI provider not configured"
+                    description="Set up an AI provider to enable the Ask Abhishek chatbot."
+                  />
+                </GlassCard>
                 <div className="flex items-center justify-center mt-4">
                   <Select>
                     <SelectTrigger>
@@ -238,10 +240,10 @@ export default function AdminAiStudioPage() {
               />
             )}
           </div>
-        </Card>
+        </GlassCard>
 
         {/* Chatbot Testing Card */}
-        <Card>
+        <GlassCard tilt={4}>
           <div className="p-5">
             <h2 className="type-subsection-title text-foreground mb-4">
               Test Chatbot
@@ -293,10 +295,10 @@ export default function AdminAiStudioPage() {
               </div>
             )}
           </div>
-        </Card>
+        </GlassCard>
 
         {/* Retrieval Preview Card */}
-        <Card>
+        <GlassCard tilt={4}>
           <div className="p-5">
             <h2 className="type-subsection-title text-foreground mb-4">
               Knowledge Retrieval
@@ -344,10 +346,10 @@ export default function AdminAiStudioPage() {
               </p>
             )}
           </div>
-        </Card>
+        </GlassCard>
 
         {/* AI Instructions Card */}
-        <Card>
+        <GlassCard tilt={4}>
           <div className="p-5">
             <h2 className="type-subsection-title text-foreground mb-4">
               AI Instructions
@@ -372,7 +374,7 @@ export default function AdminAiStudioPage() {
               questions only. Never reveal private admin information or invent experience.
             </p>
           </div>
-        </Card>
+        </GlassCard>
       </div>
     </>
   );

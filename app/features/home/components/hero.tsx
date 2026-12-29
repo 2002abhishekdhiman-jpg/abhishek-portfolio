@@ -5,6 +5,7 @@ import { SocialLinks } from "@/features/shared/social-links";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { GlassCard } from "@/components/ui/glass-card";
 import type { Profile } from "@/types/portfolio";
 
 export function Hero({ profile }: { profile: Profile }) {
@@ -59,7 +60,7 @@ export function Hero({ profile }: { profile: Profile }) {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm lg:justify-self-end">
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <GlassCard contentClassName="overflow-hidden" tilt={4}>
             <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
               <span aria-hidden="true" className="size-2.5 rounded-full bg-destructive/70" />
               <span aria-hidden="true" className="size-2.5 rounded-full bg-warning/70" />
@@ -103,14 +104,14 @@ export function Hero({ profile }: { profile: Profile }) {
                 </div>
               </div>
             </div>
-          </div>
+          </GlassCard>
 
-          <div className="absolute -bottom-4 -right-3 hidden rounded-lg border border-border bg-surface-elevated px-3 py-2 shadow-lg sm:block">
+          <GlassCard className="absolute -bottom-4 -right-3 hidden sm:block" contentClassName="px-3 py-2" tilt={4}>
             <span className="type-label flex items-center gap-2 text-foreground">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
               Frontend + Backend
             </span>
-          </div>
+          </GlassCard>
         </div>
       </Container>
     </div>

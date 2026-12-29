@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/ui/glass-card";
 import type { SkillCategory } from "@/types/portfolio";
 
 export function SkillsGrid({
@@ -10,7 +11,7 @@ export function SkillsGrid({
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {categories.map((category, index) => (
-        <Card key={category.id} className="flex h-full flex-col">
+        <GlassCard key={category.id} contentClassName="flex h-full flex-col" tilt={6}>
           <CardHeader className="flex-1">
             <div className="flex items-start justify-between gap-3">
               <span className="type-label text-accent">
@@ -34,7 +35,7 @@ export function SkillsGrid({
               ))}
             </ul>
           </CardContent>
-        </Card>
+        </GlassCard>
       ))}
     </div>
   );

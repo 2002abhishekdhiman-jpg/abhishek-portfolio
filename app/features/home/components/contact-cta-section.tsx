@@ -2,12 +2,16 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { GlassCard } from "@/components/ui/glass-card";
 
 export function ContactCtaSection() {
   return (
     <section className="border-t border-border py-20 lg:py-24">
       <Container>
-        <div className="flex flex-col gap-8 rounded-2xl border border-border bg-surface p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-14">
+        <GlassCard
+          contentClassName="flex flex-col gap-8 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-14"
+          tilt={4}
+        >
           <div className="flex max-w-xl flex-col gap-3">
             <p className="type-label flex items-center gap-2 text-accent">
               <span aria-hidden="true" className="h-px w-5 bg-accent" />
@@ -31,7 +35,7 @@ export function ContactCtaSection() {
               <Link href="/services">View services</Link>
             </Button>
           </div>
-        </div>
+        </GlassCard>
       </Container>
     </section>
   );
