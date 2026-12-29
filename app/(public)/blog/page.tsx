@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FileText } from "lucide-react";
 import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
@@ -8,31 +9,27 @@ import { BlogExplorer } from "@/features/blog/blog-explorer";
 import { PageHeader } from "@/features/shared/page-header";
 import { portfolioService } from "@/services";
 
-export const metadata = (async () => {
-  const posts = await portfolioService.getPosts();
-  const firstPost = posts?.[0];
-  return {
+export const metadata: Metadata = {
+  title: "Blog",
+  description:
+    "Articles and notes by Abhishek Dhiman on frontend, backend, and web development.",
+  openGraph: {
     title: "Blog",
     description:
       "Articles and notes by Abhishek Dhiman on frontend, backend, and web development.",
-    openGraph: {
-      title: firstPost ? firstPost.title : "Blog",
-      description: firstPost ? firstPost.excerpt : "Articles and notes by Abhishek Dhiman on frontend, backend, and web development.",
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com"}/placeholder-blog.jpg`,
-          width: 1200,
-          height: 630,
-        }
-      ],
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: firstPost ? firstPost.title : "Blog",
-    },
-  };
-})();
+    images: [
+      {
+        url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com"}/placeholder-blog.jpg`,
+        width: 1200,
+        height: 630,
+      }
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog",
+  },
+};
 
 async function BlogContent() {
   const posts = await portfolioService.getPosts();
