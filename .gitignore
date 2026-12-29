@@ -1,41 +1,43 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
-# production
-/build
+# build outputs
+build/
+dist/
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
+# testing
+coverage/
 
-# debug
-npm-debug.log*
+# env files (keep the example file)
+.env
+.env.*
+!.env.example
+
+# logs
+*npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
 
-# vercel
+# local uploads (development fallback when Cloudinary is not configured)
+app/api/uploads/
+
+# misc
+*.pem
 .vercel
-
-# typescript
-*.tsbuildinfo
 next-env.d.ts
