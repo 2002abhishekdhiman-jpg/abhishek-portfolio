@@ -1,36 +1,166 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abhishek Portfolio
 
-## Getting Started
+AI-powered full stack developer portfolio built as an npm workspaces monorepo.
 
-First, run the development server:
+## Project Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Public website: home, about, projects, skills, experience, education, services, blog, contact, resume.
+- Admin dashboard: content CRUD, messages, analytics, AI Studio, settings.
+- Backend: Express + TypeScript + MongoDB (Mongoose).
+- Frontend: Next.js 16 (App Router) + React 19 + Tailwind CSS 4.
+- AI: Ask Abhishek chatbot with retrieval and streaming, provider configurable (OpenAI, Anthropic, Google Gemini).
+
+## Technology Stack
+
+- Node.js 24+, npm 12+
+- Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, GSAP, Radix UI
+- Backend: Express 5, TypeScript, Mongoose 9, Zod, JWT, bcryptjs, multer, helmet, pino
+- Database: MongoDB
+- Storage: Cloudinary (production) or local uploads (development)
+- Testing: Vitest + supertest
+
+## Folder Structure
+
+```
+abhishek-portfolio/
+  app/          Next.js frontend (root) + Express backend
+    api/        API routes (Express) within the Next.js project
+    public/     Static assets
+  packages/
+    shared-types/
+    shared-utils/
+  docs/         Project documentation
+  .env.example
+  package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Prerequisites
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 24+
+- npm 12+
+- MongoDB 7+ (local or Atlas)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Installation
 
-## Learn More
+```bash
+npm install
+cp .env.example .env
+```
 
-To learn more about Next.js, take a look at the following resources:
+Create `app/.env.local` with:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment Setup
 
-## Deploy on Vercel
+Edit `.env` at the repository root. See `.env.example` for all variables.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Required for backend startup:
+- MONGODB_URI
+- JWT_ACCESS_SECRET, JWT_REFRESH_SECRET (32+ chars in production)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Optional:
+- Cloudinary credentials for file storage
+- AI provider credentials for chatbot
+- Email SMTP credentials for contact notifications
+- ADMIN_* for first admin account
+
+## Database Setup
+
+Start MongoDB locally or provide an Atlas URI in MONGODB_URI. The backend connects on startup.
+
+## Local Development
+
+```bash
+# Terminal 1
+npm run dev:api
+
+# Terminal 2
+npm run dev:web
+```
+
+- Web: http://localhost:3000
+- API: http://localhost:5000
+- Health: http://localhost:5000/api/health
+
+## Create First Admin
+
+```bash
+# Set ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME in .env
+npm run create-admin --workspace @abhishek/api
+# Then remove ADMIN_PASSWORD from .env
+```
+
+## Commands
+
+| Script | What it does |
+|---|---|
+| `npm run dev:web` | Start Next.js dev server |
+| `npm run dev:api` | Start Express dev server |
+| `npm run build:web` | Build frontend for production |
+| `npm run build:api` | Build backend for production |
+| `npm run start:web` | Start built frontend |
+| `npm run start:api` | Start built backend |
+| `npm run lint` | Lint frontend |
+| `npm run typecheck` | Type-check all workspaces |
+| `npm run test:api` | Run backend tests |
+
+## Testing
+
+```bash
+npm run test:api
+```
+
+44 tests covering auth, CRUD, and API endpoints.
+
+## Production Build
+
+```bash
+npm run build:api
+npm run build:web
+```
+
+## Deployment Instructions
+
+### Backend
+1. Set NODE_ENV=production and all required env vars.
+2. Ensure MongoDB is reachable.
+3. Set COOKIE_SECURE=true and COOKIE_DOMAIN if needed.
+4. Set CORS_ORIGIN to the frontend URL.
+5. Run `npm run build:api` then `npm run start:api`.
+
+### Frontend
+1. Set NEXT_PUBLIC_API_URL and NEXT_PUBLIC_SITE_URL.
+2. Run `npm run build:web` then `npm run start:web`.
+3. Or deploy to Vercel/Netlify.
+
+### File Storage
+- Production requires Cloudinary credentials.
+- Local uploads are for development only.
+
+### AI Provider
+- Set AI_PROVIDER and the matching API key.
+- Chatbot returns 503 when not configured.
+
+## Documentation
+
+- docs/api.md
+- docs/database.md
+- docs/architecture.md
+- docs/development.md
+
+## Admin Access
+
+Admin area is at `/admin/login`. No public registration. Roles: admin (full), editor (content + analytics events).
+
+## Security Notes
+
+- Auth uses httpOnly cookies (access_token, refresh_token) plus csrf_token cookie.
+- State-changing admin requests require X-CSRF-Token header.
+- No tokens in localStorage.
+- Rate limiting on API, auth, contact, analytics, GitHub.
+- Input validation with Zod; Mongoose validation.
+- Error responses never leak stack traces or secrets."# abhishek-portfolio" 
