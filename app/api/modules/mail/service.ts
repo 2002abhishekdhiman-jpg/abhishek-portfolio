@@ -54,8 +54,17 @@ export async function sendMail({
   subject: string;
   text: string;
 }) {
+  const fromAddress = process.env.EMAIL_USER;
+  const configuredFrom = process.env.EMAIL_FROM?.trim();
+  const from =
+    configuredFrom && configuredFrom.includes("<")
+      ? configuredFrom
+      : configuredFrom && configuredFrom.includes("@")
+        ? configuredFrom
+        : `"${configuredFrom || "Abhishek Dhiman"}" <${fromAddress}>`;
+
   await transporter.sendMail({
-    from: `"${process.env.EMAIL_FROM || "Abhishek Dhiman"} <${process.env.EMAIL_USER}>`,
+    from,
     to,
     subject,
     text,
