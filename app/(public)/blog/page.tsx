@@ -8,6 +8,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { BlogExplorer } from "@/features/blog/blog-explorer";
 import { PageHeader } from "@/features/shared/page-header";
 import { portfolioService } from "@/services";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
       "Articles and notes by Abhishek Dhiman on frontend, backend, and web development.",
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com"}/placeholder-blog.jpg`,
+        url: `${getSiteUrl()}/placeholder-blog.jpg`,
         width: 1200,
         height: 630,
       }

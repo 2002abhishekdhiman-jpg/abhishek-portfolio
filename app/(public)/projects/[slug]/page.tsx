@@ -12,6 +12,7 @@ import { Separator } from "@/components/ui/separator";
 import { ApiClientError } from "@/lib/api-client";
 import { portfolioService } from "@/services";
 import { ProjectStructuredData } from "@/components/structured-data";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({
   params,
@@ -23,7 +24,7 @@ export async function generateMetadata({
     if (!project) {
       return { title: "Project not found" };
     }
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com";
+    const siteUrl = getSiteUrl();
     return {
       title: project.title,
       description: project.summary,

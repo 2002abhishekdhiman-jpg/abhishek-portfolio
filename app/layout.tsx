@@ -4,6 +4,7 @@ import { MotionProvider } from "@/providers/motion-provider";
 import { StarsBackground } from "@/components/ui/stars";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { ToastProvider } from "@/providers/toast-provider";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: "Abhishek Dhiman | Full Stack Developer",
     description:
       "Portfolio of Abhishek Dhiman, a Full Stack Developer building modern web applications.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com",
+    url: getSiteUrl(),
     siteName: "Abhishek Dhiman Portfolio",
     locale: "en_US",
     type: "website",
@@ -38,9 +39,7 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Abhishek Dhiman, a Full Stack Developer building modern web applications.",
   },
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com"
-  ),
+  metadataBase: new URL(getSiteUrl()),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

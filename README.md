@@ -152,10 +152,11 @@ npm run build:web
 
 #### Frontend on Vercel
 - Root Directory: repository root. Framework Preset: Next.js.
-- Env vars: `NEXT_PUBLIC_SITE_URL` (frontend URL) and `BACKEND_URL` (backend URL, no `/api`).
-- Set `NEXT_PUBLIC_API_URL` to `https://<frontend-url>/api-proxy`. The rewrite in `next.config.ts` sends `/api-proxy/*` to `BACKEND_URL/api/*`.
+- Required env var: `BACKEND_URL` (backend URL, no `/api`). It is server-side only, so you can keep it private/sensitive.
+- The rewrite in `next.config.ts` sends `/api-proxy/*` to `BACKEND_URL/api/*`. The browser uses `/api-proxy` automatically on non-localhost domains, so no `NEXT_PUBLIC_*` variable is needed on Vercel.
+- Metadata uses `VERCEL_PROJECT_PRODUCTION_URL` automatically when `NEXT_PUBLIC_SITE_URL` is not set.
 - This keeps auth cookies on the frontend domain (first-party). The admin login, CSRF token, and uploads then work in all browsers, including browsers that block third-party cookies.
-- Redeploy after you change any `NEXT_PUBLIC_*` variable.
+- Redeploy after you change any env variable.
 
 ### File Storage
 - Production requires Cloudinary credentials.

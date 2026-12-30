@@ -13,6 +13,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { portfolioService } from "@/services";
 import { formatDate, getReadingTime } from "@/utils/format";
 import { BlogPostStructuredData } from "@/components/structured-data";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({
   params,
@@ -24,7 +25,7 @@ export async function generateMetadata({
     if (!post) {
       return { title: "Post not found" };
     }
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com";
+    const siteUrl = getSiteUrl();
     return {
       title: post.title,
       description: post.excerpt,
@@ -35,7 +36,7 @@ export async function generateMetadata({
         publishedTime: post.publishedAt,
         images: [
           {
-            url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com"}/placeholder-blog.jpg`,
+            url: `${getSiteUrl()}/placeholder-blog.jpg`,
             width: 1200,
             height: 630,
           }
@@ -87,7 +88,7 @@ export default async function BlogPostPage({
         description={post.excerpt}
         publishedAt={post.publishedAt}
         authorName={profile.name}
-        authorUrl={`${process.env.NEXT_PUBLIC_SITE_URL || "https://abhishekdhiman.com"}/about`}
+        authorUrl={`${getSiteUrl()}/about`}
       />
       <section className="border-b border-border bg-surface/30">
         <Container className="flex flex-col gap-6 py-12 lg:py-16">
