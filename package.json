@@ -8,11 +8,14 @@
     "packages/shared-utils"
   ],
   "scripts": {
-    "dev": "concurrently -n frontend,api -c blue,green \"next dev\" \"npm run dev --workspace @abhishek/api\"",
+    "dev": "concurrently -n frontend,api -c blue,green \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "next dev -p 3000",
     "dev:api": "npm run dev --workspace @abhishek/api",
     "build": "next build",
+    "build:web": "next build",
     "build:api": "npm run build --workspace @abhishek/api",
-    "start": "next start",
+    "start": "next start -p 3000",
+    "start:web": "next start -p 3000",
     "start:api": "npm run start --workspace @abhishek/api",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",

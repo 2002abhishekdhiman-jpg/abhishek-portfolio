@@ -6,7 +6,16 @@
 2. `cp .env.example .env`
 3. Create `app/.env.local`
 4. Start MongoDB
-5. `npm run dev:api` and `npm run dev`
+5. `npm run dev` (starts frontend on port 3000 and API on port 5000), or run `npm run dev:web` and `npm run dev:api` in two terminals.
+
+## Ports
+
+- Frontend (Next.js): http://localhost:3000 (set by `-p 3000` in `package.json`)
+- Backend (Express API): http://localhost:5000 (set by `PORT` in `.env`)
+
+When you change a port, also update the related values:
+- Backend port: `PORT` and `API_PUBLIC_URL` in `.env`, and `NEXT_PUBLIC_API_URL` (used by frontend and image config).
+- Frontend port: the `-p` value in `package.json` scripts, `CORS_ORIGIN` and `NEXT_PUBLIC_SITE_URL` in `.env`.
 
 ## Code Style
 

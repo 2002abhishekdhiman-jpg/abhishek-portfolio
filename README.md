@@ -82,9 +82,13 @@ npm run dev:api
 npm run dev:web
 ```
 
-- Web: http://localhost:3000
-- API: http://localhost:5000
+Or start both at the same time with `npm run dev`.
+
+- Web (frontend): http://localhost:3000
+- API (backend): http://localhost:5000
 - Health: http://localhost:5000/api/health
+
+Frontend port is set by `-p 3000` in the root `package.json` scripts. Backend port is set by `PORT` in `.env`. If you change either port, update `NEXT_PUBLIC_API_URL`, `API_PUBLIC_URL`, `CORS_ORIGIN`, and `NEXT_PUBLIC_SITE_URL` in `.env` to match.
 
 ## Create First Admin
 

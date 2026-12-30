@@ -34,6 +34,7 @@ export class ApiClientError extends Error {
   }
 }
 
+/** Default backend port. Keep in sync with PORT in the root .env file. */
 const DEFAULT_API_URL = "http://localhost:5000/api";
 const REQUEST_TIMEOUT_MS = 10_000;
 
