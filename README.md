@@ -150,6 +150,13 @@ npm run build:web
 2. Run `npm run build:web` then `npm run start:web`.
 3. Or deploy to Vercel/Netlify.
 
+#### Frontend on Vercel
+- Root Directory: repository root. Framework Preset: Next.js.
+- Env vars: `NEXT_PUBLIC_SITE_URL` (frontend URL) and `BACKEND_URL` (backend URL, no `/api`).
+- Set `NEXT_PUBLIC_API_URL` to `https://<frontend-url>/api-proxy`. The rewrite in `next.config.ts` sends `/api-proxy/*` to `BACKEND_URL/api/*`.
+- This keeps auth cookies on the frontend domain (first-party). The admin login, CSRF token, and uploads then work in all browsers, including browsers that block third-party cookies.
+- Redeploy after you change any `NEXT_PUBLIC_*` variable.
+
 ### File Storage
 - Production requires Cloudinary credentials.
 - Local uploads are for development only.

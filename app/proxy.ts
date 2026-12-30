@@ -1,29 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * First-line route protection for the admin area.
- * This only checks that the session cookie exists. The backend verifies the
- * token on every API call, and the client AuthGuard validates the session.
+ * Admin route helper. It sends /admin to the dashboard.
+ * Session checks happen in the client AuthGuard and on the backend for every
+ * API call. The middleware does not check cookies because the API can be on a
+ * different domain, so the session cookie may not exist on this domain.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
-    return NextResponse.next();
-  }
-
   if (pathname === "/admin") {
     const url = request.nextUrl.clone();
     url.pathname = "/admin/dashboard";
-    return NextResponse.redirect(url);
-  }
-
-  const hasSessionCookie = Boolean(request.cookies.get("access_token")?.value);
-
-  if (!hasSessionCookie) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
-    url.search = "";
     return NextResponse.redirect(url);
   }
 
