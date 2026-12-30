@@ -81,7 +81,7 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
 
         <div className="flex flex-col gap-4">
           {ready ? (
-            <ParticleTextEffect text={profile.name} className="mx-auto w-full max-w-5xl" />
+            <ParticleTextEffect text={profile.name} className="mx-auto w-full max-w-5xl text-foreground" />
           ) : (
             <div className="mx-auto w-full max-w-5xl" aria-hidden="true" />
           )}

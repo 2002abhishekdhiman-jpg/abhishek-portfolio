@@ -4,6 +4,7 @@ import { ContactCtaSection } from "@/features/home/components/contact-cta-sectio
 import { ExperiencePreview } from "@/features/home/components/experience-preview";
 import { FeaturedProjects } from "@/features/home/components/featured-projects";
 import { Hero } from "@/features/home/components/hero";
+import { TechMarquee } from "@/features/home/components/tech-marquee";
 import { ServicesPreview } from "@/features/home/components/services-preview";
 import { SkillsOverview } from "@/features/home/components/skills-overview";
 import { cacheLife } from "next/cache";
@@ -57,6 +58,7 @@ export async function HomeContent() {
   return (
     <section aria-label="Portfolio home">
       <Hero profile={profile} />
+      <TechMarquee />
       <FeaturedProjects projects={featuredProjects} />
       <AboutPreview profile={profile} />
       <SkillsOverview categories={skillCategories} />

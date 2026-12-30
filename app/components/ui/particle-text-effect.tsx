@@ -121,6 +121,15 @@ export function ParticleTextEffect({ text, className }: ParticleTextEffectProps)
   const frameCountRef = useRef(0);
 
   const [isMobile, setIsMobile] = useState(false);
+  const [themeKey, setThemeKey] = useState(0);
+  useEffect(() => {
+    const observer = new MutationObserver(() => setThemeKey((k) => k + 1));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
     const update = () => setIsMobile(mq.matches);
@@ -269,7 +278,7 @@ export function ParticleTextEffect({ text, className }: ParticleTextEffectProps)
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [text, isMobile]);
+  }, [text, isMobile, themeKey]);
 
   return (
     <canvas
