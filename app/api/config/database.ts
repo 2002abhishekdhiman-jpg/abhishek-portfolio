@@ -40,6 +40,12 @@ export async function connectDatabase(
     return mongoose;
   }
 
+  // Another request already started connecting (common on serverless).
+  if (mongoose.connection.readyState === 2) {
+    await mongoose.connection.asPromise();
+    return mongoose;
+  }
+
   await mongoose.connect(uri, {
     serverSelectionTimeoutMS: 10_000,
     maxPoolSize: 10,

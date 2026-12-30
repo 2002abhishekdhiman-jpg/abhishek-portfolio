@@ -12,7 +12,9 @@ const REFRESH_PATH = "/api/auth";
 function baseCookieOptions(): CookieOptions {
   return {
     secure: env.isProduction || env.COOKIE_SECURE,
-    sameSite: "lax",
+    // In production the frontend and API can be on different domains,
+    // so cookies must be sent on cross-site requests.
+    sameSite: env.isProduction ? "none" : "lax",
     domain: env.COOKIE_DOMAIN || undefined,
   };
 }

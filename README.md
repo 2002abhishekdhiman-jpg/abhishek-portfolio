@@ -136,6 +136,15 @@ npm run build:web
 4. Set CORS_ORIGIN to the frontend URL.
 5. Run `npm run build:api` then `npm run start:api`.
 
+#### Backend on Vercel
+- Import the repository in Vercel and set **Root Directory** to `app/api`.
+- Framework Preset: Other. Build Command: `npm run build`.
+- `app/api/vercel.json` sends all routes to `app/api/api/index.ts`, the serverless entry point. This file reuses the same Express app and connects to MongoDB on each cold start.
+- Add these environment variables in Vercel: `NODE_ENV=production`, `MONGODB_URI`, `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` (32+ chars each), `CORS_ORIGIN` (frontend URL, comma-separated if more), `API_PUBLIC_URL` (the backend Vercel URL), `COOKIE_SECURE=true`, and Cloudinary credentials (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`).
+- Local file uploads do not work on Vercel. Cloudinary is required in production.
+- In production, auth cookies use `SameSite=None; Secure` so the admin login works when the frontend and API are on different domains.
+- Add your MongoDB Atlas IP access for Vercel (or allow `0.0.0.0/0`).
+
 ### Frontend
 1. Set NEXT_PUBLIC_API_URL and NEXT_PUBLIC_SITE_URL.
 2. Run `npm run build:web` then `npm run start:web`.
