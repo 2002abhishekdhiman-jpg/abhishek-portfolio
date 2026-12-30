@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { GitBranch, Star, GitFork, ExternalLink, Calendar, MapPin, Briefcase, Globe, AtSign } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { Suspense } from "react";
+import React, { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { GlassCard } from "@/components/ui/glass-card";
-import ContributionSkyline from "@/components/ui/contribution-skyline";
+import dynamic from "next/dynamic";
+
+const ContributionSkyline = dynamic(() =>
+  import("@/components/ui/contribution-skyline"),
+);
 import { PageHeader } from "@/features/shared/page-header";
 import { getGitHubContributions, getGitHubRepos, getGitHubUser } from "@/services/github-service";
 import type { GitHubContributions, GitHubRepo } from "@/types/github";
@@ -47,6 +52,9 @@ function ensureUrl(value: string | null) {
 }
 
 async function GitHubContent() {
+  "use cache";
+  cacheLife("minutes");
+
   const [userResult, reposResult, contributionsResult] = await Promise.all([
     getGitHubUser(),
     getGitHubRepos(),
@@ -310,14 +318,14 @@ async function GitHubContent() {
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+const StatCard = React.memo(function StatCard({ label, value }: { label: string; value: string }) {
   return (
     <GlassCard tilt={3} contentClassName="p-4">
       <p className="type-label text-muted-foreground">{label}</p>
       <p className="mt-1 text-2xl font-semibold text-foreground">{value}</p>
     </GlassCard>
   );
-}
+});
 
 export default function GitHubPage() {
   return (

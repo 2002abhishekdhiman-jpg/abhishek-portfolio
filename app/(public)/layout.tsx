@@ -4,7 +4,11 @@ import HalftoneWordmarkFooter from "@/components/ui/halftone-wordmark-footer";
 import { Header } from "@/components/ui/header-2";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { PageTransition } from "@/components/layout/page-transition";
-import { AskAbhishek } from "@/features/chatbot/components/ask-abhishek";
+import dynamic from "next/dynamic";
+
+const AskAbhishek = dynamic(() =>
+  import("@/features/chatbot/components/ask-abhishek").then((mod) => mod.AskAbhishek),
+);
 import { PortfolioIntro } from "@/components/intro/portfolio-intro";
 import { portfolioService } from "@/services";
 

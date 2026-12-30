@@ -6,10 +6,14 @@ import { FeaturedProjects } from "@/features/home/components/featured-projects";
 import { Hero } from "@/features/home/components/hero";
 import { ServicesPreview } from "@/features/home/components/services-preview";
 import { SkillsOverview } from "@/features/home/components/skills-overview";
+import { cacheLife } from "next/cache";
 import { portfolioService } from "@/services";
 
 /** Async data part of the home page, rendered inside a Suspense boundary. */
 export async function HomeContent() {
+  "use cache";
+  cacheLife("minutes");
+
   const [profile, featuredProjects, skillCategories, experience, services, posts] =
     await Promise.all([
       portfolioService.getProfile(),

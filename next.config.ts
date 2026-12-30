@@ -48,6 +48,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    staleTimes: {
+      dynamic: 300,
+      static: 1800,
+    },
   },
   cacheComponents: true,
   partialPrefetching: true,

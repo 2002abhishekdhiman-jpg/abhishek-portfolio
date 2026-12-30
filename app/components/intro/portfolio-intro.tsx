@@ -344,6 +344,7 @@ function IntroOverlay({ onFinish }: { onFinish: () => void }) {
 
 export function PortfolioIntro({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"idle" | "playing" | "done">("idle");
+  const [playedIntro, setPlayedIntro] = useState(false);
 
   useEffect(() => {
     let seen = false;
@@ -381,6 +382,7 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (phase !== "playing") return;
+    setPlayedIntro(true);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -389,10 +391,17 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
   }, [phase]);
 
   useEffect(() => {
-    if (phase === "done") {
-      document.documentElement.classList.remove(PENDING_CLASS);
-    }
-  }, [phase]);
+    if (phase !== "done") return;
+    document.documentElement.classList.remove(PENDING_CLASS);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
+    const dispatch = () => {
+      window.dispatchEvent(new Event("portfolio-intro-complete"));
+    };
+    const delay = playedIntro ? 850 : 0;
+    const timer = window.setTimeout(dispatch, delay);
+    return () => window.clearTimeout(timer);
+  }, [phase, playedIntro]);
 
   const finish = useCallback(() => {
     try {
