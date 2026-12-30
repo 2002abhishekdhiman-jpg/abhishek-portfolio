@@ -218,14 +218,42 @@ export default function HalftoneWordmarkFooter({
       const face = o.fontWeight + " 100px " + o.fontFamily
       m.font = face
       const word = o.wordmark || " "
-      const fit = hwfFitSize(m.measureText(word).width, w * 0.9)
-      m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
-      const box = m.measureText(word)
-      const cap = box.actualBoundingBoxAscent || fit * 0.72
+      const words = word.trim().split(/\s+/).filter(Boolean)
+      // On narrow screens, stack multi-word names so every word can be large.
+      const stacked = w < 640 && words.length > 1
+      const lines = stacked ? words : [word]
       const c = Math.max(0, Math.min(0.6, o.crop))
+      let fit = 0
+      let cap = 0
+      let lineHeight = 0
+
+      if (stacked) {
+        m.font = face
+        const widest = Math.max(
+          ...lines.map((line) => m.measureText(line).width),
+        )
+        fit = hwfFitSize(widest, w * 0.92)
+        const heightFit = (h * 0.6) / (0.72 + 0.9 * (lines.length - 1))
+        fit = Math.min(fit, heightFit)
+        m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
+        cap = m.measureText(lines[0] || "").actualBoundingBoxAscent || fit * 0.72
+        lineHeight = fit * 0.9
+      } else {
+        fit = hwfFitSize(m.measureText(word).width, w * 0.9)
+        m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
+        const box = m.measureText(word)
+        cap = box.actualBoundingBoxAscent || fit * 0.72
+        lineHeight = 0
+      }
+
       m.fillStyle = "#000"
       m.textBaseline = "alphabetic"
-      m.fillText(word, (w - box.width) / 2, h + cap * c)
+      m.textAlign = "center"
+      const lastBaseline = stacked ? h - fit * 0.12 : h + cap * c
+      lines.forEach((line, index) => {
+        const baseline = lastBaseline - (lines.length - 1 - index) * lineHeight
+        m.fillText(line, w / 2, baseline)
+      })
       const img = m.getImageData(0, 0, w, h).data
 
       const gap = Math.max(3, o.dotGap)

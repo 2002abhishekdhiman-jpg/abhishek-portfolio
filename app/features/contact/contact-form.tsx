@@ -3,6 +3,7 @@
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
@@ -250,19 +251,20 @@ export function ContactForm() {
         <p className="type-small text-muted-foreground">
           All fields are required.
         </p>
-        <Button type="submit" variant="accent" disabled={submitting}>
-          {submitting ? (
-            <>
-              <Spinner size="sm" label="Sending message" className="text-accent-foreground" />
-              Sending...
-            </>
-          ) : (
-            <>
-              <Send aria-hidden="true" className="size-4" />
-              Send message
-            </>
-          )}
-        </Button>
+        <GlossySliderButton
+          type="submit"
+          variant="accent"
+          disabled={submitting}
+          icon={
+            submitting ? (
+              <Spinner size="sm" label="Sending message" className="text-current" />
+            ) : (
+              <Send />
+            )
+          }
+        >
+          {submitting ? "Sending..." : "Send message"}
+        </GlossySliderButton>
       </div>
     </form>
   );

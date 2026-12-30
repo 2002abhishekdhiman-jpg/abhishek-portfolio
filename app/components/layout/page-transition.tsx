@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import TileTransition, { type TileTransitionHandle } from "@/components/ui/tile-transition";
+import { allRoutes } from "@/lib/navigation";
 
 const subscribe = () => () => {};
 function useMounted() {
@@ -45,7 +46,8 @@ export function PageTransition() {
       event.preventDefault();
       const x = event.clientX;
       const y = event.clientY;
-      const label = anchor.textContent?.trim() || nextPath;
+      const routeLabel = allRoutes.find((route) => route.href === nextPath)?.label;
+      const label = anchor.textContent?.trim() || routeLabel || nextPath;
 
       const swap = async () => {
         pendingPathRef.current = nextPath;

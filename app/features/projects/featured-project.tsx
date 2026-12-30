@@ -1,8 +1,7 @@
-import { ArrowUpRight, CheckCircle2, FolderGit2 } from "lucide-react";
+import { CheckCircle2, FolderGit2 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import type { Project } from "@/types/portfolio";
 
 export function FeaturedProject({ project }: { project: Project }) {
@@ -70,12 +69,9 @@ export function FeaturedProject({ project }: { project: Project }) {
         </ul>
 
         <div className="mt-auto pt-2">
-          <Button asChild>
-            <Link href={`/projects/${project.slug}`}>
-              View project details
-              <ArrowUpRight aria-hidden="true" className="size-4" />
-            </Link>
-          </Button>
+          <GlossySliderButton href={`/projects/${project.slug}`} variant="primary">
+            View project details
+          </GlossySliderButton>
         </div>
       </div>
     </article>

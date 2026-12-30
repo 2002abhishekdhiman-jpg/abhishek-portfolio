@@ -2,17 +2,34 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
 import { useScroll } from '@/components/ui/use-scroll';
 import { Logo } from '@/components/ui/logo';
+import { GlossySliderButton } from '@/components/ui/glossy-slider-button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { navLinks, contactLink } from '@/lib/navigation';
+import { gsap, prefersReducedMotion } from '@/lib/animations/gsap';
 
-export function Header() {
+const ACTIVE_PILL =
+  'border border-white/25 bg-white/15 text-foreground shadow-[inset_1px_1px_0_rgba(255,255,255,.45),inset_-1px_-1px_0_rgba(255,255,255,.1),0_6px_16px_-10px_rgba(0,0,0,.6)] backdrop-blur-md hover:bg-white/20';
+
+export function Header({
+  logoName,
+  logoImage,
+}: {
+  logoName?: string;
+  logoImage?: string;
+} = {}) {
   const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
   const scrolled = useScroll(10);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const hasOpenedRef = React.useRef(false);
 
   React.useEffect(() => {
     if (open) {
@@ -26,85 +43,190 @@ export function Header() {
     };
   }, [open]);
 
-  return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 mx-auto w-full max-w-5xl border-b border-transparent md:rounded-md md:border md:transition-all md:ease-out',
-        {
-          'bg-background/95 supports-[backdrop-filter]:bg-background/50 border-border backdrop-blur-lg md:top-4 md:max-w-4xl md:shadow':
-            scrolled && !open,
-          'bg-background/90': open,
-        },
-      )}
-    >
-      <nav
-        className={cn(
-          'flex h-14 w-full items-center justify-between px-4 md:h-12 md:transition-all md:ease-out',
-          {
-            'md:px-2': scrolled,
-          },
-        )}
-      >
-        <Logo />
-        <div className="hidden items-center gap-2 md:flex">
-          {navLinks.map((link, i) => (
-            <Link
-              key={i}
-              className={buttonVariants({ variant: 'ghost' })}
-              href={link.href}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <ThemeToggle />
-          <Button variant="outline" asChild>
-            <Link href="/resume">Resume</Link>
-          </Button>
-          <Button asChild>
-            <Link href={contactLink.href}>{contactLink.label}</Link>
-          </Button>
-        </div>
-        <Button
-          size="icon"
-          variant="outline"
-          onClick={() => setOpen(!open)}
-          className="md:hidden"
-        >
-          <MenuToggleIcon open={open} className="size-5" duration={300} />
-        </Button>
-      </nav>
+  React.useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
 
+    const items = gsap.utils.toArray<HTMLElement>(
+      panel.querySelectorAll('[data-mobile-menu-item]'),
+    );
+
+    if (prefersReducedMotion()) {
+      gsap.set(panel, {
+        autoAlpha: open ? 1 : 0,
+        pointerEvents: open ? 'auto' : 'none',
+      });
+      return;
+    }
+
+    gsap.killTweensOf([panel, ...items]);
+
+    if (open) {
+      hasOpenedRef.current = true;
+      gsap.set(panel, { autoAlpha: 1, pointerEvents: 'auto' });
+      const tl = gsap.timeline();
+      tl.fromTo(
+        panel,
+        { clipPath: 'inset(0 0 100% 0)' },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          duration: 0.5,
+          ease: 'power4.out',
+          clearProps: 'clipPath',
+        },
+      ).fromTo(
+        items,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.06,
+          ease: 'power3.out',
+        },
+        '-=0.28',
+      );
+      return () => {
+        tl.kill();
+      };
+    }
+
+    if (!hasOpenedRef.current) {
+      gsap.set(panel, { autoAlpha: 0, pointerEvents: 'none' });
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: () => gsap.set(panel, { pointerEvents: 'none' }),
+    });
+    tl.to(items, {
+      y: 12,
+      opacity: 0,
+      duration: 0.18,
+      stagger: 0.02,
+      ease: 'power1.in',
+    }).to(
+      panel,
+      { autoAlpha: 0, duration: 0.24, ease: 'power1.in' },
+      '-=0.06',
+    );
+    return () => {
+      tl.kill();
+    };
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 mx-auto w-full max-w-5xl px-3 pt-3 md:px-0 md:pt-4">
       <div
         className={cn(
-          'bg-background/90 fixed top-14 right-0 bottom-0 left-0 z-50 flex flex-col overflow-hidden border-y md:hidden',
-          open ? 'block' : 'hidden',
+          'relative overflow-hidden rounded-2xl border border-white/20 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out',
+          'bg-[linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03)_34%,rgba(255,255,255,.01)_62%,rgba(255,255,255,.07)),rgba(10,12,16,.35)]',
+          'shadow-[inset_1.5px_1.5px_0_rgba(255,255,255,.55),inset_-1px_-1px_0_rgba(255,255,255,.14),inset_0_18px_40px_-18px_rgba(255,255,255,.22),0_15px_35px_-18px_rgba(0,0,0,.45)]',
+          scrolled && 'border-white/30 shadow-[inset_1.5px_1.5px_0_rgba(255,255,255,.55),inset_-1px_-1px_0_rgba(255,255,255,.14),inset_0_18px_40px_-18px_rgba(255,255,255,.22),0_20px_45px_-18px_rgba(0,0,0,.55)]',
         )}
       >
         <div
-          data-slot={open ? 'open' : 'closed'}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_34%_at_18%_0%,rgba(255,255,255,.34),transparent_70%),radial-gradient(60%_22%_at_90%_100%,rgba(255,255,255,.14),transparent_70%),linear-gradient(115deg,transparent_38%,rgba(255,255,255,.07)_46%,transparent_54%)]"
+        />
+        <nav
           className={cn(
-            'data-[slot=open]:animate-in data-[slot=open]:zoom-in-95 data-[slot=closed]:animate-out data-[slot=closed]:zoom-out-95 ease-out',
-            'flex h-full w-full flex-col justify-between gap-y-2 p-4',
+            'relative flex h-14 w-full items-center justify-between px-3 transition-all duration-300 ease-out md:h-12',
+            {
+              'md:px-2': scrolled,
+            },
           )}
         >
-          <div className="grid gap-y-2">
-            {navLinks.map((link) => (
+          <Logo name={logoName} imageUrl={logoImage} />
+          <div className="hidden items-center gap-2 md:flex">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={buttonVariants({
+                    variant: 'ghost',
+                    className: cn('relative', active && ACTIVE_PILL),
+                  })}
+                  href={link.href}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <ThemeToggle />
+            <Button variant="outline" asChild>
               <Link
-                key={link.label}
+                href="/resume"
+                aria-current={isActive('/resume') ? 'page' : undefined}
+                className={cn(isActive('/resume') && ACTIVE_PILL)}
+              >
+                Resume
+              </Link>
+            </Button>
+            {isActive(contactLink.href) ? (
+              <Link
+                href={contactLink.href}
+                aria-current="page"
                 className={buttonVariants({
                   variant: 'ghost',
-                  className: 'justify-start',
+                  className: cn(ACTIVE_PILL),
                 })}
-                href={link.href}
-                onClick={() => setOpen(false)}
               >
-                {link.label}
+                {contactLink.label}
               </Link>
-            ))}
+            ) : (
+              <GlossySliderButton href={contactLink.href} variant="primary">
+                {contactLink.label}
+              </GlossySliderButton>
+            )}
+          </div>
+          <Button
+            size="icon"
+            variant="outline"
+            onClick={() => setOpen(!open)}
+            className="md:hidden"
+          >
+            <MenuToggleIcon open={open} className="size-5" duration={300} />
+          </Button>
+        </nav>
+      </div>
+
+      <div
+        ref={panelRef}
+        aria-hidden={!open}
+        className={cn(
+          'bg-background/90 supports-[backdrop-filter]:bg-background/75 fixed top-[4.25rem] right-0 bottom-0 left-0 z-50 flex flex-col overflow-hidden border-y border-white/15 backdrop-blur-xl md:hidden',
+          'pointer-events-none invisible opacity-0',
+        )}
+      >
+        <div className="flex h-full w-full flex-col justify-between gap-y-2 p-4">
+          <div className="grid gap-y-2">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.label}
+                  data-mobile-menu-item
+                  aria-current={active ? 'page' : undefined}
+                  className={buttonVariants({
+                    variant: 'ghost',
+                    className: cn('justify-start', active && ACTIVE_PILL),
+                  })}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <Link
+              data-mobile-menu-item
+              aria-current={isActive('/resume') ? 'page' : undefined}
               className={buttonVariants({
                 variant: 'ghost',
-                className: 'justify-start',
+                className: cn('justify-start', isActive('/resume') && ACTIVE_PILL),
               })}
               href="/resume"
               onClick={() => setOpen(false)}
@@ -112,21 +234,44 @@ export function Header() {
               Resume
             </Link>
           </div>
-          <div className="flex flex-col gap-2">
+          <div data-mobile-menu-item className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 py-2">
               <span className="type-small text-muted-foreground">Theme</span>
               <ThemeToggle />
             </div>
-            <Button variant="outline" className="w-full" asChild>
-              <Link href="/resume" onClick={() => setOpen(false)}>
-                Resume
-              </Link>
-            </Button>
-            <Button className="w-full" asChild>
-              <Link href={contactLink.href} onClick={() => setOpen(false)}>
+            <Link
+              href="/resume"
+              onClick={() => setOpen(false)}
+              aria-current={isActive('/resume') ? 'page' : undefined}
+              className={buttonVariants({
+                variant: 'outline',
+                className: cn('w-full', isActive('/resume') && ACTIVE_PILL),
+              })}
+            >
+              Resume
+            </Link>
+            {isActive(contactLink.href) ? (
+              <Link
+                href={contactLink.href}
+                onClick={() => setOpen(false)}
+                aria-current="page"
+                className={buttonVariants({
+                  variant: 'ghost',
+                  className: cn('w-full', ACTIVE_PILL),
+                })}
+              >
                 {contactLink.label}
               </Link>
-            </Button>
+            ) : (
+              <GlossySliderButton
+                href={contactLink.href}
+                variant="primary"
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
+                {contactLink.label}
+              </GlossySliderButton>
+            )}
           </div>
         </div>
       </div>

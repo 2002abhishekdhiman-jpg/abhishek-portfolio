@@ -7,7 +7,10 @@ export const ACCESS_COOKIE = "access_token";
 export const REFRESH_COOKIE = "refresh_token";
 export const CSRF_COOKIE = "csrf_token";
 
-const REFRESH_PATH = "/api/auth";
+// Use "/" because in production the browser calls auth routes through the
+// frontend proxy ("/api-proxy/auth/*"), so a cookie scoped to "/api/auth"
+// would never be sent to the refresh endpoint.
+const REFRESH_PATH = "/";
 
 function baseCookieOptions(): CookieOptions {
   return {

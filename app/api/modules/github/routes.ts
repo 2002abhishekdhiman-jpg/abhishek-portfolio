@@ -3,27 +3,28 @@ import { z } from "zod";
 import { requirePermission } from "../../middleware/auth";
 import { githubRateLimiter } from "../../middleware/rate-limit";
 import { validate } from "../../middleware/validate";
+import { env } from "../../config/env";
 import { sendSuccess } from "../../utils/api-response";
 import * as settingsService from "../settings/service";
 import {
   fetchGitHubRepos,
-  fetchGitHubPublicActivity,
+  fetchGitHubContributions,
   fetchGitHubUserInfo,
 } from "./service";
 
 /** GET /api/github/username - Get configured GitHub username from settings */
 export const githubUsernameRouter = Router();
 githubUsernameRouter.get(
-  "/username",
+  "/",
   async (_req: Request, res: Response) => {
     const settings = await settingsService.getPublicSettings();
-    sendSuccess(res, { username: settings.githubUsername || "" });
+    sendSuccess(res, { username: settings.githubUsername || env.GITHUB_USERNAME || "" });
   }
 );
 
 /** POST /api/github/username - Set GitHub username (admin only) */
 githubUsernameRouter.post(
-  "/username",
+  "/",
   requirePermission("settings:manage"),
   validate(
     z.object({
@@ -41,7 +42,7 @@ githubUsernameRouter.post(
 /** GET /api/github/repos - Get GitHub repositories (public) */
 export const githubPublicReposRouter = Router();
 githubPublicReposRouter.get(
-  "/repos",
+  "/",
   githubRateLimiter,
   async (_req: Request, res: Response) => {
     const { username } = _req.query as { username?: string };
@@ -49,7 +50,7 @@ githubPublicReposRouter.get(
     let userName = username;
     if (!userName) {
       const settings = await settingsService.getPublicSettings();
-      userName = settings.githubUsername;
+      userName = settings.githubUsername || env.GITHUB_USERNAME || "";
     }
 
     if (!userName) {
@@ -62,10 +63,10 @@ githubPublicReposRouter.get(
   }
 );
 
-/** GET /api/github/activity - Get GitHub public activity (public) */
-export const githubPublicActivityRouter = Router();
-githubPublicActivityRouter.get(
-  "/activity",
+/** GET /api/github/contributions - Get GitHub contribution calendar (public) */
+export const githubPublicContributionsRouter = Router();
+githubPublicContributionsRouter.get(
+  "/",
   githubRateLimiter,
   async (_req: Request, res: Response) => {
     const { username } = _req.query as { username?: string };
@@ -73,15 +74,15 @@ githubPublicActivityRouter.get(
     let userName = username;
     if (!userName) {
       const settings = await settingsService.getPublicSettings();
-      userName = settings.githubUsername;
+      userName = settings.githubUsername || env.GITHUB_USERNAME || "";
     }
 
     if (!userName) {
-      sendSuccess(res, { events: [], error: "No GitHub username configured" });
+      sendSuccess(res, { contributions: null, error: "No GitHub username configured" });
       return;
     }
 
-    const result = await fetchGitHubPublicActivity(userName);
+    const result = await fetchGitHubContributions(userName);
     sendSuccess(res, result);
   }
 );
@@ -89,7 +90,7 @@ githubPublicActivityRouter.get(
 /** GET /api/github/user - Get GitHub user info (public) */
 export const githubUserRouter = Router();
 githubUserRouter.get(
-  "/user",
+  "/",
   githubRateLimiter,
   async (_req: Request, res: Response) => {
     const { username } = _req.query as { username?: string };
@@ -97,7 +98,7 @@ githubUserRouter.get(
     let userName = username;
     if (!userName) {
       const settings = await settingsService.getPublicSettings();
-      userName = settings.githubUsername;
+      userName = settings.githubUsername || env.GITHUB_USERNAME || "";
     }
 
     if (!userName) {
@@ -106,6 +107,6 @@ githubUserRouter.get(
     }
 
     const result = await fetchGitHubUserInfo(userName);
-    sendSuccess(res, result);
+    sendSuccess(res, result.success ? result : { ...result, user: null });
   }
 );

@@ -1,7 +1,6 @@
 import { Compass } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export default function NotFound() {
@@ -13,9 +12,9 @@ export default function NotFound() {
         title="Page not found"
         description="The page you are looking for does not exist or may have moved."
         action={
-          <Button asChild>
-            <Link href="/">Back to home</Link>
-          </Button>
+          <GlossySliderButton href="/" variant="primary">
+            Back to home
+          </GlossySliderButton>
         }
       />
     </Container>

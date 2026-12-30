@@ -94,6 +94,22 @@ const envSchema = z
       .trim()
       .optional()
       .transform((value) => value || undefined),
+    // GitHub integration (public read-only data).
+    GITHUB_USERNAME: z
+      .string()
+      .trim()
+      .optional()
+      .transform((value) => value || undefined),
+    GITHUB_TOKEN: z
+      .string()
+      .trim()
+      .optional()
+      .transform((value) => value || undefined),
+    GITHUB_API_TOKEN: z
+      .string()
+      .trim()
+      .optional()
+      .transform((value) => value || undefined),
   })
   .superRefine((values, ctx) => {
     if (values.NODE_ENV !== "production") {

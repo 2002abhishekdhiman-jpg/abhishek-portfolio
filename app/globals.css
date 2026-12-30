@@ -270,6 +270,16 @@
   }
 }
 
+/* Portfolio intro boot state: prevent a flash of the site before hydration. */
+html.intro-pending,
+html.intro-pending body {
+  background-color: #050506;
+}
+
+html.intro-pending [data-site-content] {
+  opacity: 0 !important;
+}
+
 /* Minimal Custom Horizontal Scrollbar */
 .custom-code-scroll {
   overflow-x: auto;

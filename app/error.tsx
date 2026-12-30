@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Container } from "@/components/ui/container";
 
 export default function ErrorPage({
@@ -110,22 +111,23 @@ export default function ErrorPage({
 
         {/* Action Buttons */}
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button
+          <GlossySliderButton
             onClick={reset}
-            className="group h-11 min-w-[145px] gap-2 rounded-xl bg-primary px-6 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+            variant="primary"
+            icon={
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M20 7v5h-5" />
+                <path d="M20 12a8 8 0 1 0 2 5" />
+              </svg>
+            }
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180"
-            >
-              <path d="M20 7v5h-5" />
-              <path d="M20 12a8 8 0 1 0 2 5" />
-            </svg>
             Try Again
-          </Button>
+          </GlossySliderButton>
 
           <Button
             asChild

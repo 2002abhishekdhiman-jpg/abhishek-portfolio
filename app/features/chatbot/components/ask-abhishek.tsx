@@ -149,21 +149,27 @@ export function AskAbhishek() {
   return (
     <>
       {/* Floating chat button */}
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-          aria-label="Open Ask Abhishek chatbot"
-        >
-          <MessageCircle className="size-6" />
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className={`fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 sm:bottom-6 sm:right-6 ${
+          isOpen ? "pointer-events-none scale-90 opacity-0" : "scale-100 opacity-100"
+        }`}
+        aria-label="Open Ask Abhishek chatbot"
+        aria-hidden={isOpen}
+      >
+        <MessageCircle className="size-6" />
+      </button>
 
       {/* Chat panel */}
-      {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-full max-w-md">
-          <GlassCard className="h-[600px] max-h-[80vh]" contentClassName="flex flex-col" tilt={4}>
+      <div
+        className={`fixed bottom-4 left-4 right-4 z-50 transition-all duration-300 ease-out sm:bottom-6 sm:left-auto sm:right-6 sm:w-full sm:max-w-md ${
+          isOpen
+            ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none translate-y-4 scale-95 opacity-0"
+        }`}
+      >
+        <GlassCard className="h-[600px] max-h-[80vh]" contentClassName="flex flex-col" tilt={4}>
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div className="flex items-center gap-2">
@@ -278,7 +284,6 @@ export function AskAbhishek() {
             </form>
           </GlassCard>
         </div>
-      )}
     </>
   );
 }

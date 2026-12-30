@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
@@ -49,12 +50,15 @@ async function ResumeContent() {
             ) : null}
           </div>
           <div>
-            <Button asChild variant="accent" size="lg">
-              <a href={resume.fileUrl} target="_blank" rel="noopener noreferrer">
-                <Download aria-hidden="true" className="size-4" />
-                Download PDF resume
-              </a>
-            </Button>
+            <GlossySliderButton
+              href={resume.fileUrl}
+              external
+              variant="accent"
+              size="lg"
+              icon={<Download />}
+            >
+              Download PDF resume
+            </GlossySliderButton>
           </div>
         </GlassCard>
       ) : (

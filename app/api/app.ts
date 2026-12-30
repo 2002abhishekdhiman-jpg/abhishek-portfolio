@@ -12,7 +12,7 @@ import { requestLogger } from "./middleware/request-logger";
 import { requireAuth, requireCsrf, requirePermission } from "./middleware/auth";
 import { sendSuccess } from "./utils/api-response";
 import { analyticsAdminRouter, analyticsPublicRouter } from "./modules/analytics/routes";
-import { githubUsernameRouter, githubPublicReposRouter, githubPublicActivityRouter, githubUserRouter } from "./modules/github/routes";
+import { githubUsernameRouter, githubPublicReposRouter, githubPublicContributionsRouter, githubUserRouter } from "./modules/github/routes";
 import { authRouter } from "./modules/auth/routes";
 import { blogAdminRouter, blogPublicRouter } from "./modules/blog/routes";
 import { chatbotPublicRouter } from "./modules/chatbot/routes";
@@ -108,7 +108,7 @@ export function createApp() {
   // GitHub integration (public, read-only).
   api.use("/github/username", apiCache(60), githubUsernameRouter);
   api.use("/github/repos", apiCache(300), githubPublicReposRouter);
-  api.use("/github/activity", apiCache(60), githubPublicActivityRouter);
+  api.use("/github/contributions", apiCache(300), githubPublicContributionsRouter);
   api.use("/github/user", apiCache(60), githubUserRouter);
 
   // Public write APIs (validated and rate limited).

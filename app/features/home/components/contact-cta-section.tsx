@@ -1,6 +1,6 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Container } from "@/components/ui/container";
 import { GlassCard } from "@/components/ui/glass-card";
 
@@ -25,12 +25,9 @@ export function ContactCtaSection() {
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <Button asChild variant="accent" size="lg">
-              <Link href="/contact">
-                Get in touch
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </Button>
+            <GlossySliderButton href="/contact" variant="accent" size="lg">
+              Get in touch
+            </GlossySliderButton>
             <Button asChild variant="outline" size="lg">
               <Link href="/services">View services</Link>
             </Button>

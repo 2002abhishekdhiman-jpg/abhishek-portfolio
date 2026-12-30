@@ -128,10 +128,15 @@ export async function adminApi<T>(
   path: string,
   options: RequestOptions = {},
 ): Promise<AdminApiResult<T>> {
-  const isAuthEndpoint = path.startsWith("/auth/");
+  // Never retry these with a refresh call. "/auth/me" can still use the
+  // silent refresh so an expired access token does not log the admin out.
+  const skipRefresh =
+    path === "/auth/login" ||
+    path === "/auth/refresh" ||
+    path === "/auth/logout";
   let response = await rawRequest(path, options);
 
-  if (response.status === 401 && !isAuthEndpoint) {
+  if (response.status === 401 && !skipRefresh) {
     const refreshed = await refreshSession();
     if (refreshed) {
       response = await rawRequest(path, options);

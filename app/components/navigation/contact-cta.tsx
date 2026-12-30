@@ -1,6 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { contactLink } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -18,11 +16,13 @@ export function ContactCta({
   size = "md",
 }: ContactCtaProps) {
   return (
-    <Button asChild variant="accent" size={size} className={cn(className)}>
-      <Link href={href}>
-        {label}
-        <ArrowUpRight aria-hidden="true" className="size-4" />
-      </Link>
-    </Button>
+    <GlossySliderButton
+      href={href}
+      variant="accent"
+      size={size}
+      className={cn(className)}
+    >
+      {label}
+    </GlossySliderButton>
   );
 }

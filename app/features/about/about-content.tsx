@@ -1,6 +1,7 @@
-import { ArrowUpRight, Compass, Rocket, Sparkles, Target } from "lucide-react";
+import { Compass, Rocket, Sparkles, Target } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -64,12 +65,9 @@ export async function AboutContent() {
           </p>
           <ul className="flex flex-wrap gap-3 pt-2">
             <li>
-              <Button asChild variant="accent">
-                <Link href="/projects">
-                  View projects
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </Link>
-              </Button>
+              <GlossySliderButton href="/projects" variant="accent">
+                View projects
+              </GlossySliderButton>
             </li>
             <li>
               <Button asChild variant="outline">

@@ -21,7 +21,7 @@ export async function HomeContent() {
     ]);
 
   return (
-    <section className="py-20 lg:py-32" aria-label="Portfolio home">
+    <section aria-label="Portfolio home">
       <Hero profile={profile} />
       <FeaturedProjects projects={featuredProjects} />
       <AboutPreview profile={profile} />

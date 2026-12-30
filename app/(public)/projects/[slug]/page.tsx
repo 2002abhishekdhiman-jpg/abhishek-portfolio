@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/features/projects/project-gallery";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
@@ -179,18 +180,14 @@ export default async function ProjectDetailPage({
                 {project.githubUrl || project.liveUrl ? (
                   <div className="flex flex-col gap-2">
                     {project.liveUrl ? (
-                      <a
+                      <GlossySliderButton
                         href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={buttonVariants({
-                          variant: "primary",
-                          size: "md",
-                        })}
+                        external
+                        variant="primary"
+                        icon={<ExternalLink />}
                       >
-                        <ExternalLink aria-hidden="true" className="size-4" />
                         Live demo
-                      </a>
+                      </GlossySliderButton>
                     ) : null}
                     {project.githubUrl ? (
                       <a

@@ -1,21 +1,22 @@
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Image from "next/image";
 import Link from "next/link";
 import { SocialLinks } from "@/features/shared/social-links";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Container } from "@/components/ui/container";
-import { GlassCard } from "@/components/ui/glass-card";
 import type { Profile } from "@/types/portfolio";
 
 export function Hero({ profile }: { profile: Profile }) {
   const firstName = profile.name.split(" ")[0] ?? profile.name;
 
   return (
-    <div className="relative overflow-hidden border-b border-border" aria-label="Hero section">
-      <Container className="grid items-center gap-14 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:py-24">
-        <div className="flex flex-col items-start gap-7">
-          <p className="type-label inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-accent">
+    <div className="relative flex min-h-screen items-center overflow-hidden border-b border-border" aria-label="Hero section">
+      <Container className="grid min-h-screen min-w-0 grid-cols-1 items-center gap-12 py-12 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
+        <div className="flex min-w-0 flex-col items-start gap-7">
+          <p className="type-label inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-left text-accent">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
             {profile.title}
           </p>
@@ -36,18 +37,41 @@ export function Hero({ profile }: { profile: Profile }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="primary" size="lg">
-              <Link href="/projects">
-                View Projects
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </Button>
+            <GlossySliderButton href="/projects" variant="primary" size="lg">
+              View Projects
+            </GlossySliderButton>
             <Button asChild variant="outline" size="lg">
               <Link href="/resume">
                 <Download aria-hidden="true" className="size-4" />
                 Download Resume
               </Link>
             </Button>
+            <div className="group relative">
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-background/80 px-2 py-1 text-xs text-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                GitHub
+              </span>
+              <Link
+                href="/github"
+                aria-label="GitHub activity"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-foreground backdrop-blur-md transition-colors hover:bg-white/20"
+              >
+                <FaGithub aria-hidden="true" className="size-5" />
+              </Link>
+            </div>
+            <div className="group relative">
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-background/80 px-2 py-1 text-xs text-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                LinkedIn
+              </span>
+              <a
+                href="https://www.linkedin.com/in/abhishek-dhiman-7a3a623b8/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-sky-300/30 bg-sky-400/20 text-sky-100 backdrop-blur-md transition-colors hover:bg-sky-400/30"
+              >
+                <FaLinkedinIn aria-hidden="true" className="size-5" />
+              </a>
+            </div>
             <Button asChild variant="ghost" size="lg">
               <Link href="/contact">
                 <Mail aria-hidden="true" className="size-4" />
@@ -59,59 +83,23 @@ export function Hero({ profile }: { profile: Profile }) {
           <SocialLinks links={profile.socials} />
         </div>
 
-        <div className="relative mx-auto w-full max-w-sm lg:justify-self-end">
-          <GlassCard contentClassName="overflow-hidden" tilt={4}>
-            <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-destructive/70" />
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-warning/70" />
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-success/70" />
-              <span className="type-label ml-2 text-muted-foreground">
-                profile.ts
-              </span>
+        <div className="relative mx-auto w-full min-w-0 max-w-sm lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-1/2 lg:max-w-none">
+          {profile.profileImage ? (
+            <div className="relative h-screen w-full overflow-hidden lg:h-full">
+              <Image
+                src={profile.profileImage}
+                alt={`Portrait of ${profile.name}`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover [mask-image:linear-gradient(to_right,transparent_0%,black_30%,black_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_30%,black_100%)]"
+              />
             </div>
-
-            <div className="p-6">
-              <pre className="type-code custom-code-scroll overflow-x-auto text-muted-foreground">
-                <code>
-                  {`const profile = {
-  name: "${profile.name}",
-  role: "${profile.title}",
-  stack: ["Next.js", "Express", "MongoDB"],
-};`}
-                </code>
-              </pre>
-
-              <div className="mt-6 flex items-center gap-4 border-t border-border pt-5">
-                {profile.profileImage ? (
-                  <Image
-                    src={profile.profileImage}
-                    alt={`Portrait of ${profile.name}`}
-                    width={80}
-                    height={80}
-                    className="size-20 rounded-full border border-border object-cover"
-                  />
-                ) : (
-                  <Avatar name={profile.name} size="xl" />
-                )}
-                <div className="flex flex-col gap-1">
-                  <p className="font-medium text-foreground">{profile.name}</p>
-                  <p className="type-small text-accent">{profile.title}</p>
-                  {!profile.profileImage ? (
-                    <p className="type-label text-[0.625rem] text-muted-foreground">
-                      Photo placeholder
-                    </p>
-                  ) : null}
-                </div>
-              </div>
+          ) : (
+            <div className="flex h-screen w-full items-center justify-center lg:h-full">
+              <Avatar name={profile.name} size="xl" />
             </div>
-          </GlassCard>
-
-          <GlassCard className="absolute -bottom-4 -right-3 hidden sm:block" contentClassName="px-3 py-2" tilt={4}>
-            <span className="type-label flex items-center gap-2 text-foreground">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
-              Frontend + Backend
-            </span>
-          </GlassCard>
+          )}
         </div>
       </Container>
     </div>
