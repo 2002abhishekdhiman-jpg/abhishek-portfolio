@@ -73,6 +73,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         ref={ref}
         className={buttonVariants({ variant, size, className })}
+        suppressHydrationWarning
         {...props}
       />
     );

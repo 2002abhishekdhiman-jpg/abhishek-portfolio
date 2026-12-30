@@ -23,6 +23,14 @@ const ParticleTextEffect = dynamic(
   },
 );
 
+const TubesBackground = dynamic(
+  () =>
+    import("@/components/ui/neon-flow").then((mod) => mod.TubesBackground),
+  {
+    ssr: false,
+  },
+);
+
 export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -73,7 +81,8 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
       className="relative flex min-h-screen items-center justify-center overflow-hidden border-b border-border"
       aria-label="Hero section"
     >
-      <Container className="flex min-w-0 max-w-none flex-col items-center gap-7 px-5 py-12 text-center sm:px-8 sm:py-16 lg:px-24">
+      <TubesBackground className="absolute inset-0 min-h-screen opacity-80 mix-blend-lighten" />
+      <Container className="relative z-10 flex min-w-0 max-w-none flex-col items-center gap-7 px-5 py-12 text-center sm:px-8 sm:py-16 lg:px-24">
         <p className="type-label inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[0.625rem] text-accent sm:text-xs">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
           {profile.title}

@@ -50,21 +50,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-dvh bg-background font-sans text-foreground">
+      <body className="min-h-dvh bg-background font-sans text-foreground" suppressHydrationWarning>
         <ThemeProvider>
           <MotionProvider>
             <StarsBackground className="min-h-dvh">{children}</StarsBackground>
           </MotionProvider>
           <ToastProvider />
         </ThemeProvider>
+        <Script
+          id="intro-boot"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k="portfolio-intro-seen";if(sessionStorage.getItem(k)==="1")return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("intro-pending");setTimeout(function(){document.documentElement.classList.remove("intro-pending")},9000)}catch(e){}})();`,
+          }}
+        />
       </body>
-      <Script
-        id="intro-boot"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `(function(){try{var k="portfolio-intro-seen";if(sessionStorage.getItem(k)==="1")return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("intro-pending");setTimeout(function(){document.documentElement.classList.remove("intro-pending")},9000)}catch(e){}})();`,
-        }}
-      />
     </html>
   );
 }
