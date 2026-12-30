@@ -104,12 +104,12 @@ type ApiResume = {
   updatedAt?: string;
 };
 
-const VERIFIED_IDENTITY = {
+export const VERIFIED_IDENTITY = {
   name: "Abhishek Dhiman",
   title: "Full Stack Developer",
 };
 
-const EMPTY_ABOUT: AboutContent = {
+export const EMPTY_ABOUT: AboutContent = {
   introduction: "",
   background: "",
   developmentInterests: "",
@@ -298,21 +298,38 @@ function mapPost(item: ApiPost): BlogPost {
 /** Frontend portfolio data source backed by the Express API. */
 export const apiPortfolioService: PortfolioService = {
   async getProfile() {
-    return mapProfile(await apiGet<ApiProfile>("/profile"));
+    try {
+      return mapProfile(await apiGet<ApiProfile>("/profile"));
+    } catch {
+      return {
+        ...VERIFIED_IDENTITY,
+        shortBio: "",
+        socials: [],
+        about: EMPTY_ABOUT,
+      };
+    }
   },
 
   async getProjects() {
-    const items = await apiGet<ApiProject[]>(
-      "/projects?limit=100&sort=order&order=asc",
-    );
-    return items.map(mapProject);
+    try {
+      const items = await apiGet<ApiProject[]>(
+        "/projects?limit=100&sort=order&order=asc",
+      );
+      return items.map(mapProject);
+    } catch {
+      return [];
+    }
   },
 
   async getFeaturedProjects() {
-    const items = await apiGet<ApiProject[]>(
-      "/projects?limit=6&featured=true&sort=order&order=asc",
-    );
-    return items.map(mapProject);
+    try {
+      const items = await apiGet<ApiProject[]>(
+        "/projects?limit=6&featured=true&sort=order&order=asc",
+      );
+      return items.map(mapProject);
+    } catch {
+      return [];
+    }
   },
 
   async getProjectBySlug(slug) {
@@ -324,43 +341,63 @@ export const apiPortfolioService: PortfolioService = {
       if (error instanceof ApiClientError && error.status === 404) {
         return null;
       }
-      throw error;
+      return null;
     }
   },
 
   async getSkillCategories() {
-    const items = await apiGet<ApiSkill[]>(
-      "/skills?limit=100&sort=category&order=asc",
-    );
-    return mapSkills(items);
+    try {
+      const items = await apiGet<ApiSkill[]>(
+        "/skills?limit=100&sort=category&order=asc",
+      );
+      return mapSkills(items);
+    } catch {
+      return [];
+    }
   },
 
   async getExperience() {
-    const items = await apiGet<ApiExperience[]>(
-      "/experience?limit=100&sort=order&order=asc",
-    );
-    return items.map(mapExperience);
+    try {
+      const items = await apiGet<ApiExperience[]>(
+        "/experience?limit=100&sort=order&order=asc",
+      );
+      return items.map(mapExperience);
+    } catch {
+      return [];
+    }
   },
 
   async getEducation() {
-    const items = await apiGet<ApiEducation[]>(
-      "/education?limit=100&sort=order&order=asc",
-    );
-    return items.map(mapEducation);
+    try {
+      const items = await apiGet<ApiEducation[]>(
+        "/education?limit=100&sort=order&order=asc",
+      );
+      return items.map(mapEducation);
+    } catch {
+      return [];
+    }
   },
 
   async getServices() {
-    const items = await apiGet<ApiService[]>(
-      "/services?limit=100&sort=order&order=asc",
-    );
-    return items.map(mapService);
+    try {
+      const items = await apiGet<ApiService[]>(
+        "/services?limit=100&sort=order&order=asc",
+      );
+      return items.map(mapService);
+    } catch {
+      return [];
+    }
   },
 
   async getPosts() {
-    const items = await apiGet<ApiPost[]>(
-      "/blog/posts?limit=100&sort=publishedAt&order=desc",
-    );
-    return items.map(mapPost);
+    try {
+      const items = await apiGet<ApiPost[]>(
+        "/blog/posts?limit=100&sort=publishedAt&order=desc",
+      );
+      return items.map(mapPost);
+    } catch {
+      return [];
+    }
   },
 
   async getPostBySlug(slug) {
@@ -368,20 +405,21 @@ export const apiPortfolioService: PortfolioService = {
       return mapPost(
         await apiGet<ApiPost>(`/blog/posts/${encodeURIComponent(slug)}`),
       );
-    } catch (error) {
-      if (error instanceof ApiClientError && error.status === 404) {
-        return null;
-      }
-      throw error;
+    } catch {
+      return null;
     }
   },
 
   async getResume(): Promise<ResumeInfo> {
-    const data = await apiGet<ApiResume>("/resume");
-    return {
-      available: Boolean(data.available),
-      fileUrl: data.fileUrl || undefined,
-      updatedAt: data.updatedAt || undefined,
-    };
+    try {
+      const data = await apiGet<ApiResume>("/resume");
+      return {
+        available: Boolean(data.available),
+        fileUrl: data.fileUrl || undefined,
+        updatedAt: data.updatedAt || undefined,
+      };
+    } catch {
+      return { available: false };
+    }
   },
 };

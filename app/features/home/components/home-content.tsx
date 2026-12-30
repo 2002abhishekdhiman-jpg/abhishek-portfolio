@@ -8,14 +8,40 @@ import { ServicesPreview } from "@/features/home/components/services-preview";
 import { SkillsOverview } from "@/features/home/components/skills-overview";
 import { cacheLife } from "next/cache";
 import { portfolioService } from "@/services";
+import {
+  EMPTY_ABOUT,
+  VERIFIED_IDENTITY,
+} from "@/services/api/api-portfolio-service";
+import type { Profile } from "@/types/portfolio";
 
 /** Async data part of the home page, rendered inside a Suspense boundary. */
 export async function HomeContent() {
   "use cache";
   cacheLife("minutes");
 
-  const [profile, featuredProjects, skillCategories, experience, services, posts] =
-    await Promise.all([
+  const fallbackProfile: Profile = {
+    ...VERIFIED_IDENTITY,
+    shortBio: "",
+    socials: [],
+    about: EMPTY_ABOUT,
+  };
+
+  let profile = fallbackProfile;
+  let featuredProjects: Awaited<ReturnType<typeof portfolioService.getFeaturedProjects>> = [];
+  let skillCategories: Awaited<ReturnType<typeof portfolioService.getSkillCategories>> = [];
+  let experience: Awaited<ReturnType<typeof portfolioService.getExperience>> = [];
+  let services: Awaited<ReturnType<typeof portfolioService.getServices>> = [];
+  let posts: Awaited<ReturnType<typeof portfolioService.getPosts>> = [];
+
+  try {
+    [
+      profile,
+      featuredProjects,
+      skillCategories,
+      experience,
+      services,
+      posts,
+    ] = await Promise.all([
       portfolioService.getProfile(),
       portfolioService.getFeaturedProjects(),
       portfolioService.getSkillCategories(),
@@ -23,6 +49,10 @@ export async function HomeContent() {
       portfolioService.getServices(),
       portfolioService.getPosts(),
     ]);
+  } catch {
+    // Keep the build working even if the portfolio API is temporarily
+    // unavailable or returns an unexpected response.
+  }
 
   return (
     <section aria-label="Portfolio home">
