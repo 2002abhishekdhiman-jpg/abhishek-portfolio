@@ -56,7 +56,7 @@ const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
 const DEFAULT_COLUMNS: FooterColumn[] = [
   { title: "Explore", links: [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "Projects", href: "/projects" }] },
   { title: "More", links: [{ label: "Skills", href: "/skills" }, { label: "Experience", href: "/experience" }, { label: "Contact", href: "/contact" }] },
-  { title: "Contact", links: [{ label: "2002abhishekdhiman@gmail.com", href: "mailto:2002abhishekdhiman@gmail.com" }] },
+  { title: "Contact", links: [{ label: "2002abhishekdhiman@gmail.com", href: "mailto:2002abhishekdhiman@gmail.com" }, { label: "Admin", href: "/admin/login" }] },
 ]
 
 const SANS_STACK = '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
