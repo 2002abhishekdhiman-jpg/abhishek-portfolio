@@ -4,6 +4,7 @@ import { MotionProvider } from "@/providers/motion-provider";
 import { StarsBackground } from "@/components/ui/stars";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { ToastProvider } from "@/providers/toast-provider";
+import Script from "next/script";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -57,6 +58,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ToastProvider />
         </ThemeProvider>
       </body>
+      <Script
+        id="intro-boot"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `(function(){try{var k="portfolio-intro-seen";if(sessionStorage.getItem(k)==="1")return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("intro-pending");setTimeout(function(){document.documentElement.classList.remove("intro-pending")},9000)}catch(e){}})();`,
+        }}
+      />
     </html>
   );
 }

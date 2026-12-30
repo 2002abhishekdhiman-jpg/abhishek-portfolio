@@ -12,9 +12,6 @@ const AskAbhishek = dynamic(() =>
 import { PortfolioIntro } from "@/components/intro/portfolio-intro";
 import { portfolioService } from "@/services";
 
-/** Runs before first paint: hides the site until the intro finishes or is skipped. */
-const INTRO_BOOT_SCRIPT = `(function(){try{var k="portfolio-intro-seen";if(sessionStorage.getItem(k)==="1")return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("intro-pending");setTimeout(function(){document.documentElement.classList.remove("intro-pending")},9000)}catch(e){}})();`;
-
 export default async function PublicLayout({ children }: { children: ReactNode }) {
   let logoName = "Abhishek Dhiman";
   let logoImage: string | undefined;
@@ -28,7 +25,6 @@ export default async function PublicLayout({ children }: { children: ReactNode }
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
       <PortfolioIntro>
         <a
           href="#main-content"

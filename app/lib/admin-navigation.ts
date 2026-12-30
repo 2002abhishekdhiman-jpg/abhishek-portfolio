@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Layers,
   Quote,
+  Send,
   Settings,
   Sparkles,
   UserRound,
@@ -50,7 +51,10 @@ export const adminNavGroups: AdminNavGroup[] = [
   },
   {
     label: "Inbox",
-    items: [{ label: "Messages", href: "/admin/messages", icon: Inbox, adminOnly: true }],
+    items: [
+      { label: "Messages", href: "/admin/messages", icon: Inbox, adminOnly: true },
+      { label: "Send Mail", href: "/admin/mail", icon: Send, adminOnly: true },
+    ],
   },
   {
     label: "Insights",
@@ -77,6 +81,7 @@ export const adminPageLabels: Record<string, string> = {
   testimonials: "Testimonials",
   blog: "Blog",
   messages: "Messages",
+  mail: "Send Mail",
   resume: "Resume",
   "ai-studio": "AI Studio",
   analytics: "Analytics",

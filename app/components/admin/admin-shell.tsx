@@ -22,7 +22,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogContent
           hideClose
-          className="left-0 top-0 h-dvh max-h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 gap-0 rounded-none border-y-0 border-l-0 p-0"
+          className="left-0 top-0 h-dvh max-h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 gap-0 rounded-none border-y-0 border-l-0 p-0 data-[state=open]:animate-slide-in-left"
         >
           <DialogTitle className="sr-only">Admin navigation</DialogTitle>
           <DialogDescription className="sr-only">

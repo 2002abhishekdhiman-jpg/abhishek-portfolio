@@ -30,6 +30,7 @@ import { skillsAdminRouter, skillsPublicRouter } from "./modules/skills/routes";
 import { testimonialsAdminRouter, testimonialsPublicRouter } from "./modules/testimonials/routes";
 import { uploadsAdminRouter } from "./modules/uploads/routes";
 import { usersAdminRouter } from "./modules/users/routes";
+import { mailAdminRouter } from "./modules/mail/routes";
 
 export function createApp() {
   const app = express();
@@ -131,6 +132,7 @@ export function createApp() {
   admin.use("/users", requirePermission("users:manage"), usersAdminRouter);
   admin.use("/settings", requirePermission("settings:manage"), settingsAdminRouter);
   admin.use("/contact", requirePermission("messages:manage"), contactAdminRouter);
+admin.use("/mail", requirePermission("messages:manage"), mailAdminRouter);
   admin.use("/analytics", requirePermission("analytics:read"), analyticsAdminRouter);
   admin.use("/uploads", requirePermission("content:write"), uploadsAdminRouter);
   admin.use("/newsletter", requirePermission("settings:manage"), newsletterAdminRouter);
