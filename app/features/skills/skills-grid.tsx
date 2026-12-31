@@ -13,7 +13,7 @@ export function SkillsGrid({
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {categories.map((category, index) => (
         <GlassCard key={category.id} contentClassName="flex h-full flex-col" tilt={6}>
-          <CardHeader className="flex-1">
+          <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <span className="type-label text-accent">
                 {String(index + 1).padStart(2, "0")}
