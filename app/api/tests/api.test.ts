@@ -52,6 +52,7 @@ describe("public read APIs", () => {
       "/api/skills",
       "/api/experience",
       "/api/education",
+      "/api/certification",
       "/api/services",
       "/api/testimonials",
       "/api/blog/posts",

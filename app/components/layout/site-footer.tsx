@@ -13,6 +13,7 @@ const exploreLinks = [
 
 const moreLinks = [
   { label: "Education", href: "/education" },
+  { label: "Certification", href: "/certification" },
   { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
   { label: "Resume", href: "/resume" },

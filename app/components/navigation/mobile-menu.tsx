@@ -55,6 +55,34 @@ export function MobileMenu({
         <nav aria-label="Primary mobile" className="flex-1 overflow-y-auto p-5">
           <ul className="flex flex-col gap-1">
             {links.map((link) => {
+              if (link.children) {
+                return (
+                  <li key={link.label} className="flex flex-col gap-1">
+                    <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      {link.label}
+                    </p>
+                    {link.children.map((child) => {
+                      const childActive = isHrefActive(child.href, pathname, hash);
+                      return (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => onOpenChange(false)}
+                          aria-current={childActive ? "page" : undefined}
+                          className={cn(
+                            "flex items-center justify-between rounded-lg px-3 py-3 pl-6 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            childActive
+                              ? "bg-secondary text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                          )}
+                        >
+                          {child.label}
+                        </Link>
+                      );
+                    })}
+                  </li>
+                );
+              }
               const active = isHrefActive(link.href, pathname, hash);
 
               return (

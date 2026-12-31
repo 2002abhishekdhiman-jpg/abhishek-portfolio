@@ -1,4 +1,5 @@
 import {
+  Award,
   BarChart3,
   Briefcase,
   FileDown,
@@ -43,6 +44,7 @@ export const adminNavGroups: AdminNavGroup[] = [
       { label: "Skills", href: "/admin/skills", icon: Wrench },
       { label: "Experience", href: "/admin/experience", icon: Briefcase },
       { label: "Education", href: "/admin/education", icon: GraduationCap },
+      { label: "Certification", href: "/admin/certification", icon: Award },
       { label: "Services", href: "/admin/services", icon: Layers },
       { label: "Testimonials", href: "/admin/testimonials", icon: Quote },
       { label: "Blog", href: "/admin/blog", icon: FileText },
@@ -77,6 +79,7 @@ export const adminPageLabels: Record<string, string> = {
   skills: "Skills",
   experience: "Experience",
   education: "Education",
+  certification: "Certification",
   services: "Services",
   testimonials: "Testimonials",
   blog: "Blog",

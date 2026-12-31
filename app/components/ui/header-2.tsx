@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ChevronDown } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
@@ -119,7 +120,7 @@ export function Header({
     <header className="sticky top-0 z-50 mx-auto w-full max-w-5xl px-3 pt-3 md:px-0 md:pt-4">
       <div
         className={cn(
-          'relative overflow-hidden rounded-2xl border border-white/20 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out',
+          'relative overflow-visible rounded-2xl border border-white/20 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out',
           'bg-[linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03)_34%,rgba(255,255,255,.01)_62%,rgba(255,255,255,.07)),rgba(10,12,16,.35)]',
           'shadow-[inset_1.5px_1.5px_0_rgba(255,255,255,.55),inset_-1px_-1px_0_rgba(255,255,255,.14),inset_0_18px_40px_-18px_rgba(255,255,255,.22),0_15px_35px_-18px_rgba(0,0,0,.45)]',
           scrolled && 'border-white/30 shadow-[inset_1.5px_1.5px_0_rgba(255,255,255,.55),inset_-1px_-1px_0_rgba(255,255,255,.14),inset_0_18px_40px_-18px_rgba(255,255,255,.22),0_20px_45px_-18px_rgba(0,0,0,.55)]',
@@ -127,7 +128,7 @@ export function Header({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_34%_at_18%_0%,rgba(255,255,255,.34),transparent_70%),radial-gradient(60%_22%_at_90%_100%,rgba(255,255,255,.14),transparent_70%),linear-gradient(115deg,transparent_38%,rgba(255,255,255,.07)_46%,transparent_54%)]"
+          className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(70%_34%_at_18%_0%,rgba(255,255,255,.34),transparent_70%),radial-gradient(60%_22%_at_90%_100%,rgba(255,255,255,.14),transparent_70%),linear-gradient(115deg,transparent_38%,rgba(255,255,255,.07)_46%,transparent_54%)]"
         />
         <nav
           className={cn(
@@ -140,7 +141,55 @@ export function Header({
           <Logo name={logoName} imageUrl={logoImage} />
           <div className="hidden items-center gap-2 md:flex">
             {navLinks.map((link) => {
-              const active = isActive(link.href);
+              const active = link.children
+                ? link.children.some((child) => isActive(child.href))
+                : isActive(link.href);
+              if (link.children) {
+                return (
+                  <div key={link.label} className="group relative">
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      className={buttonVariants({
+                        variant: 'ghost',
+                        className: cn('relative cursor-default', active && ACTIVE_PILL),
+                      })}
+                    >
+                      {link.label}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="ml-1 size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                      />
+                    </button>
+                    <div className="pointer-events-none absolute left-0 top-full z-50 translate-y-2 scale-95 pt-2 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
+                      <div
+                        role="menu"
+                        className="min-w-48 origin-top rounded-xl border border-white/20 bg-[linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04)_34%,rgba(255,255,255,.01)_62%,rgba(255,255,255,.08)),rgba(10,12,16,.72)] p-1.5 shadow-[inset_1.5px_1.5px_0_rgba(255,255,255,.4),0_18px_40px_-18px_rgba(0,0,0,.6)] backdrop-blur-xl"
+                      >
+                        {link.children.map((child) => {
+                          const childActive = isActive(child.href);
+                          return (
+                            <Link
+                              key={child.href}
+                              role="menuitem"
+                              href={child.href}
+                              aria-current={childActive ? 'page' : undefined}
+                              className={cn(
+                                'flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                                childActive
+                                  ? 'bg-white/15 text-foreground'
+                                  : 'text-muted-foreground hover:bg-white/10 hover:text-foreground',
+                              )}
+                            >
+                              {child.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={link.href}
@@ -204,6 +253,32 @@ export function Header({
         <div className="flex h-full w-full flex-col justify-between gap-y-2 p-4">
           <div className="grid gap-y-2">
             {navLinks.map((link) => {
+              if (link.children) {
+                return (
+                  <div key={link.label} data-mobile-menu-item className="grid gap-y-1">
+                    <p className="px-4 pt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      {link.label}
+                    </p>
+                    {link.children.map((child) => {
+                      const childActive = isActive(child.href);
+                      return (
+                        <Link
+                          key={child.href}
+                          aria-current={childActive ? 'page' : undefined}
+                          className={buttonVariants({
+                            variant: 'ghost',
+                            className: cn('justify-start pl-6', childActive && ACTIVE_PILL),
+                          })}
+                          href={child.href}
+                          onClick={() => setOpen(false)}
+                        >
+                          {child.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                );
+              }
               const active = isActive(link.href);
               return (
                 <Link

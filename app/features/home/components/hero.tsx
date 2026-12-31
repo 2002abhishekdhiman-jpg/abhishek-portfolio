@@ -33,6 +33,8 @@ const TubesBackground = dynamic(
 
 export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const githubJumpRef = useRef<HTMLSpanElement>(null);
+  const [jumping, setJumping] = useState(false);
   const [ready, setReady] = useState(false);
   const [isMobile] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
@@ -59,6 +61,34 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
       window.clearTimeout(fallback);
     };
   }, []);
+  // GitHub icon (with its text) jumps about 0.5 inches every 2 seconds.
+  useEffect(() => {
+    const jumper = githubJumpRef.current;
+    if (!jumper || prefersReducedMotion()) return;
+
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.15 });
+    tl.call(() => setJumping(true))
+      .to(jumper, { y: -48, duration: 0.32, ease: "power2.out" })
+      .to(jumper, { y: 0, duration: 0.36, ease: "power2.in" })
+      .to(
+        jumper,
+        { scaleY: 0.88, scaleX: 1.08, duration: 0.07, ease: "power1.out" },
+        "-=0.04",
+      )
+      .to(jumper, {
+        scaleY: 1,
+        scaleX: 1,
+        duration: 0.14,
+        ease: "back.out(2)",
+      })
+      .call(() => setJumping(false));
+
+    return () => {
+      tl.kill();
+      gsap.set(jumper, { clearProps: "transform" });
+    };
+  }, []);
+
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
     const sessionKey = "hero-name-animated";
@@ -128,15 +158,24 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
             </a>
           </Button>
           <div className="group relative">
-            <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-background/80 px-2 py-1 text-xs text-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              GitHub
-            </span>
             <Link
               href="/github"
               aria-label="GitHub activity"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-foreground backdrop-blur-md transition-colors hover:bg-white/20"
+              className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-foreground backdrop-blur-md transition-colors hover:bg-white/20"
             >
-              <FaGithub aria-hidden="true" className="size-5" />
+              <span
+                ref={githubJumpRef}
+                className="relative inline-flex h-full w-full origin-bottom items-center justify-center"
+              >
+                <span
+                  className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-background/80 px-2 py-1 text-xs text-foreground transition-opacity duration-200 ${
+                    jumping ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                  }`}
+                >
+                  {jumping ? "Give me attention" : "GitHub"}
+                </span>
+                <FaGithub aria-hidden="true" className="size-5" />
+              </span>
             </Link>
           </div>
           <div className="group relative">

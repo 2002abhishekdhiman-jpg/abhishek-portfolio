@@ -14,13 +14,19 @@ function DesktopNavFallback() {
     <nav aria-label="Primary" className="hidden md:block">
       <ul className="flex items-center gap-1">
         {navLinks.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className="inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
+          <li key={link.label}>
+            {link.children ? (
+              <span className="inline-flex cursor-default items-center rounded-md px-3 py-2 text-sm font-medium text-muted-foreground">
+                {link.label}
+              </span>
+            ) : (
+              <Link
+                href={link.href}
+                className="inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

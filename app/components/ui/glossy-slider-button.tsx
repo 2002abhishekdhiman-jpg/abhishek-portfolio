@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { MouseEventHandler, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import "./glossy-slider-button.css";
 
 type BaseProps = {
   children: ReactNode;

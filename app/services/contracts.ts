@@ -1,5 +1,6 @@
 import type {
   BlogPost,
+  CertificationEntry,
   ContactPayload,
   EducationEntry,
   ExperienceEntry,
@@ -23,6 +24,7 @@ export interface PortfolioService {
   getSkillCategories(): Promise<SkillCategory[]>;
   getExperience(): Promise<ExperienceEntry[]>;
   getEducation(): Promise<EducationEntry[]>;
+  getCertifications(): Promise<CertificationEntry[]>;
   getServices(): Promise<Service[]>;
   getPosts(): Promise<BlogPost[]>;
   getPostBySlug(slug: string): Promise<BlogPost | null>;

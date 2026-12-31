@@ -91,6 +91,17 @@ export type EducationEntry = {
   summary?: string;
 };
 
+export type CertificationEntry = {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  expiryDate?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  summary?: string;
+};
+
 export type ServiceIconName =
   | "fullstack"
   | "frontend"

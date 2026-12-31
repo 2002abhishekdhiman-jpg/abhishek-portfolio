@@ -4,6 +4,7 @@ import type {
   AboutContent,
   BlogBlock,
   BlogPost,
+  CertificationEntry,
   EducationEntry,
   ExperienceEntry,
   Profile,
@@ -70,6 +71,17 @@ type ApiEducation = {
   startDate: string;
   endDate?: string;
   location?: string;
+  summary?: string;
+};
+
+type ApiCertification = {
+  _id: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  expiryDate?: string;
+  credentialId?: string;
+  credentialUrl?: string;
   summary?: string;
 };
 
@@ -243,6 +255,19 @@ function mapEducation(item: ApiEducation): EducationEntry {
   };
 }
 
+function mapCertification(item: ApiCertification): CertificationEntry {
+  return {
+    id: item._id,
+    title: item.title,
+    issuer: item.issuer,
+    issueDate: item.issueDate,
+    expiryDate: item.expiryDate || undefined,
+    credentialId: item.credentialId || undefined,
+    credentialUrl: item.credentialUrl || undefined,
+    summary: item.summary || undefined,
+  };
+}
+
 function mapServiceIcon(value: string | undefined): ServiceIconName {
   const icons: ServiceIconName[] = [
     "fullstack",
@@ -382,6 +407,17 @@ export const apiPortfolioService: PortfolioService = {
         "/education?limit=100&sort=order&order=asc",
       );
       return items.map(mapEducation);
+    } catch {
+      return [];
+    }
+  },
+
+  async getCertifications() {
+    try {
+      const items = await apiGet<ApiCertification[]>(
+        "/certification?limit=100&sort=order&order=asc",
+      );
+      return items.map(mapCertification);
     } catch {
       return [];
     }

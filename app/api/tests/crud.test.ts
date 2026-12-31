@@ -335,6 +335,39 @@ describe("skills, experience, education, services, and testimonials", () => {
     educationId = "";
   });
 
+  it("handles certification CRUD", async () => {
+    const created = await editor
+      .post("/api/admin/certification")
+      .set("x-csrf-token", editorCsrf)
+      .send({
+        title: "Full Stack Certification",
+        issuer: "Example Academy",
+        issueDate: "2025-01",
+        credentialId: "CERT-123",
+        credentialUrl: "https://example.com/cert/123",
+        summary: "Test certification.",
+        order: 1,
+      });
+    expect(created.status).toBe(201);
+    const certificationId = created.body.data._id;
+    expect(created.body.data.credentialId).toBe("CERT-123");
+
+    const updated = await editor
+      .patch(`/api/admin/certification/${certificationId}`)
+      .set("x-csrf-token", editorCsrf)
+      .send({ published: false });
+    expect(updated.status).toBe(200);
+    expect(updated.body.data.published).toBe(false);
+
+    const publicList = await request(app).get("/api/certification");
+    expect(publicList.body.data.some((item: { _id: string }) => item._id === certificationId)).toBe(false);
+
+    const removed = await admin
+      .delete(`/api/admin/certification/${certificationId}`)
+      .set("x-csrf-token", adminCsrf);
+    expect(removed.status).toBe(200);
+  });
+
   it("handles services CRUD with image and publish state", async () => {
     const created = await editor
       .post("/api/admin/services")
