@@ -1,4 +1,4 @@
-import { apiGet } from "@/lib/api-client";
+import { apiGet } from "@/lib/api-get";
 import type { GitHubContributions, GitHubEvent, GitHubRepo, GitHubUser } from "@/types/github";
 
 export type GitHubUserResult = {

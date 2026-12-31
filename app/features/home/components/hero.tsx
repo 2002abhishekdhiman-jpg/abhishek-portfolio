@@ -36,9 +36,16 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
   const githubJumpRef = useRef<HTMLSpanElement>(null);
   const [jumping, setJumping] = useState(false);
   const [ready, setReady] = useState(false);
-  const [isMobile] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
-  );
+  // Wait for mount before picking the background. The server cannot know the
+  // screen width, so a different first render would break hydration.
+  const [viewport, setViewport] = useState<"pending" | "mobile" | "desktop">("pending");
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => setViewport(query.matches ? "mobile" : "desktop");
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   useEffect(() => {
     const check = () => {
       try {
@@ -114,14 +121,14 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
       className="relative flex min-h-screen items-center justify-center overflow-hidden border-b border-border"
       aria-label="Hero section"
     >
-      {isMobile ? (
+      {viewport === "mobile" ? (
         <div
           aria-hidden="true"
           className="absolute inset-0 min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(249,103,251,0.18),_transparent_60%),radial-gradient(ellipse_at_bottom,_rgba(83,188,40,0.12),_transparent_60%)]"
         />
-      ) : (
+      ) : viewport === "desktop" ? (
         <TubesBackground className="absolute inset-0 min-h-screen opacity-80 mix-blend-lighten" />
-      )}
+      ) : null}
       <Container className="relative z-10 flex min-w-0 max-w-none flex-col items-center gap-7 px-5 py-12 text-center sm:px-8 sm:py-16 lg:px-24">
         <p className="type-label inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[0.625rem] text-accent sm:text-xs">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />

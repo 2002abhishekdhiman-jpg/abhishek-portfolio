@@ -18,6 +18,7 @@ export const SelectTrigger = forwardRef<
   return (
     <SelectPrimitive.Trigger
       ref={ref}
+      suppressHydrationWarning
       className={cn(
         "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground transition-colors",
         "placeholder:text-muted-foreground data-[placeholder]:text-muted-foreground",

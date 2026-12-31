@@ -27,11 +27,24 @@ export function TubesBackground({
 
   useEffect(() => {
     let mounted = true;
-    let cleanup: (() => void) | undefined;
+    let app: { dispose?: () => void; three?: any } | null = null;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const nextFrame = () =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
     const initTubes = async () => {
-      if (!canvasRef.current) return;
       try {
+        // Wait until the canvas has a real size. A 0x0 canvas makes the WebGPU
+        // renderer create an empty color buffer and log a warning.
+        for (let attempt = 0; attempt < 120 && mounted; attempt += 1) {
+          const host = canvas.parentElement;
+          if (host && host.offsetWidth > 0 && host.offsetHeight > 0) break;
+          await nextFrame();
+        }
+        if (!mounted) return;
+
         // We use the specific build from the CDN as it contains the exact effect requested.
         // Turbopack cannot resolve remote dynamic imports, so we use a runtime-only
         // import via new Function to bypass static bundling.
@@ -45,7 +58,7 @@ export function TubesBackground({
         const TubesCursor = module.default;
 
         if (!mounted) return;
-        const app = TubesCursor(canvasRef.current, {
+        app = TubesCursor(canvas, {
           tubes: {
             colors: ["#f967fb", "#53bc28", "#6958d5"],
             lights: {
@@ -57,20 +70,26 @@ export function TubesBackground({
         tubesRef.current = app;
         setIsLoaded(true);
 
-        // Handle resize if the library doesn't automatically
-        const handleResize = () => {
-          // The library might handle it, but typically we ensure canvas matches container
-          // For this specific lib, it likely attaches to window resize or we might need to manually resize
-        };
-        window.addEventListener("resize", handleResize);
-
-        cleanup = () => {
-          window.removeEventListener("resize", handleResize);
-          // If the library has a destroy method, call it
-          // app.destroy?.();
-          // Based on typical threejs-components, it might not have an explicit destroy exposed easily
-          // but we should at least nullify the ref
-        };
+        // The library resizes to the parent size on every resize and on first
+        // render. Skip empty sizes so it never asks WebGPU/WebGL for a 0x0 buffer.
+        const host = app?.three;
+        const originalResize = host?.resize?.bind(host);
+        if (host && originalResize) {
+          host.resize = (...args: unknown[]) => {
+            const parent = canvas.parentElement;
+            if (!parent || parent.offsetWidth === 0 || parent.offsetHeight === 0) return;
+            originalResize(...args);
+          };
+        }
+        const renderer = host?.renderer;
+        const originalSetSize = renderer?.setSize?.bind(renderer);
+        if (renderer && originalSetSize) {
+          renderer.setSize = (width: number, height: number, ...rest: unknown[]) => {
+            if (!Number.isFinite(width) || !Number.isFinite(height)) return;
+            if (width <= 0 || height <= 0) return;
+            return originalSetSize(width, height, ...rest);
+          };
+        }
       } catch (error) {
         console.error("Failed to load TubesCursor:", error);
       }
@@ -80,7 +99,17 @@ export function TubesBackground({
 
     return () => {
       mounted = false;
-      if (cleanup) cleanup();
+      // The library logs "dispose" on cleanup. Keep the console clean.
+      const originalLog = console.log;
+      try {
+        console.log = () => {};
+        app?.dispose?.();
+      } catch {
+        // Ignore cleanup errors from the external library.
+      } finally {
+        console.log = originalLog;
+      }
+      tubesRef.current = null;
     };
   }, []);
 

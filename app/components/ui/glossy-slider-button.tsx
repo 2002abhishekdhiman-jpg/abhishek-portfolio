@@ -76,6 +76,7 @@ export function GlossySliderButton(props: GlossySliderButtonProps) {
           download
           className={classes}
           onClick={props.onClick}
+          suppressHydrationWarning
         >
           {content}
         </a>
@@ -90,6 +91,7 @@ export function GlossySliderButton(props: GlossySliderButtonProps) {
           rel="noopener noreferrer"
           className={classes}
           onClick={props.onClick}
+          suppressHydrationWarning
         >
           {content}
         </a>
@@ -97,7 +99,7 @@ export function GlossySliderButton(props: GlossySliderButtonProps) {
     }
 
     return (
-      <Link href={props.href} className={classes} onClick={props.onClick}>
+      <Link href={props.href} className={classes} onClick={props.onClick} suppressHydrationWarning>
         {content}
       </Link>
     );
@@ -109,6 +111,7 @@ export function GlossySliderButton(props: GlossySliderButtonProps) {
       className={classes}
       onClick={props.onClick}
       disabled={disabled}
+      suppressHydrationWarning
     >
       {content}
     </button>

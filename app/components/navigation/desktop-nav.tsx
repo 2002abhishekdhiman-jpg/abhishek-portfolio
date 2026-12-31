@@ -28,8 +28,10 @@ export function DesktopNav({ links = navLinks, className }: DesktopNavProps) {
           if (link.children) {
             return (
               <li key={link.label} className="group relative">
-                <button
-                  type="button"
+                {/* A span, not a button: browser extensions add extra
+                    attributes to real buttons and break hydration. */}
+                <span
+                  tabIndex={0}
                   aria-haspopup="menu"
                   className={cn(
                     linkClassName,
@@ -44,7 +46,7 @@ export function DesktopNav({ links = navLinks, className }: DesktopNavProps) {
                     aria-hidden="true"
                     className="ml-1 size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
                   />
-                </button>
+                </span>
                 <div className="pointer-events-none absolute left-0 top-full z-50 translate-y-2 scale-95 pt-2 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
                   <div
                     role="menu"

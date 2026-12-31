@@ -1,4 +1,5 @@
-import { ApiClientError, apiGet } from "@/lib/api-client";
+import { ApiClientError } from "@/lib/api-client";
+import { apiGet } from "@/lib/api-get";
 import type { PortfolioService } from "@/services/contracts";
 import type {
   AboutContent,

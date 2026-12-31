@@ -1,5 +1,3 @@
-import { cache } from "react";
-
 export type ApiErrorBody = {
   success: false;
   error: {
@@ -38,7 +36,7 @@ export class ApiClientError extends Error {
 
 /** Default backend port. Keep in sync with PORT in the root .env file. */
 const DEFAULT_API_URL = "http://localhost:5000/api";
-const REQUEST_TIMEOUT_MS = 10_000;
+export const REQUEST_TIMEOUT_MS = 10_000;
 
 function stripTrailingSlash(value: string) {
   return value.replace(/\/+$/, "");
@@ -75,7 +73,7 @@ export function getApiBaseUrl() {
   return explicit || DEFAULT_API_URL;
 }
 
-async function parseJson(response: Response): Promise<unknown> {
+export async function parseJson(response: Response): Promise<unknown> {
   try {
     return await response.json();
   } catch {
@@ -83,7 +81,7 @@ async function parseJson(response: Response): Promise<unknown> {
   }
 }
 
-function isEnvelope(body: unknown): body is ApiEnvelope<unknown> {
+export function isEnvelope(body: unknown): body is ApiEnvelope<unknown> {
   return (
     typeof body === "object" &&
     body !== null &&
@@ -91,46 +89,3 @@ function isEnvelope(body: unknown): body is ApiEnvelope<unknown> {
     typeof (body as { success: unknown }).success === "boolean"
   );
 }
-
-/**
- * Server-side GET helper.
- * - Never caches data (portfolio content should be fresh).
- * - Throws ApiClientError with a safe message when the API is down or refuses.
- * - Returns the "data" field of the standard API envelope.
- */
-export const apiGet = cache(async function apiGet<T>(path: string): Promise<T> {
-  const url = `${getApiBaseUrl()}${path.startsWith("/") ? path : `/${path}`}`;
-
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      cache: "no-store",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch {
-    throw new ApiClientError(
-      "The portfolio service is not reachable right now. Please try again.",
-      { code: "API_UNAVAILABLE" },
-    );
-  }
-
-  const body = await parseJson(response);
-
-  if (isEnvelope(body) && body.success) {
-    return body.data as T;
-  }
-
-  if (isEnvelope(body) && !body.success) {
-    throw new ApiClientError(body.error.message, {
-      status: response.status,
-      code: body.error.code,
-    });
-  }
-
-  throw new ApiClientError("The portfolio service returned an invalid response.", {
-    status: response.status,
-    code: "INVALID_RESPONSE",
-  });
-});

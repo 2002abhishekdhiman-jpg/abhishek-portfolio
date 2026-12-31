@@ -11,6 +11,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         ref={ref}
         rows={rows}
+        suppressHydrationWarning
         className={cn(
           "flex min-h-28 w-full resize-y rounded-lg border border-border bg-surface px-3 py-2 text-sm leading-relaxed text-foreground transition-colors",
           "placeholder:text-muted-foreground",

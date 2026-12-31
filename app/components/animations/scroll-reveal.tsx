@@ -36,6 +36,19 @@ const SKIP_SELECTOR = [
   "header",
 ].join(",");
 
+/**
+ * React attaches an internal property to every DOM node it hydrates.
+ * Changing attributes or styles before that point makes hydration fail,
+ * because the server HTML no longer matches the client props.
+ */
+function isHydrated(el: HTMLElement): boolean {
+  return Object.keys(el).some(
+    (key) =>
+      key.startsWith("__reactFiber$") ||
+      key.startsWith("__reactInternalInstance$"),
+  );
+}
+
 function isRelevantMutation(records: MutationRecord[]) {
   return records.some((record) =>
     Array.from(record.addedNodes).some((node) => {
@@ -66,6 +79,8 @@ export function ScrollReveal() {
 
     const tweens: gsap.core.Tween[] = [];
     const revealed: HTMLElement[] = [];
+    let pendingHydration = false;
+    let hydrationTimer: number | null = null;
 
     const reveal = (
       el: HTMLElement,
@@ -96,6 +111,10 @@ export function ScrollReveal() {
       main.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
         if (el.closest(SKIP_SELECTOR)) return;
         if (el.dataset.gsapReveal === "1") return;
+        if (!isHydrated(el)) {
+          pendingHydration = true;
+          return;
+        }
 
         if (el.matches(".glass-slot, article, figure")) {
           reveal(el, {
@@ -148,6 +167,10 @@ export function ScrollReveal() {
       document
         .querySelectorAll<HTMLElement>(`footer.hwf-root ${FOOTER_SELECTOR}`)
         .forEach((el) => {
+          if (!isHydrated(el)) {
+            pendingHydration = true;
+            return;
+          }
           reveal(el, {
             from: { opacity: 0, y: 26 },
             to: { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
@@ -161,13 +184,21 @@ export function ScrollReveal() {
     let scanTimer: number | null = null;
     let idleId: number | null = null;
     let startTimer: number | null = null;
+    let retryCount = 0;
 
     const scan = () => {
       scheduled = false;
       if (disposed) return;
+      pendingHydration = false;
       animateMain();
       animateFooter();
       ScrollTrigger.refresh();
+      // Hydration can finish in stages. Try again for a few seconds for the
+      // elements that are still waiting for React.
+      if (pendingHydration && retryCount < 20) {
+        retryCount += 1;
+        hydrationTimer = window.setTimeout(scan, 250);
+      }
     };
     const scheduleScan = () => {
       if (scheduled || disposed) return;
@@ -213,6 +244,7 @@ export function ScrollReveal() {
       disposed = true;
       if (scanTimer !== null) window.clearTimeout(scanTimer);
       if (startTimer !== null) window.clearTimeout(startTimer);
+      if (hydrationTimer !== null) window.clearTimeout(hydrationTimer);
       if (idleId !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleId);
       }
