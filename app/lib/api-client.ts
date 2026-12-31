@@ -1,3 +1,5 @@
+import { cache } from "react";
+
 export type ApiErrorBody = {
   success: false;
   error: {
@@ -96,7 +98,7 @@ function isEnvelope(body: unknown): body is ApiEnvelope<unknown> {
  * - Throws ApiClientError with a safe message when the API is down or refuses.
  * - Returns the "data" field of the standard API envelope.
  */
-export async function apiGet<T>(path: string): Promise<T> {
+export const apiGet = cache(async function apiGet<T>(path: string): Promise<T> {
   const url = `${getApiBaseUrl()}${path.startsWith("/") ? path : `/${path}`}`;
 
   let response: Response;
@@ -131,4 +133,4 @@ export async function apiGet<T>(path: string): Promise<T> {
     status: response.status,
     code: "INVALID_RESPONSE",
   });
-}
+});

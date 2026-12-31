@@ -34,6 +34,9 @@ const TubesBackground = dynamic(
 export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const [isMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
+  );
   useEffect(() => {
     const check = () => {
       try {
@@ -81,7 +84,14 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
       className="relative flex min-h-screen items-center justify-center overflow-hidden border-b border-border"
       aria-label="Hero section"
     >
-      <TubesBackground className="absolute inset-0 min-h-screen opacity-80 mix-blend-lighten" />
+      {isMobile ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(249,103,251,0.18),_transparent_60%),radial-gradient(ellipse_at_bottom,_rgba(83,188,40,0.12),_transparent_60%)]"
+        />
+      ) : (
+        <TubesBackground className="absolute inset-0 min-h-screen opacity-80 mix-blend-lighten" />
+      )}
       <Container className="relative z-10 flex min-w-0 max-w-none flex-col items-center gap-7 px-5 py-12 text-center sm:px-8 sm:py-16 lg:px-24">
         <p className="type-label inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[0.625rem] text-accent sm:text-xs">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />

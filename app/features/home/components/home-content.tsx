@@ -7,7 +7,6 @@ import { Hero } from "@/features/home/components/hero";
 import { TechMarquee } from "@/features/home/components/tech-marquee";
 import { ServicesPreview } from "@/features/home/components/services-preview";
 import { SkillsOverview } from "@/features/home/components/skills-overview";
-import { cacheLife } from "next/cache";
 import { portfolioService } from "@/services";
 import {
   EMPTY_ABOUT,
@@ -17,9 +16,6 @@ import type { Profile } from "@/types/portfolio";
 
 /** Async data part of the home page, rendered inside a Suspense boundary. */
 export async function HomeContent() {
-  "use cache";
-  cacheLife("minutes");
-
   const fallbackProfile: Profile = {
     ...VERIFIED_IDENTITY,
     shortBio: "",

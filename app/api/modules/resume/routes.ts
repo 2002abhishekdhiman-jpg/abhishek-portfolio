@@ -6,6 +6,7 @@ import {
   deleteResumeVersionController,
   getAdminResumeController,
   getResumeController,
+  getResumeFileController,
   updateResumeController,
   uploadResumeController,
 } from "./controller";
@@ -13,6 +14,11 @@ import { resumeUpdateSchema, resumeVersionParamSchema } from "./validation";
 
 export const resumePublicRouter = Router();
 resumePublicRouter.get("/", getResumeController);
+resumePublicRouter.get(
+  "/file/:versionId",
+  validate(resumeVersionParamSchema, "params"),
+  getResumeFileController,
+);
 
 export const resumeAdminRouter = Router();
 resumeAdminRouter.get("/", getAdminResumeController);

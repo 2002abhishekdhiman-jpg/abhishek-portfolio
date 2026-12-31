@@ -484,7 +484,7 @@ export default function HalftoneWordmarkFooter({
       </div>
       <div className="hwf-rule">
         {backToTop ? (
-          <button type="button" className="hwf-up" onClick={toTop}>
+          <button type="button" className="hwf-up" onClick={toTop} suppressHydrationWarning>
             Back to top ↑
           </button>
         ) : null}

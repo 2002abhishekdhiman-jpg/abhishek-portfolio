@@ -6,12 +6,14 @@ export const SKILL_CATEGORIES = [
   "database",
   "programming",
   "tools",
+  "animation",
   "other",
 ] as const;
 
 const skillSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
+    logo: { type: String, default: "", trim: true, maxlength: 60 },
     category: { type: String, required: true, enum: SKILL_CATEGORIES, index: true },
     description: { type: String, default: "", trim: true, maxlength: 500 },
     featured: { type: Boolean, default: false, index: true },

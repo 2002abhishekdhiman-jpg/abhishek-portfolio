@@ -48,9 +48,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // Keep client-side navigation cache short so edits show up immediately.
     staleTimes: {
-      dynamic: 300,
-      static: 1800,
+      dynamic: 0,
+      static: 0,
     },
   },
   cacheComponents: true,

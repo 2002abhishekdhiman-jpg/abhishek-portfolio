@@ -1,5 +1,6 @@
 import { ImageIcon } from "lucide-react";
 import Image from "next/image";
+import { optimizeImageUrl } from "@/lib/image-url";
 import type { ProjectScreenshot } from "@/types/portfolio";
 
 export function ProjectGallery({
@@ -21,7 +22,7 @@ export function ProjectGallery({
           <div className="relative aspect-[16/10] bg-secondary/50">
             {shot.src ? (
               <Image
-                src={shot.src}
+                src={optimizeImageUrl(shot.src, 800)}
                 alt={shot.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

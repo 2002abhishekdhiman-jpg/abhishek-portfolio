@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { CheckboxField, Field } from "@/components/admin/form-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,12 @@ type ResumeDoc = {
   bytes: number;
   versions: ResumeVersion[];
 };
+
+/** Same-origin URL for a resume version. `?download=1` sends it as a download. */
+function resumeFileHref(versionId: string, download = false) {
+  const base = `/resume-file/${versionId}`;
+  return download ? `${base}?download=1` : base;
+}
 
 const EMPTY_DOC: ResumeDoc = {
   available: false,
@@ -210,13 +217,13 @@ export function ResumeManager() {
       render: (version) => (
         <div className="flex flex-wrap items-center gap-1.5">
           <Button type="button" variant="outline" size="sm" asChild>
-            <a href={version.url} target="_blank" rel="noreferrer">
+            <a href={resumeFileHref(version.id)} target="_blank" rel="noreferrer">
               <ExternalLink aria-hidden="true" />
               Preview
             </a>
           </Button>
           <Button type="button" variant="outline" size="sm" asChild>
-            <a href={version.url} download={version.originalName || "resume.pdf"}>
+            <a href={resumeFileHref(version.id, true)} download={version.originalName || "resume.pdf"}>
               <Download aria-hidden="true" />
               Download
             </a>
@@ -260,19 +267,21 @@ export function ResumeManager() {
         title="Resume"
         description="Upload, replace, preview, and manage resume versions. PDF only, up to 10 MB."
         actions={
-          <Button
+          <GlossySliderButton
             type="button"
             variant="accent"
+            icon={
+              uploading ? (
+                <Spinner size="sm" label="Uploading resume" className="text-accent-foreground" />
+              ) : (
+                <Upload aria-hidden="true" />
+              )
+            }
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading || loading}
           >
-            {uploading ? (
-              <Spinner size="sm" label="Uploading resume" className="text-accent-foreground" />
-            ) : (
-              <Upload aria-hidden="true" />
-            )}
             {doc.currentVersionId ? "Replace resume" : "Upload resume"}
-          </Button>
+          </GlossySliderButton>
         }
       />
       <input
@@ -334,13 +343,28 @@ export function ResumeManager() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button type="button" variant="outline" size="sm" asChild>
-                      <a href={doc.fileUrl} target="_blank" rel="noreferrer">
+                      <a
+                        href={
+                          doc.currentVersionId
+                            ? resumeFileHref(doc.currentVersionId)
+                            : doc.fileUrl
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <ExternalLink aria-hidden="true" />
                         Preview
                       </a>
                     </Button>
                     <Button type="button" variant="outline" size="sm" asChild>
-                      <a href={doc.fileUrl} download={doc.fileName || "resume.pdf"}>
+                      <a
+                        href={
+                          doc.currentVersionId
+                            ? resumeFileHref(doc.currentVersionId, true)
+                            : doc.fileUrl
+                        }
+                        download={doc.fileName || "resume.pdf"}
+                      >
                         <Download aria-hidden="true" />
                         Download
                       </a>

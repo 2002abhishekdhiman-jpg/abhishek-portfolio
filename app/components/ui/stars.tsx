@@ -108,18 +108,6 @@ export function StarsBackground({
   const springX = useSpring(offsetX, transition);
   const springY = useSpring(offsetY, transition);
 
-  const handleMouseMove = React.useCallback(
-    (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-      const newOffsetX = -(e.clientX - centerX) * factor;
-      const newOffsetY = -(e.clientY - centerY) * factor;
-      offsetX.set(newOffsetX);
-      offsetY.set(newOffsetY);
-    },
-    [offsetX, offsetY, factor],
-  );
-
   return (
     <div
       data-slot="stars-background"
@@ -127,19 +115,18 @@ export function StarsBackground({
         `relative size-full ${background}`,
         className,
       )}
-      onMouseMove={handleMouseMove}
       {...props}
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <motion.div style={{ x: springX, y: springY }}>
           <StarLayer
-            count={1000}
+            count={isLight ? 600 : 300}
             size={1}
             transition={{ repeat: Infinity, duration: speed, ease: "linear" }}
             starColor={resolvedStarColor}
           />
           <StarLayer
-            count={400}
+            count={isLight ? 200 : 100}
             size={2}
             transition={{
               repeat: Infinity,
@@ -149,7 +136,7 @@ export function StarsBackground({
             starColor={resolvedStarColor}
           />
           <StarLayer
-            count={200}
+            count={isLight ? 100 : 50}
             size={3}
             transition={{
               repeat: Infinity,

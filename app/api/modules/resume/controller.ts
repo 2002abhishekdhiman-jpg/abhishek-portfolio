@@ -13,6 +13,16 @@ export async function getAdminResumeController(_req: Request, res: Response) {
   sendSuccess(res, await resumeService.getAdminResume());
 }
 
+export async function getResumeFileController(req: Request, res: Response) {
+  const { versionId } = getValidated<{ versionId: string }>(res, "params");
+  const file = await resumeService.getResumeFile(versionId);
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader("Content-Length", String(file.buffer.length));
+  res.setHeader("Content-Disposition", `inline; filename="${file.fileName}"`);
+  res.setHeader("Cache-Control", "no-store");
+  res.end(file.buffer);
+}
+
 export async function updateResumeController(req: Request, res: Response) {
   const body = getValidated<ResumeUpdateInput>(res, "body");
   sendSuccess(res, await resumeService.updateResume(body, req));

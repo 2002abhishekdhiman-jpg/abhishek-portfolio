@@ -152,6 +152,7 @@ export function AskAbhishek() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
+        suppressHydrationWarning
         className={`fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 sm:bottom-6 sm:right-6 ${
           isOpen ? "pointer-events-none scale-90 opacity-0" : "scale-100 opacity-100"
         }`}
@@ -257,6 +258,7 @@ export function AskAbhishek() {
                         key={question}
                         type="button"
                         onClick={() => handleSuggestedQuestion(question)}
+                        suppressHydrationWarning
                         className="rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs text-foreground hover:bg-secondary transition-colors"
                       >
                         {escaped}

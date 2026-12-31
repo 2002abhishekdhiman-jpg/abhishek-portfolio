@@ -53,11 +53,19 @@ export type Project = {
   liveUrl?: string;
 };
 
+export type SkillItem = {
+  id: string;
+  name: string;
+  description: string;
+  /** Tech catalog key used to render the logo. */
+  logo?: string;
+};
+
 export type SkillCategory = {
   id: string;
   title: string;
   description: string;
-  skills: string[];
+  skills: SkillItem[];
   /** True when the list is sample content, not a verified skill list. */
   isDemo: boolean;
 };
@@ -121,6 +129,8 @@ export type ResumeInfo = {
   available: boolean;
   /** Public path to the PDF, for example "/resume.pdf". */
   fileUrl?: string;
+  /** Same file, sent as a download. */
+  downloadUrl?: string;
   updatedAt?: string;
 };
 

@@ -11,6 +11,7 @@ import { ImageUploader } from "@/components/admin/image-uploader";
 import { TagInput } from "@/components/admin/tag-input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -196,10 +197,14 @@ function ServiceForm({
         <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
           Cancel
         </Button>
-        <Button type="submit" variant="accent" disabled={saving}>
-          {saving ? <Spinner size="sm" label="Saving service" className="text-accent-foreground" /> : null}
+        <GlossySliderButton
+          type="submit"
+          variant="accent"
+          disabled={saving}
+          icon={saving ? <Spinner size="sm" label="Saving service" className="text-accent-foreground" /> : undefined}
+        >
           {initial ? "Save changes" : "Create service"}
-        </Button>
+        </GlossySliderButton>
       </DialogFooter>
     </form>
   );
@@ -325,17 +330,17 @@ export function ServicesManager() {
         title="Services"
         description="Manage service offerings, features, images, order, and publication state."
         actions={
-          <Button
+          <GlossySliderButton
             type="button"
             variant="accent"
+            icon={<Plus aria-hidden="true" />}
             onClick={() => {
               setEditing(null);
               setDialogOpen(true);
             }}
           >
-            <Plus aria-hidden="true" />
             Add service
-          </Button>
+          </GlossySliderButton>
         }
       />
 

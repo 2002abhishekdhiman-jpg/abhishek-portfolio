@@ -11,6 +11,7 @@ import { ImageUploader } from "@/components/admin/image-uploader";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -213,10 +214,14 @@ function TestimonialForm({
         <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
           Cancel
         </Button>
-        <Button type="submit" variant="accent" disabled={saving}>
-          {saving ? <Spinner size="sm" label="Saving testimonial" className="text-accent-foreground" /> : null}
+        <GlossySliderButton
+          type="submit"
+          variant="accent"
+          disabled={saving}
+          icon={saving ? <Spinner size="sm" label="Saving testimonial" className="text-accent-foreground" /> : undefined}
+        >
           {initial ? "Save changes" : "Add testimonial"}
-        </Button>
+        </GlossySliderButton>
       </DialogFooter>
     </form>
   );
@@ -383,17 +388,17 @@ export function TestimonialsManager() {
         title="Testimonials"
         description="Add real testimonials only. Approve before publishing."
         actions={
-          <Button
+          <GlossySliderButton
             type="button"
             variant="accent"
+            icon={<Plus aria-hidden="true" />}
             onClick={() => {
               setEditing(null);
               setDialogOpen(true);
             }}
           >
-            <Plus aria-hidden="true" />
             Add testimonial
-          </Button>
+          </GlossySliderButton>
         }
       />
 

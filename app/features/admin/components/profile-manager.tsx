@@ -7,6 +7,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { Field } from "@/components/admin/form-field";
 import { ImageUploader } from "@/components/admin/image-uploader";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
@@ -411,14 +412,20 @@ export function ProfileManager() {
           </GlassCard>
 
           <div className="sticky bottom-4 z-10 flex justify-end">
-            <Button type="submit" variant="accent" disabled={saving}>
-              {saving ? (
-                <Spinner size="sm" label="Saving profile" className="text-accent-foreground" />
-              ) : (
-                <Save aria-hidden="true" />
-              )}
+            <GlossySliderButton
+              type="submit"
+              variant="accent"
+              disabled={saving}
+              icon={
+                saving ? (
+                  <Spinner size="sm" label="Saving profile" className="text-accent-foreground" />
+                ) : (
+                  <Save aria-hidden="true" />
+                )
+              }
+            >
               Save profile
-            </Button>
+            </GlossySliderButton>
           </div>
         </form>
       )}

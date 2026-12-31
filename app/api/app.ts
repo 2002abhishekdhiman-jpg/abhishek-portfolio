@@ -95,16 +95,17 @@ export function createApp() {
     next();
   });
 
-  // Public read APIs with caching.
-  api.use("/profile", apiCache(300), profilePublicRouter);
-  api.use("/projects", apiCache(300), projectsPublicRouter);
-  api.use("/skills", apiCache(300), skillsPublicRouter);
-  api.use("/experience", apiCache(60), experiencePublicRouter);
-  api.use("/education", apiCache(60), educationPublicRouter);
-  api.use("/services", apiCache(300), servicesPublicRouter);
-  api.use("/testimonials", apiCache(300), testimonialsPublicRouter);
-  api.use("/blog", apiCache(300), blogPublicRouter);
-  api.use("/resume", apiCache(300), resumePublicRouter);
+  // Public read APIs. Portfolio content must always be fresh so admin edits
+  // show up immediately. These routes inherit the no-store header above.
+  api.use("/profile", profilePublicRouter);
+  api.use("/projects", projectsPublicRouter);
+  api.use("/skills", skillsPublicRouter);
+  api.use("/experience", experiencePublicRouter);
+  api.use("/education", educationPublicRouter);
+  api.use("/services", servicesPublicRouter);
+  api.use("/testimonials", testimonialsPublicRouter);
+  api.use("/blog", blogPublicRouter);
+  api.use("/resume", resumePublicRouter);
 
   // GitHub integration (public, read-only).
   api.use("/github/username", apiCache(60), githubUsernameRouter);

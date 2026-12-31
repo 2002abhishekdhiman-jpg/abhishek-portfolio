@@ -612,7 +612,13 @@ describe("uploads and resume versions", () => {
     const publicResume = await request(app).get("/api/resume");
     expect(publicResume.status).toBe(200);
     expect(publicResume.body.data.available).toBe(true);
-    expect(publicResume.body.data.fileUrl).toContain("/api/uploads/");
+    expect(publicResume.body.data.fileUrl).toContain("/api/resume/file/");
+    const fileRes = await request(app)
+      .get(publicResume.body.data.fileUrl)
+      .buffer(true);
+    expect(fileRes.status).toBe(200);
+    expect(fileRes.headers["content-type"]).toContain("application/pdf");
+    expect(fileRes.headers["content-disposition"]).toContain("inline");
 
     const active = await admin
       .post(`/api/admin/resume/versions/${firstVersion}/activate`)

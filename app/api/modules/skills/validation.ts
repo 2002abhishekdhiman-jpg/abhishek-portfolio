@@ -7,6 +7,7 @@ const categorySchema = z.enum([
   "database",
   "programming",
   "tools",
+  "animation",
   "other",
 ]);
 
@@ -21,6 +22,7 @@ export const adminSkillListQuerySchema = skillListQuerySchema.extend({
 
 export const skillCreateSchema = z.object({
   name: z.string().trim().min(1).max(80),
+  logo: z.string().trim().max(60).default(""),
   category: categorySchema,
   description: z.string().trim().max(500).default(""),
   featured: z.boolean().default(false),
@@ -31,6 +33,7 @@ export const skillCreateSchema = z.object({
 export const skillUpdateSchema = z
   .object({
     name: z.string().trim().min(1).max(80).optional(),
+    logo: z.string().trim().max(60).optional(),
     category: categorySchema.optional(),
     description: z.string().trim().max(500).optional(),
     featured: z.boolean().optional(),

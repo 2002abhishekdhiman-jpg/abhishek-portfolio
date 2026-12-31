@@ -7,6 +7,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { CheckboxField, Field } from "@/components/admin/form-field";
 import { TagInput } from "@/components/admin/tag-input";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
@@ -432,14 +433,20 @@ export function SettingsManager() {
           </GlassCard>
 
           <div className="sticky bottom-4 z-10 flex justify-end">
-            <Button type="submit" variant="accent" disabled={saving}>
-              {saving ? (
-                <Spinner size="sm" label="Saving settings" className="text-accent-foreground" />
-              ) : (
-                <Save aria-hidden="true" />
-              )}
+            <GlossySliderButton
+              type="submit"
+              variant="accent"
+              disabled={saving}
+              icon={
+                saving ? (
+                  <Spinner size="sm" label="Saving settings" className="text-accent-foreground" />
+                ) : (
+                  <Save aria-hidden="true" />
+                )
+              }
+            >
               Save settings
-            </Button>
+            </GlossySliderButton>
           </div>
         </form>
       )}

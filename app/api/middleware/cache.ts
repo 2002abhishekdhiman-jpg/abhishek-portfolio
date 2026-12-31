@@ -15,7 +15,6 @@ export function apiCache(ttlSeconds = 60, enabled = true) {
       return next();
     }
 
-    const ttl = ttlSeconds * 1000;
     res.setHeader(
       "Cache-Control",
       `public, max-age=${ttlSeconds}, stale-while-revalidate=${Math.floor(ttlSeconds / 2)}`,

@@ -8,6 +8,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { TechIcon } from "@/components/ui/tech-icon";
 import type { SkillCategory } from "@/types/portfolio";
 
 export function SkillsOverview({
@@ -59,8 +60,15 @@ export function SkillsOverview({
               <CardContent>
                 <ul className="flex flex-wrap gap-1.5" aria-label={`${category.title} skills`}>
                   {category.skills.slice(0, 5).map((skill) => (
-                    <li key={skill}>
-                      <Badge variant="secondary">{skill}</Badge>
+                    <li key={skill.id}>
+                      <Badge variant="secondary" className="gap-1.5">
+                        <TechIcon
+                          logo={skill.logo}
+                          name={skill.name}
+                          className="size-3.5 shrink-0"
+                        />
+                        {skill.name}
+                      </Badge>
                     </li>
                   ))}
                   {category.skills.length > 5 ? (

@@ -19,6 +19,8 @@ type BaseProps = {
 type LinkProps = BaseProps & {
   href: string;
   external?: boolean;
+  /** Render a plain link that downloads the file. */
+  download?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   disabled?: never;
   type?: never;
@@ -27,6 +29,7 @@ type LinkProps = BaseProps & {
 type ActionProps = BaseProps & {
   href?: undefined;
   external?: never;
+  download?: never;
   type?: "button" | "submit";
   onClick?: MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
@@ -67,6 +70,19 @@ export function GlossySliderButton(props: GlossySliderButtonProps) {
   );
 
   if (props.href !== undefined) {
+    if (props.download) {
+      return (
+        <a
+          href={props.href}
+          download
+          className={classes}
+          onClick={props.onClick}
+        >
+          {content}
+        </a>
+      );
+    }
+
     if (props.external) {
       return (
         <a

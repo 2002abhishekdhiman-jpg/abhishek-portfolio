@@ -21,6 +21,7 @@ import { ImageUploader } from "@/components/admin/image-uploader";
 import { TagInput } from "@/components/admin/tag-input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -540,10 +541,14 @@ function PostForm({
         <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
           Cancel
         </Button>
-        <Button type="submit" variant="accent" disabled={saving}>
-          {saving ? <Spinner size="sm" label="Saving post" className="text-accent-foreground" /> : null}
+        <GlossySliderButton
+          type="submit"
+          variant="accent"
+          disabled={saving}
+          icon={saving ? <Spinner size="sm" label="Saving post" className="text-accent-foreground" /> : undefined}
+        >
           {initial ? "Save changes" : "Create post"}
-        </Button>
+        </GlossySliderButton>
       </DialogFooter>
     </form>
   );
@@ -651,10 +656,14 @@ function CategoryForm({
         <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
           Cancel
         </Button>
-        <Button type="submit" variant="accent" disabled={saving}>
-          {saving ? <Spinner size="sm" label="Saving category" className="text-accent-foreground" /> : null}
+        <GlossySliderButton
+          type="submit"
+          variant="accent"
+          disabled={saving}
+          icon={saving ? <Spinner size="sm" label="Saving category" className="text-accent-foreground" /> : undefined}
+        >
           {initial ? "Save changes" : "Create category"}
-        </Button>
+        </GlossySliderButton>
       </DialogFooter>
     </form>
   );
@@ -946,17 +955,17 @@ export function BlogManager() {
                 <option value="true">Published</option>
                 <option value="false">Drafts</option>
               </select>
-              <Button
+              <GlossySliderButton
                 type="button"
                 variant="accent"
+                icon={<Plus aria-hidden="true" />}
                 onClick={() => {
                   setEditingPost(null);
                   setPostDialogOpen(true);
                 }}
               >
-                <Plus aria-hidden="true" />
                 New post
-              </Button>
+              </GlossySliderButton>
             </div>
           </div>
 
@@ -986,17 +995,17 @@ export function BlogManager() {
             <p className="type-small text-muted-foreground">
               Categories organize posts on the blog. A category with posts cannot be deleted.
             </p>
-            <Button
+            <GlossySliderButton
               type="button"
               variant="accent"
+              icon={<FolderPlus aria-hidden="true" />}
               onClick={() => {
                 setEditingCategory(null);
                 setCategoryDialogOpen(true);
               }}
             >
-              <FolderPlus aria-hidden="true" />
               Add category
-            </Button>
+            </GlossySliderButton>
           </div>
           <AdminDataTable
             columns={categoryColumns}

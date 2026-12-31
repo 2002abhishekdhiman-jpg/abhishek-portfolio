@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { GlassCard } from "@/components/ui/glass-card";
+import { optimizeImageUrl } from "@/lib/image-url";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/portfolio";
 
@@ -35,7 +36,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       >
         {project.coverImage ? (
           <Image
-            src={project.coverImage}
+            src={optimizeImageUrl(project.coverImage, 800)}
             alt={`${project.title} cover image`}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"

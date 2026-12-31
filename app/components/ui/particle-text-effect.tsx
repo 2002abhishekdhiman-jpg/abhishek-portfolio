@@ -123,7 +123,14 @@ export function ParticleTextEffect({ text, className }: ParticleTextEffectProps)
   const [isMobile, setIsMobile] = useState(false);
   const [themeKey, setThemeKey] = useState(0);
   useEffect(() => {
-    const observer = new MutationObserver(() => setThemeKey((k) => k + 1));
+    let prevDark = document.documentElement.classList.contains("dark");
+    const observer = new MutationObserver(() => {
+      const nowDark = document.documentElement.classList.contains("dark");
+      if (nowDark !== prevDark) {
+        prevDark = nowDark;
+        setThemeKey((k) => k + 1);
+      }
+    });
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
@@ -138,8 +145,6 @@ export function ParticleTextEffect({ text, className }: ParticleTextEffectProps)
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const pixelSteps = 6;
-
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -153,6 +158,7 @@ export function ParticleTextEffect({ text, className }: ParticleTextEffectProps)
       ? { r: Number(match[0]), g: Number(match[1]), b: Number(match[2]) }
       : { r: 0, g: 0, b: 0 };
 
+    const pixelSteps = isMobile ? 10 : 6;
     const width = isMobile ? 720 : 1200;
     const height = isMobile && text.trim().includes(" ") ? 420 : 320;
     canvas.width = width;

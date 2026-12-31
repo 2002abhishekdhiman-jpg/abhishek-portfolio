@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Download, FileText } from "lucide-react";
+import { Download, ExternalLink, FileText } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ContentSkeleton } from "@/components/layout/content-skeleton";
@@ -49,16 +49,22 @@ async function ResumeContent() {
               </p>
             ) : null}
           </div>
-          <div>
+          <div className="flex flex-wrap gap-3">
             <GlossySliderButton
-              href={resume.fileUrl}
-              external
+              href={resume.downloadUrl ?? resume.fileUrl}
+              download
               variant="accent"
               size="lg"
               icon={<Download />}
             >
               Download PDF resume
             </GlossySliderButton>
+            <Button asChild variant="outline" size="lg">
+              <a href={resume.fileUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLink aria-hidden="true" className="size-4" />
+                Preview resume
+              </a>
+            </Button>
           </div>
         </GlassCard>
       ) : (

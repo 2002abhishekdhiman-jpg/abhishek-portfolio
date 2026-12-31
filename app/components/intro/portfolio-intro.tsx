@@ -345,6 +345,7 @@ function IntroOverlay({ onFinish }: { onFinish: () => void }) {
 export function PortfolioIntro({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"idle" | "playing" | "done">("idle");
   const [playedIntro, setPlayedIntro] = useState(false);
+  const dispatchedRef = useRef(false);
 
   useEffect(() => {
     let seen = false;
@@ -395,7 +396,10 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
     document.documentElement.classList.remove(PENDING_CLASS);
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 
+    if (dispatchedRef.current) return;
     const dispatch = () => {
+      if (dispatchedRef.current) return;
+      dispatchedRef.current = true;
       window.dispatchEvent(new Event("portfolio-intro-complete"));
     };
     const delay = playedIntro ? 850 : 0;

@@ -9,19 +9,29 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { CheckboxField, Field } from "@/components/admin/form-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { TechIcon } from "@/components/ui/tech-icon";
 import { Textarea } from "@/components/ui/textarea";
+import { SkillTechSelect } from "@/features/admin/components/skill-tech-select";
 import { adminErrorMessage, buildListUrl } from "@/features/admin/lib/list-query";
 import { useAdminList } from "@/features/admin/hooks/use-admin-list";
 import { adminApi } from "@/lib/admin-api-client";
+import {
+  SKILL_CATEGORY_LABELS,
+  findTechByName,
+  type SkillCategoryValue,
+  type TechCatalogItem,
+} from "@/lib/tech-catalog";
 
-type SkillCategory = "frontend" | "backend" | "database" | "programming" | "tools" | "other";
+type SkillCategory = SkillCategoryValue;
 
 type SkillRow = {
   _id: string;
   name: string;
+  logo?: string;
   category: SkillCategory;
   description?: string;
   featured: boolean;
@@ -29,20 +39,14 @@ type SkillRow = {
   order: number;
 };
 
-const CATEGORY_LABELS: Record<SkillCategory, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  database: "Database",
-  programming: "Programming",
-  tools: "Tools",
-  other: "Other",
-};
+const CATEGORY_LABELS = SKILL_CATEGORY_LABELS;
 
 const selectClassName =
   "flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50";
 
 type SkillFormValues = {
   name: string;
+  logo: string;
   category: SkillCategory;
   description: string;
   featured: boolean;
@@ -61,6 +65,7 @@ function SkillForm({
 }) {
   const [values, setValues] = useState<SkillFormValues>({
     name: initial?.name ?? "",
+    logo: initial?.logo || findTechByName(initial?.name)?.key || "",
     category: initial?.category ?? "frontend",
     description: initial?.description ?? "",
     featured: initial?.featured ?? false,
@@ -79,16 +84,22 @@ function SkillForm({
     setNameError("");
     setSaving(true);
     try {
+      const payload = {
+        ...values,
+        name: values.name.trim(),
+        logo: values.logo || findTechByName(values.name)?.key || "",
+        description: values.description.trim(),
+      };
       if (initial) {
         await adminApi(`/admin/skills/${initial._id}`, {
           method: "PATCH",
-          body: { ...values, name: values.name.trim(), description: values.description.trim() },
+          body: payload,
         });
         toast.success("Skill updated.");
       } else {
         await adminApi("/admin/skills", {
           method: "POST",
-          body: { ...values, name: values.name.trim(), description: values.description.trim() },
+          body: payload,
         });
         toast.success("Skill added.");
       }
@@ -103,13 +114,37 @@ function SkillForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Skill name" htmlFor="skill-name" required error={nameError}>
-          <Input
+        <Field
+          label="Skill name"
+          htmlFor="skill-name"
+          required
+          error={nameError}
+          hint="Search a tech to select its logo and category."
+        >
+          <SkillTechSelect
             id="skill-name"
             value={values.name}
-            onChange={(event) => setValues((prev) => ({ ...prev, name: event.target.value }))}
+            logo={values.logo}
             disabled={saving}
-            aria-invalid={Boolean(nameError)}
+            invalid={Boolean(nameError)}
+            onTextChange={(name) => {
+              const match = findTechByName(name);
+              setValues((prev) => ({
+                ...prev,
+                name,
+                logo: match?.key ?? "",
+                category: match?.category ?? prev.category,
+              }));
+            }}
+            onSelect={(tech: TechCatalogItem) => {
+              setValues((prev) => ({
+                ...prev,
+                name: tech.name,
+                logo: tech.key,
+                category: tech.category,
+                description: prev.description.trim() ? prev.description : tech.description,
+              }));
+            }}
           />
         </Field>
         <Field label="Category" htmlFor="skill-category" required>
@@ -175,10 +210,14 @@ function SkillForm({
         <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
           Cancel
         </Button>
-        <Button type="submit" variant="accent" disabled={saving}>
-          {saving ? <Spinner size="sm" label="Saving skill" className="text-accent-foreground" /> : null}
+        <GlossySliderButton
+          type="submit"
+          variant="accent"
+          disabled={saving}
+          icon={saving ? <Spinner size="sm" label="Saving skill" className="text-accent-foreground" /> : undefined}
+        >
           {initial ? "Save changes" : "Add skill"}
-        </Button>
+        </GlossySliderButton>
       </DialogFooter>
     </form>
   );
@@ -247,11 +286,14 @@ export function SkillsManager() {
       header: "Skill",
       sortKey: "name",
       render: (row) => (
-        <div className="min-w-0">
-          <p className="font-medium text-foreground">{row.name}</p>
-          {row.description ? (
-            <p className="type-small line-clamp-1 text-muted-foreground">{row.description}</p>
-          ) : null}
+        <div className="flex min-w-0 items-center gap-2.5">
+          <TechIcon logo={row.logo} name={row.name} className="size-6 shrink-0" />
+          <div className="min-w-0">
+            <p className="font-medium text-foreground">{row.name}</p>
+            {row.description ? (
+              <p className="type-small line-clamp-1 text-muted-foreground">{row.description}</p>
+            ) : null}
+          </div>
         </div>
       ),
     },
@@ -315,10 +357,14 @@ export function SkillsManager() {
         title="Skills"
         description="Manage skill categories, order, featured flags, and publication state."
         actions={
-          <Button type="button" variant="accent" onClick={openCreate}>
-            <Plus aria-hidden="true" />
+          <GlossySliderButton
+            type="button"
+            variant="accent"
+            icon={<Plus aria-hidden="true" />}
+            onClick={openCreate}
+          >
             Add skill
-          </Button>
+          </GlossySliderButton>
         }
       />
 

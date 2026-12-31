@@ -30,8 +30,24 @@ const resumeSchema = new Schema(
   { timestamps: true, versionKey: false },
 );
 
+/** PDF bytes for one resume version. Kept in its own document (16 MB limit). */
+const resumeFileSchema = new Schema(
+  {
+    versionId: { type: String, required: true, unique: true },
+    data: { type: Buffer, required: true },
+    mimeType: { type: String, default: "application/pdf" },
+    bytes: { type: Number, default: 0 },
+  },
+  { timestamps: { createdAt: true, updatedAt: false }, versionKey: false },
+);
+
 export type Resume = InferSchemaType<typeof resumeSchema>;
 export type ResumeVersion = InferSchemaType<typeof resumeVersionSchema>;
+export type ResumeFile = InferSchemaType<typeof resumeFileSchema>;
 
 export const ResumeModel: Model<Resume> =
   (models.Resume as Model<Resume>) ?? model<Resume>("Resume", resumeSchema);
+
+export const ResumeFileModel: Model<ResumeFile> =
+  (models.ResumeFile as Model<ResumeFile>) ??
+  model<ResumeFile>("ResumeFile", resumeFileSchema);

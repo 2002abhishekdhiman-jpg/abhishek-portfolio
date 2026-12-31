@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { optimizeImageUrl } from "@/lib/image-url";
 import { cn } from "@/lib/utils";
 
 const sizeMap = {
@@ -45,7 +46,7 @@ export function Avatar({ src, name, size = "md", className }: AvatarProps) {
     >
       {showImage && src ? (
         <Image
-          src={src}
+          src={optimizeImageUrl(src, px * 2)}
           alt={name}
           width={px}
           height={px}

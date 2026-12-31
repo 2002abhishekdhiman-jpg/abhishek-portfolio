@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Project report for Abhishek Portfolio - AI powered full stack developer portfolio." />
+  <title>Abhishek Portfolio | Project Report</title>
+  <style>
+    :root {
+      --bg: #f6f8fd;
+      --bg-2: #eef3fc;
+      --card: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #5b6780;
+      --accent: #4f6ef7;
+      --accent-2: #0891b2;
+      --accent-3: #db2777;
+      --green: #059669;
+      --amber: #d97706;
+      --radius: 18px;
+      --nav-h: 64px;
+      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Animated background ---------- */
+    .bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(79, 110, 247, 0.14), transparent 60%),
+        radial-gradient(900px 600px at 100% 0%, rgba(8, 145, 178, 0.10), transparent 55%),
+        radial-gradient(1000px 700px at 50% 110%, rgba(219, 39, 119, 0.08), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -2px;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 78%);
+      animation: gridDrift 24s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(56px, 56px, 0);
+      }
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.32;
+      animation: floatBlob 16s ease-in-out infinite alternate;
+    }
+
+    .blob.b1 {
+      width: 380px;
+      height: 380px;
+      background: #8fa8ff;
+      top: 8%;
+      left: -120px;
+    }
+
+    .blob.b2 {
+      width: 320px;
+      height: 320px;
+      background: #67d7ee;
+      top: 45%;
+      right: -120px;
+      animation-delay: -5s;
+    }
+
+    .blob.b3 {
+      width: 300px;
+      height: 300px;
+      background: #f9a8d4;
+      bottom: -100px;
+      left: 35%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(40px, -30px) scale(1.12);
+      }
+
+      100% {
+        transform: translate(-30px, 40px) scale(0.95);
+      }
+    }
+
+    /* ---------- Top progress bar ---------- */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: 0 4px 24px -18px rgba(15, 23, 42, 0.35);
+      z-index: 90;
+      animation: navIn 0.7s ease both;
+    }
+
+    @keyframes navIn {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(79, 110, 247, 0.6);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 8px rgba(79, 110, 247, 0.5);
+      }
+
+      50% {
+        transform: scale(1.25);
+        box-shadow: 0 0 18px rgba(8, 145, 178, 0.6);
+      }
+    }
+
+    .brand span {
+      font-size: 15px;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 12px;
+      display: block;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      max-width: 70vw;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #2b3fae;
+      background: rgba(79, 110, 247, 0.11);
+    }
+
+    /* ---------- Layout ---------- */
+    .wrap {
+      width: min(1120px, 100% - 36px);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 74px 0 10px;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 15px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: calc(var(--nav-h) + 40px);
+      position: relative;
+    }
+
+    .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    padding: 6px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(79, 110, 247, 0.3);
+    background: rgba(79, 110, 247, 0.08);
+    font-size: 12.5px; font-weight: 600;
+    color: #2b3fae;
+    margin-bottom: 22px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+    .hero-tag i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6.2vw, 4.1rem);
+      line-height: 1.06;
+      letter-spacing: -1.6px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .grad-text {
+      background: linear-gradient(100deg, #3451c7, #0891b2 45%, #db2777 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradShift 6s linear infinite;
+    }
+
+    @keyframes gradShift {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: clamp(15px, 1.9vw, 17.5px);
+      max-width: 640px;
+      margin-bottom: 26px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #3f5de0);
+      color: #fff;
+      box-shadow: 0 12px 26px -10px rgba(79, 110, 247, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -10px rgba(79, 110, 247, 0.85);
+    }
+
+    .btn-ghost {
+      border-color: var(--card-border);
+      color: #233258;
+      background: #fff;
+      box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.5);
+    }
+
+    .btn-ghost:hover {
+      background: #f1f5ff;
+      transform: translateY(-3px);
+    }
+
+    /* ---------- Stats ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 44px;
+      animation: fadeUp 0.7s 0.45s ease both;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.45);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .stat::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(79, 110, 247, 0.10) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.7s;
+    }
+
+    .stat:hover::before {
+      transform: translateX(120%);
+    }
+
+    .stat:hover {
+      transform: translateY(-5px);
+      border-color: rgba(79, 110, 247, 0.45);
+      box-shadow: 0 16px 34px -22px rgba(79, 110, 247, 0.55);
+    }
+
+    .stat b {
+      display: block;
+      font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1b2a55, #4f6ef7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* ---------- Cards & grids ---------- */
+    .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .grid > *, .arch > *, .stats > * { min-width: 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 22px;
+    min-width: 0;
+    max-width: 100%;
+    box-shadow: 0 10px 30px -26px rgba(15, 23, 42, 0.5);
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 110, 247, 0.4);
+      box-shadow: 0 20px 40px -26px rgba(79, 110, 247, 0.55);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(79, 110, 247, 0.14), rgba(8, 145, 178, 0.10));
+      border: 1px solid rgba(79, 110, 247, 0.25);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .card ul li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    /* ---------- Chips ---------- */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #f8faff;
+      border: 1px solid var(--card-border);
+      color: #334155;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: var(--accent-2);
+      color: #0f172a;
+    }
+
+    .chip.blue {
+      border-color: rgba(79, 110, 247, 0.35);
+      color: #2b3fae;
+      background: rgba(79, 110, 247, 0.07);
+    }
+
+    .chip.cyan {
+      border-color: rgba(8, 145, 178, 0.35);
+      color: #0e7490;
+      background: rgba(8, 145, 178, 0.07);
+    }
+
+    .chip.pink {
+      border-color: rgba(219, 39, 119, 0.32);
+      color: #be185d;
+      background: rgba(219, 39, 119, 0.07);
+    }
+
+    .chip.green {
+      border-color: rgba(5, 150, 105, 0.32);
+      color: #047857;
+      background: rgba(5, 150, 105, 0.07);
+    }
+
+    .chip.amber {
+      border-color: rgba(217, 119, 6, 0.32);
+      color: #b45309;
+      background: rgba(217, 119, 6, 0.08);
+    }
+
+    /* ---------- Architecture flow ---------- */
+    .arch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .arch-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 30px -26px rgba(15, 23, 42, 0.5);
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .arch-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .arch-box h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+
+    .arch-box strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .arch-box p {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .flow {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      counter-reset: flow;
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px -26px rgba(15, 23, 42, 0.5);
+    }
+
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .flow-step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .flow-step strong {
+      color: var(--text);
+    }
+
+    /* ---------- Tables ---------- */
+    .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card);
+    -webkit-overflow-scrolling: touch;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+
+    th, td { text-align: left; padding: 12px 16px; font-size: 13.5px; border-bottom: 1px solid rgba(15,23,42,0.07); vertical-align: top; overflow-wrap: anywhere; }
+
+    th {
+      color: #0e7490;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: #f4f7fd;
+    }
+
+    tbody tr {
+      transition: background 0.2s;
+    }
+
+    tbody tr:hover {
+      background: rgba(79, 110, 247, 0.055);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td code,
+    p code,
+    li code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: rgba(79, 110, 247, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #2b3fae;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    /* ---------- Timeline / performance ---------- */
+    .perf {
+      display: grid;
+      gap: 14px;
+    }
+
+    .perf-row {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 24px -26px rgba(15, 23, 42, 0.5);
+    }
+
+    .perf-row .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .perf-row .top strong {
+      font-size: 14.5px;
+    }
+
+    .perf-row .top span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #047857;
+      background: rgba(5, 150, 105, 0.08);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .perf-row p {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .bar>i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 1.3s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .bar>i.warm {
+      background: linear-gradient(90deg, #f59e0b, #db2777);
+    }
+
+    /* ---------- Code block ---------- */
+    pre {
+      background: #f3f6fd;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      max-width: 100%;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.8px;
+      line-height: 1.7;
+      color: #2b3a55;
+    }
+
+    pre .c {
+      color: #7c8aa5;
+    }
+
+    pre .k {
+      color: #6d28d9;
+    }
+
+    pre .s {
+      color: #047857;
+    }
+
+    pre .n {
+      color: #1d4ed8;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 80px;
+      padding: 40px 0 46px;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    footer .foot-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    footer a {
+      color: #2b3fae;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(.2, .8, .2, 1), transform 0.7s cubic-bezier(.2, .8, .2, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal.d1 {
+      transition-delay: 0.08s;
+    }
+
+    .reveal.d2 {
+      transition-delay: 0.16s;
+    }
+
+    .reveal.d3 {
+      transition-delay: 0.24s;
+    }
+
+    /* ---------- Back to top ---------- */
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #3f5de0);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(79, 110, 247, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 80;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+    .g3 { grid-template-columns: repeat(2, 1fr); }
+    .arch { grid-template-columns: 1fr; }
+    .nav-links { max-width: 58vw; }
+    table { min-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    :root { --nav-h: 58px; }
+    .wrap { width: min(1120px, 100% - 26px); }
+    section { padding: 56px 0 6px; }
+    .g2, .g3 { grid-template-columns: 1fr; }
+    .nav { padding: 0 14px; gap: 10px; }
+    .brand { flex-shrink: 0; min-width: 0; }
+    .brand small { display: none; }
+    .brand span { font-size: 13.5px; }
+    .nav-links { flex: 1 1 auto; min-width: 0; max-width: none; gap: 2px; }
+    .nav-links a { font-size: 12px; padding: 6px 8px; }
+    .hero { min-height: 88vh; padding-top: calc(var(--nav-h) + 28px); }
+    .hero h1 { letter-spacing: -1px; }
+    .hero-tag { font-size: 11.5px; padding: 5px 11px; border-radius: 12px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 32px; }
+    .stat { padding: 15px 10px; }
+    .card { padding: 18px; }
+    .flow-step { padding: 12px 13px; gap: 10px; }
+    .btn { padding: 11px 17px; font-size: 13.5px; width: 100%; justify-content: center; }
+    .hero-btns { flex-direction: column; }
+
+    /* Tables fit the screen on phones; no sideways cut-off. */
+    table { min-width: 0; }
+    th, td { padding: 9px 10px; font-size: 12.6px; }
+    td code, p code, li code { font-size: 11.6px; overflow-wrap: anywhere; }
+    pre { font-size: 11.5px; padding: 13px; line-height: 1.6; }
+    h2 { overflow-wrap: break-word; }
+    .sub, .card p, .card li, .flow-step p, .perf-row p { font-size: 13.5px; }
+  }
+
+  @media (max-width: 380px) {
+    .stats { grid-template-columns: 1fr; }
+    .brand span { font-size: 12.5px; }
+  }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Report navigation">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Abhishek Portfolio<small>Project Report</small></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#stack">Stack</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#features">Features</a>
+      <a href="#routes">Routes</a>
+      <a href="#api">API</a>
+      <a href="#database">Database</a>
+      <a href="#performance">Performance</a>
+      <a href="#setup">Setup</a>
+      <a href="#deploy">Deploy</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero wrap">
+      <div class="hero-tag"><i aria-hidden="true"></i> Full Stack Portfolio &bull; Next.js 16 + Express + MongoDB</div>
+      <h1>Abhishek <span class="grad-text">Portfolio</span><br />Project Report</h1>
+      <p class="lead">
+        An AI-powered full stack developer portfolio built as an npm workspaces monorepo.
+        It has a public website, an admin dashboard with content CRUD, an AI chatbot, and a secure REST API.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#overview">Read the report &darr;</a>
+        <a class="btn btn-ghost" href="#routes">View all routes</a>
+      </div>
+
+      <div class="stats" aria-label="Project statistics">
+        <div class="stat"><b data-count="13">0</b><span>Public pages</span></div>
+        <div class="stat"><b data-count="16">0</b><span>Admin screens</span></div>
+        <div class="stat"><b data-count="19">0</b><span>Backend modules</span></div>
+        <div class="stat"><b data-count="44">0</b><span>API tests</span></div>
+        <div class="stat"><b data-count="18">0</b><span>DB collections</span></div>
+        <div class="stat"><b data-count="4">0</b><span>Workspaces</span></div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Overview</div>
+        <h2>What this project is</h2>
+        <p class="sub">A personal portfolio that the owner fully manages from an admin panel. Content is stored in
+          MongoDB, served by Express, and shown by Next.js.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">🌐</span> Public website</h3>
+          <p>Home, about, projects, skills, experience, education, services, blog, contact, GitHub, and resume pages.
+            All content comes from the API.</p>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">🛠️</span> Admin dashboard</h3>
+          <p>Content CRUD for every section, plus messages, analytics, AI Studio, newsletter, mail, and settings. Login
+            is at <code>/admin/login</code>.</p>
+        </article>
+        <article class="card reveal d2">
+          <h3><span class="icon-box" aria-hidden="true">🤖</span> Ask Abhishek</h3>
+          <p>An AI chatbot with retrieval and streaming. The provider is configurable: OpenAI, Anthropic, or Google
+            Gemini.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Technology</div>
+        <h2>Technology stack</h2>
+        <p class="sub">Tools and libraries used in the frontend, backend, and supporting packages.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">⚛️</span> Frontend</h3>
+          <div class="chips">
+            <span class="chip blue">Next.js 16.5</span>
+            <span class="chip blue">React 19.3</span>
+            <span class="chip blue">TypeScript 5</span>
+            <span class="chip cyan">Tailwind CSS 4</span>
+            <span class="chip cyan">Framer Motion</span>
+            <span class="chip cyan">Motion</span>
+            <span class="chip cyan">GSAP</span>
+            <span class="chip">Radix UI</span>
+            <span class="chip">Lucide React</span>
+            <span class="chip">React Icons</span>
+            <span class="chip">next-themes</span>
+            <span class="chip">Sonner</span>
+            <span class="chip">Zod</span>
+          </div>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">🧩</span> Backend</h3>
+          <div class="chips">
+            <span class="chip green">Node.js 24+</span>
+            <span class="chip green">Express 5</span>
+            <span class="chip green">TypeScript</span>
+            <span class="chip amber">MongoDB</span>
+            <span class="chip amber">Mongoose 9</span>
+            <span class="chip">Zod</span>
+            <span class="chip">JWT</span>
+            <span class="chip">bcryptjs</span>
+            <span class="chip">Multer</span>
+            <span class="chip">Helmet</span>
+            <span class="chip">Pino</span>
+            <span class="chip">express-rate-limit</span>
+            <span class="chip">Vitest + Supertest</span>
+          </div>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">☁️</span> Infrastructure</h3>
+          <div class="chips">
+            <span class="chip pink">Vercel (frontend)</span>
+            <span class="chip pink">Vercel serverless (API)</span>
+            <span class="chip pink">MongoDB Atlas / local</span>
+            <span class="chip pink">Cloudinary (production storage)</span>
+            <span class="chip">Local uploads (dev only)</span>
+          </div>
+          <p style="margin-top:12px">Production needs Cloudinary because Vercel has no persistent local disk.</p>
+        </article>
+        <article class="card reveal d2">
+          <h3><span class="icon-box" aria-hidden="true">📦</span> Monorepo workspaces</h3>
+          <ul>
+            <li><code>app</code> &ndash; Next.js frontend</li>
+            <li><code>app/api</code> &ndash; Express backend (<code>@abhishek/api</code>)</li>
+            <li><code>packages/shared-types</code> &ndash; shared TypeScript types</li>
+            <li><code>packages/shared-utils</code> &ndash; shared helpers</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Architecture</div>
+        <h2>How the parts connect</h2>
+        <p class="sub">Next.js renders pages, and the browser talks to Express. In production, <code>/api-proxy/*</code>
+          keeps API cookies on the frontend domain.</p>
+      </div>
+      <div class="arch">
+        <div class="arch-box reveal">
+          <h4>Client</h4>
+          <strong>Browser</strong>
+          <p>Loads the portfolio. Calls the API with cookies. Shows admin login, CRUD forms, and the chatbot.</p>
+        </div>
+        <div class="arch-box reveal d1">
+          <h4>Frontend</h4>
+          <strong>Next.js 16 (App Router)</strong>
+          <p>Server components for public pages and metadata. Client components for the admin dashboard. Rewrite sends
+            <code>/api-proxy</code> to the backend.</p>
+        </div>
+        <div class="arch-box reveal d2">
+          <h4>Backend</h4>
+          <strong>Express 5 API</strong>
+          <p>JWT auth with httpOnly cookies, CSRF double-submit, rate limits, Zod validation, central error handler, and
+            pino logging.</p>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flow-step reveal"><span class="flow-num">1</span>
+          <p><strong>Page request.</strong> Browser opens a page. Next.js renders the page and fetches data from the
+            API.</p>
+        </div>
+        <div class="flow-step reveal d1"><span class="flow-num">2</span>
+          <p><strong>API call.</strong> Requests go to <code>/api/*</code>. Express reads or writes MongoDB.</p>
+        </div>
+        <div class="flow-step reveal d2"><span class="flow-num">3</span>
+          <p><strong>Admin write.</strong> Admin requests need auth and the <code>X-CSRF-Token</code> header. The server
+            validates and logs the change.</p>
+        </div>
+        <div class="flow-step reveal d3"><span class="flow-num">4</span>
+          <p><strong>AI chat.</strong> The chatbot endpoint uses retrieval plus the configured LLM and streams the
+            reply.</p>
+        </div>
+        <div class="flow-step reveal"><span class="flow-num">5</span>
+          <p><strong>Files.</strong> Uploads go to Cloudinary in production, or to local disk in development.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Features</div>
+        <h2>Main features</h2>
+        <p class="sub">Everything the portfolio and its admin panel can do.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">🎨</span> Design and motion</h3>
+          <ul>
+            <li>Dark and light theme</li>
+            <li>Intro animation on first load</li>
+            <li>Particle text and glass cards</li>
+            <li>Tech marquee and gradient accents</li>
+            <li>Mobile-optimized hero (no heavy background on phones)</li>
+          </ul>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">📝</span> Content managed by admin</h3>
+          <ul>
+            <li>Profile, projects, skills</li>
+            <li>Experience, education, services</li>
+            <li>Testimonials, blog posts</li>
+            <li>Resume, site settings</li>
+            <li>Image uploads per item</li>
+          </ul>
+        </article>
+        <article class="card reveal d2">
+          <h3><span class="icon-box" aria-hidden="true">📊</span> Insights and messages</h3>
+          <ul>
+            <li>Contact form messages</li>
+            <li>Analytics events</li>
+            <li>Activity logs</li>
+            <li>Newsletter subscribers</li>
+            <li>Email sending from admin</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">🤖</span> AI chatbot</h3>
+          <ul>
+            <li>Retrieval over portfolio data</li>
+            <li>Streaming answers</li>
+            <li>OpenAI, Anthropic, or Gemini</li>
+            <li>AI Studio page for status and tests</li>
+            <li>Returns 503 if not configured</li>
+          </ul>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">🔐</span> Security</h3>
+          <ul>
+            <li>httpOnly <code>access_token</code> and <code>refresh_token</code></li>
+            <li>CSRF double-submit cookie</li>
+            <li>No tokens in localStorage</li>
+            <li>Rate limits on API, auth, contact, analytics, GitHub</li>
+            <li>Zod and Mongoose validation</li>
+            <li>Errors never leak stack traces or secrets</li>
+          </ul>
+        </article>
+        <article class="card reveal d2">
+          <h3><span class="icon-box" aria-hidden="true">👥</span> Roles</h3>
+          <ul>
+            <li><strong>admin</strong>: full access</li>
+            <li><strong>editor</strong>: content and analytics events</li>
+            <li>No public registration</li>
+            <li>First admin made by script</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROUTES -->
+    <section id="routes" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Routes</div>
+        <h2>Pages in the app</h2>
+        <p class="sub">Public pages for visitors and admin screens for the owner.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card reveal" style="padding:0; overflow:hidden;">
+          <div class="table-wrap" style="border:0; background:transparent;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Public route</th>
+                  <th>Content</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/</code></td>
+                  <td>Home with hero, projects, skills, and previews</td>
+                </tr>
+                <tr>
+                  <td><code>/about</code></td>
+                  <td>Profile and bio</td>
+                </tr>
+                <tr>
+                  <td><code>/projects</code></td>
+                  <td>All projects</td>
+                </tr>
+                <tr>
+                  <td><code>/projects/[slug]</code></td>
+                  <td>Project detail and gallery</td>
+                </tr>
+                <tr>
+                  <td><code>/skills</code></td>
+                  <td>Skills by category</td>
+                </tr>
+                <tr>
+                  <td><code>/experience</code></td>
+                  <td>Work timeline</td>
+                </tr>
+                <tr>
+                  <td><code>/education</code></td>
+                  <td>Education history</td>
+                </tr>
+                <tr>
+                  <td><code>/services</code></td>
+                  <td>Services offered</td>
+                </tr>
+                <tr>
+                  <td><code>/blog</code></td>
+                  <td>Blog list</td>
+                </tr>
+                <tr>
+                  <td><code>/blog/[slug]</code></td>
+                  <td>Blog post</td>
+                </tr>
+                <tr>
+                  <td><code>/contact</code></td>
+                  <td>Contact form</td>
+                </tr>
+                <tr>
+                  <td><code>/github</code></td>
+                  <td>GitHub activity (cached 1 min)</td>
+                </tr>
+                <tr>
+                  <td><code>/resume</code></td>
+                  <td>Resume page</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card reveal d1" style="padding:0; overflow:hidden;">
+          <div class="table-wrap" style="border:0; background:transparent;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Admin route</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/admin/login</code></td>
+                  <td>Admin sign in</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/dashboard</code></td>
+                  <td>Overview</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/profile</code></td>
+                  <td>Profile editor</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/projects</code></td>
+                  <td>Projects CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/skills</code></td>
+                  <td>Skills CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/experience</code></td>
+                  <td>Experience CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/education</code></td>
+                  <td>Education CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/services</code></td>
+                  <td>Services CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/testimonials</code></td>
+                  <td>Testimonials CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/blog</code></td>
+                  <td>Blog CRUD</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/resume</code></td>
+                  <td>Resume editor</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/messages</code></td>
+                  <td>Contact messages</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/analytics</code></td>
+                  <td>Analytics</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/ai-studio</code></td>
+                  <td>AI status and tests</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/mail</code></td>
+                  <td>Email tools</td>
+                </tr>
+                <tr>
+                  <td><code>/admin/settings</code></td>
+                  <td>Site settings</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section id="api" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Backend</div>
+        <h2>REST API</h2>
+        <p class="sub">Base URL is <code>http://localhost:5000/api</code> in development. Every response uses the same
+          envelope.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">📨</span> Response shape</h3>
+          <pre><span class="c">// success</span>
+{
+  <span class="s">"success"</span>: <span class="n">true</span>,
+  <span class="s">"data"</span>: {},
+  <span class="s">"meta"</span>: {}
+}
+
+<span class="c">// error</span>
+{
+  <span class="s">"success"</span>: <span class="n">false</span>,
+  <span class="s">"error"</span>: {
+    <span class="s">"code"</span>: <span class="s">"CODE"</span>,
+    <span class="s">"message"</span>: <span class="s">"..."</span>,
+    <span class="s">"details"</span>: []
+  }
+}</pre>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">🔑</span> Auth and cookies</h3>
+          <ul>
+            <li><code>access_token</code> &ndash; httpOnly, path <code>/</code></li>
+            <li><code>refresh_token</code> &ndash; httpOnly, path <code>/api/auth</code></li>
+            <li><code>csrf_token</code> &ndash; readable, path <code>/</code></li>
+            <li>Writes send <code>X-CSRF-Token</code> header</li>
+            <li>Production cookies use <code>SameSite=None; Secure</code></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <article class="card reveal" style="padding:0; overflow:hidden;">
+          <div class="table-wrap" style="border:0; background:transparent;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Endpoint group</th>
+                  <th>Methods</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Health</strong></td>
+                  <td><code>GET /health</code></td>
+                  <td>Server and database status</td>
+                </tr>
+                <tr>
+                  <td><strong>Public content</strong></td>
+                  <td>GET</td>
+                  <td>profile, projects, skills, experience, education, services, testimonials, blog, resume, settings
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>GitHub</strong></td>
+                  <td>GET</td>
+                  <td>username, repos, activity, user</td>
+                </tr>
+                <tr>
+                  <td><strong>Public writes</strong></td>
+                  <td>POST</td>
+                  <td>contact, analytics, chatbot, newsletter subscribe/unsubscribe</td>
+                </tr>
+                <tr>
+                  <td><strong>Auth</strong></td>
+                  <td>POST/GET</td>
+                  <td>login, refresh, logout, me</td>
+                </tr>
+                <tr>
+                  <td><strong>Admin</strong> <code>/api/admin</code></td>
+                  <td>CRUD</td>
+                  <td>Auth + CSRF required for writes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card reveal d1" style="padding:0; overflow:hidden;">
+          <div class="table-wrap" style="border:0; background:transparent;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rate limit</th>
+                  <th>Limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>General API</td>
+                  <td>300 requests / 15 min</td>
+                </tr>
+                <tr>
+                  <td>Auth</td>
+                  <td>10 requests / 15 min</td>
+                </tr>
+                <tr>
+                  <td>Contact</td>
+                  <td>10 requests / 15 min</td>
+                </tr>
+                <tr>
+                  <td>Analytics</td>
+                  <td>60 requests / min</td>
+                </tr>
+                <tr>
+                  <td>GitHub</td>
+                  <td>30 requests / min</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DATABASE -->
+    <section id="database" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Database</div>
+        <h2>MongoDB collections</h2>
+        <p class="sub">Schemas use Mongoose validation and indexes. The connection string is in
+          <code>MONGODB_URI</code>.</p>
+      </div>
+      <div class="card reveal">
+        <div class="chips">
+          <span class="chip blue">users</span>
+          <span class="chip blue">profiles</span>
+          <span class="chip blue">projects</span>
+          <span class="chip blue">skills</span>
+          <span class="chip blue">experiences</span>
+          <span class="chip blue">educations</span>
+          <span class="chip blue">services</span>
+          <span class="chip blue">testimonials</span>
+          <span class="chip blue">blogposts</span>
+          <span class="chip blue">resumes</span>
+          <span class="chip cyan">contactmessages</span>
+          <span class="chip cyan">analytics events</span>
+          <span class="chip cyan">activity logs</span>
+          <span class="chip cyan">subscribers</span>
+          <span class="chip cyan">settings</span>
+          <span class="chip cyan">github cache</span>
+        </div>
+        <h3 style="margin-top:20px">Important indexes</h3>
+        <ul>
+          <li><code>users.email</code> is unique.</li>
+          <li><code>projects.slug</code> and <code>blogposts.slug</code> are unique.</li>
+          <li><code>blogposts</code> has a text index on title, excerpt, and tags.</li>
+          <li><code>skills</code> uses a unique pair of name and category.</li>
+          <li>Published and order fields are indexed for content lists.</li>
+          <li><code>subscribers.email</code> is unique.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section id="performance" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Performance</div>
+        <h2>Recent performance fixes</h2>
+        <p class="sub">These changes remove stale caches, make admin edits show up fast, and reduce work on mobile.</p>
+      </div>
+      <div class="perf">
+        <div class="perf-row reveal">
+          <div class="top"><strong>Admin edits show immediately</strong><span>Fixed</span></div>
+          <p>Removed <code>"use cache"</code> and <code>cacheLife("minutes")</code> from <code>home-content.tsx</code>.
+            Removed the 300 second cache middleware from public content routes. Set <code>staleTimes</code> to 0. Admin
+            updates no longer wait for a cache window.</p>
+          <div class="bar"><i data-width="100"></i></div>
+        </div>
+        <div class="perf-row reveal d1">
+          <div class="top"><strong>No proxy caching on API</strong><span>Fixed</span></div>
+          <p>The <code>/api</code> router now sets <code>Cache-Control: no-store</code>. Browsers and CDNs do not keep
+            stale API data. GitHub routes keep a short 1 minute cache because that data is external.</p>
+          <div class="bar"><i data-width="95"></i></div>
+        </div>
+        <div class="perf-row reveal d2">
+          <div class="top"><strong>Faster mobile rendering</strong><span>Optimized</span></div>
+          <p>Phones get a light gradient hero instead of the heavy background. Star count is lower. The intro animation
+            triggers once instead of twice. The particle text reacts only to theme changes.</p>
+          <div class="bar"><i data-width="88"></i></div>
+        </div>
+        <div class="perf-row reveal d3">
+          <div class="top"><strong>Smaller images from Cloudinary</strong><span>Optimized</span></div>
+          <p>New <code>optimizeImageUrl</code> helper adds <code>f_auto</code>, <code>q_auto</code>, and width limits.
+            Project cards, gallery, and avatar use it. Images load faster with less data.</p>
+          <div class="bar"><i data-width="82" class="warm"></i></div>
+        </div>
+        <div class="perf-row reveal">
+          <div class="top"><strong>Fewer duplicate API calls</strong><span>Optimized</span></div>
+          <p><code>apiGet</code> is wrapped in React <code>cache()</code> so the same request in one render is shared.
+            Requests use <code>cache: "no-store"</code> to stay fresh.</p>
+          <div class="bar"><i data-width="78"></i></div>
+        </div>
+        <div class="perf-row reveal d1">
+          <div class="top"><strong>Smooth hydration</strong><span>Fixed</span></div>
+          <p>Added <code>suppressHydrationWarning</code> to buttons that browser extensions change. This stops the React
+            hydration mismatch error in the console.</p>
+          <div class="bar"><i data-width="100"></i></div>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:14px">Typecheck and production build passed after these changes. Runtime checks
+        on the live Vercel site are still for the owner to confirm.</p>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Development</div>
+        <h2>Local setup and commands</h2>
+        <p class="sub">You need Node.js 24+, npm 12+, and MongoDB 7+ (local or Atlas).</p>
+      </div>
+      <div class="grid g2">
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">⚡</span> Install and run</h3>
+          <pre><span class="c"># install</span>
+npm install
+cp .env.example .env
+
+<span class="c"># start frontend + API together</span>
+npm run dev
+
+<span class="c"># or in two terminals</span>
+npm run dev:web   <span class="c"># :3000</span>
+npm run dev:api   <span class="c"># :5000</span></pre>
+          <p style="margin-top:10px">Web: <code>http://localhost:3000</code> &bull; API:
+            <code>http://localhost:5000</code> &bull; Health: <code>/api/health</code></p>
+        </article>
+        <article class="card reveal d1" style="padding:0; overflow:hidden;">
+          <div class="table-wrap" style="border:0; background:transparent;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Script</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm run dev</code></td>
+                  <td>Start frontend and API</td>
+                </tr>
+                <tr>
+                  <td><code>npm run build:web</code></td>
+                  <td>Build frontend</td>
+                </tr>
+                <tr>
+                  <td><code>npm run build:api</code></td>
+                  <td>Build backend</td>
+                </tr>
+                <tr>
+                  <td><code>npm run lint</code></td>
+                  <td>Lint frontend</td>
+                </tr>
+                <tr>
+                  <td><code>npm run typecheck</code></td>
+                  <td>Type-check all workspaces</td>
+                </tr>
+                <tr>
+                  <td><code>npm run test:api</code></td>
+                  <td>Run backend tests</td>
+                </tr>
+                <tr>
+                  <td><code>npm run create-admin --workspace @abhishek/api</code></td>
+                  <td>Create first admin</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEPLOY -->
+    <section id="deploy" class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Deployment</div>
+        <h2>Production setup</h2>
+        <p class="sub">Frontend and API deploy to Vercel. The database is MongoDB Atlas.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">🖥️</span> Frontend on Vercel</h3>
+          <ul>
+            <li>Root directory: repository root</li>
+            <li>Framework preset: Next.js</li>
+            <li>Set <code>BACKEND_URL</code> (backend URL, no <code>/api</code>)</li>
+            <li>The rewrite sends <code>/api-proxy/*</code> to <code>BACKEND_URL/api/*</code></li>
+            <li>Browser uses the proxy on non-localhost domains</li>
+            <li>Cookies stay first-party, so admin login works</li>
+            <li>Redeploy after any env change</li>
+          </ul>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">🔧</span> Backend on Vercel</h3>
+          <ul>
+            <li>Root directory: <code>app/api</code></li>
+            <li>Build command: <code>npm run build</code></li>
+            <li><code>app/api/vercel.json</code> routes all traffic to <code>api/index.ts</code></li>
+            <li>Set <code>NODE_ENV</code>, <code>MONGODB_URI</code>, JWT secrets, <code>CORS_ORIGIN</code>,
+              <code>API_PUBLIC_URL</code></li>
+            <li>Set <code>COOKIE_SECURE=true</code></li>
+            <li>Add Cloudinary credentials</li>
+            <li>Allow Vercel IP in MongoDB Atlas</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3><span class="icon-box" aria-hidden="true">🔐</span> Main environment variables</h3>
+          <div class="chips">
+            <span class="chip amber">MONGODB_URI</span>
+            <span class="chip amber">JWT_ACCESS_SECRET</span>
+            <span class="chip amber">JWT_REFRESH_SECRET</span>
+            <span class="chip amber">BACKEND_URL</span>
+            <span class="chip amber">NEXT_PUBLIC_API_URL</span>
+            <span class="chip amber">NEXT_PUBLIC_SITE_URL</span>
+            <span class="chip amber">CORS_ORIGIN</span>
+            <span class="chip amber">API_PUBLIC_URL</span>
+            <span class="chip amber">PORT</span>
+            <span class="chip">AI_PROVIDER</span>
+            <span class="chip">AI_PROVIDER_API_KEY</span>
+            <span class="chip">AI_MODEL</span>
+            <span class="chip">CLOUDINARY_*</span>
+            <span class="chip">SMTP / mail</span>
+            <span class="chip">ADMIN_*</span>
+          </div>
+          <p style="margin-top:12px">Never commit real values. Keep secrets in the hosting dashboard or local env files.
+          </p>
+        </article>
+        <article class="card reveal d1">
+          <h3><span class="icon-box" aria-hidden="true">📁</span> Folder layout</h3>
+          <pre><span class="k">abhishek-portfolio/</span>
+  <span class="n">app/</span>            Next.js frontend + Express backend
+    <span class="n">(public)/</span>    public pages
+    <span class="n">admin/</span>       admin dashboard
+    <span class="n">api/</span>         Express API (workspace)
+      <span class="n">modules/</span>   feature modules
+      <span class="n">middleware/</span>
+      <span class="n">config/</span>
+      <span class="n">tests/</span>
+    <span class="n">components/</span>  UI and layout pieces
+    <span class="n">features/</span>    page sections
+    <span class="n">lib/ services/</span>
+  <span class="n">packages/</span>       shared-types, shared-utils
+  <span class="n">docs/</span>           api, architecture, database, development
+  <span class="n">report.html</span>     this report</pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <strong>Abhishek Portfolio</strong> &bull; Project Report
+    <div class="foot-links">
+      <a href="#overview">Overview</a>
+      <a href="#stack">Stack</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#features">Features</a>
+      <a href="#api">API</a>
+      <a href="#deploy">Deploy</a>
+    </div>
+    <p style="margin-top:10px; font-size:12px;">Generated from the project files. Keep this report in sync with code
+      changes.</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">&uarr;</button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Scroll progress bar
+      var progress = document.getElementById("scrollProgress");
+      function updateProgress() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+        progress.style.width = pct + "%";
+      }
+
+      // Back to top button
+      var toTop = document.getElementById("toTop");
+      function updateToTop() {
+        if (window.scrollY > 500) toTop.classList.add("show");
+        else toTop.classList.remove("show");
+      }
+      toTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+
+      // Active nav link
+      var links = Array.prototype.slice.call(document.querySelectorAll("#navLinks a"));
+      var sections = links.map(function (a) {
+        return document.querySelector(a.getAttribute("href"));
+      }).filter(Boolean);
+
+      function setActive() {
+        var pos = window.scrollY + 140;
+        var current = sections[0];
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= pos) current = sections[i];
+        }
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + current.id;
+          a.classList.toggle("active", on);
+        });
+      }
+
+      // Throttle scroll work with rAF
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          updateProgress();
+          updateToTop();
+          setActive();
+          ticking = false;
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateProgress();
+      updateToTop();
+      setActive();
+
+      // Scroll reveal
+      var reveals = document.querySelectorAll(".reveal");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+
+      // Count-up numbers
+      function animateCount(el) {
+        var target = parseInt(el.getAttribute("data-count"), 10);
+        if (isNaN(target)) return;
+        if (reduceMotion) { el.textContent = target; return; }
+        var start = null;
+        var dur = 1400;
+        function step(ts) {
+          if (start === null) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var counters = document.querySelectorAll("[data-count]");
+      if (!("IntersectionObserver" in window)) {
+        counters.forEach(animateCount);
+      } else {
+        var cio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              cio.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        counters.forEach(function (el) { cio.observe(el); });
+      }
+
+      // Progress bars
+      var bars = document.querySelectorAll(".bar > i");
+      if (!("IntersectionObserver" in window)) {
+        bars.forEach(function (b) { b.style.width = b.getAttribute("data-width") + "%"; });
+      } else {
+        var bio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var b = entry.target;
+              b.style.width = b.getAttribute("data-width") + "%";
+              bio.unobserve(b);
+            }
+          });
+        }, { threshold: 0.4 });
+        bars.forEach(function (b) { bio.observe(b); });
+      }
+    })();
+  </script>
+</body>
+
+</html>

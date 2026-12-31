@@ -2,6 +2,7 @@ import { CheckCircle2, FolderGit2 } from "lucide-react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
+import { optimizeImageUrl } from "@/lib/image-url";
 import type { Project } from "@/types/portfolio";
 
 export function FeaturedProject({ project }: { project: Project }) {
@@ -10,7 +11,7 @@ export function FeaturedProject({ project }: { project: Project }) {
       <div className="relative min-h-64 border-b border-border bg-secondary/50 lg:min-h-full lg:border-b-0 lg:border-r">
         {project.coverImage ? (
           <Image
-            src={project.coverImage}
+            src={optimizeImageUrl(project.coverImage, 1200)}
             alt={`${project.title} cover image`}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

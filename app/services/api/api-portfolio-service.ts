@@ -12,6 +12,7 @@ import type {
   Service,
   ServiceIconName,
   SkillCategory,
+  SkillItem,
   SocialLink,
   SocialPlatform,
 } from "@/types/portfolio";
@@ -47,6 +48,7 @@ type ApiSkill = {
   _id: string;
   name: string;
   category: string;
+  logo?: string;
   description?: string;
 };
 
@@ -102,6 +104,7 @@ type ApiResume = {
   available?: boolean;
   fileUrl?: string;
   updatedAt?: string;
+  currentVersionId?: string;
 };
 
 export const VERIFIED_IDENTITY = {
@@ -187,15 +190,21 @@ const SKILL_CATEGORY_META: { id: string; title: string; description: string }[] 
   { id: "database", title: "Database", description: "Modeling and querying application data." },
   { id: "programming", title: "Programming", description: "Core languages and problem solving." },
   { id: "tools", title: "Tools", description: "Everyday development workflow." },
+  { id: "animation", title: "Animation", description: "Motion libraries for smooth web experiences." },
   { id: "other", title: "Other Skills", description: "Practices that improve every project." },
 ];
 
 function mapSkills(items: ApiSkill[]): SkillCategory[] {
-  const grouped = new Map<string, string[]>();
+  const grouped = new Map<string, SkillItem[]>();
   for (const item of items) {
     const list = grouped.get(item.category) ?? [];
-    if (!list.includes(item.name)) {
-      list.push(item.name);
+    if (!list.some((skill) => skill.name === item.name)) {
+      list.push({
+        id: item._id,
+        name: item.name,
+        description: item.description ?? "",
+        logo: item.logo || undefined,
+      });
     }
     grouped.set(item.category, list);
   }
@@ -413,9 +422,16 @@ export const apiPortfolioService: PortfolioService = {
   async getResume(): Promise<ResumeInfo> {
     try {
       const data = await apiGet<ApiResume>("/resume");
+      const versionId = data.currentVersionId || "";
+      const fileUrl = versionId
+        ? `/resume-file/${versionId}`
+        : data.fileUrl || undefined;
       return {
         available: Boolean(data.available),
-        fileUrl: data.fileUrl || undefined,
+        fileUrl,
+        downloadUrl: versionId
+          ? `/resume-file/${versionId}?download=1`
+          : fileUrl,
         updatedAt: data.updatedAt || undefined,
       };
     } catch {
