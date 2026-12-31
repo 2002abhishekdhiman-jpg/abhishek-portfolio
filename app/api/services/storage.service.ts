@@ -132,6 +132,19 @@ function resolveLocalPath(publicId: string): string {
   return resolved;
 }
 
+/** Read a file stored on local disk. Returns null when it is missing. */
+export async function readStoredLocalFile(publicId: string): Promise<Buffer | null> {
+  try {
+    const filePath = resolveLocalPath(publicId);
+    return await fs.promises.readFile(filePath);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return null;
+    }
+    throw error;
+  }
+}
+
 async function storeLocally(
   buffer: Buffer,
   detected: NonNullable<ReturnType<typeof detectFileKind>>,

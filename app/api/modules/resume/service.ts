@@ -2,10 +2,13 @@ import { randomBytes } from "node:crypto";
 import path from "node:path";
 import type { Request } from "express";
 import { logger } from "../../config/logger";
-import { deleteStoredAsset } from "../../services/storage.service";
+import {
+  deleteStoredAsset,
+  readStoredLocalFile,
+  storeFile,
+} from "../../services/storage.service";
 import { logActivity } from "../../utils/activity";
 import { ApiError } from "../../utils/api-error";
-import { detectFileKind, MAX_PDF_BYTES } from "../../utils/file-validation";
 import { ResumeFileModel, ResumeModel } from "./model";
 import type { ResumeUpdateInput } from "./validation";
 
@@ -15,7 +18,10 @@ export type UploadedResumeFile = {
   originalname: string;
 };
 
-/** Old local uploads used this file name pattern in the uploads folder. */
+function isPdfBuffer(buffer: Buffer): boolean {
+  return buffer.subarray(0, 5).toString("latin1") === "%PDF-";
+}
+
 const LEGACY_LOCAL_ASSET = /^[a-z0-9-]+-[a-f0-9]{24}\.pdf$/;
 
 function safeFileName(name: string): string {
@@ -75,30 +81,58 @@ export async function getResumeFile(versionId: string) {
     throw ApiError.notFound("Resume version not found.");
   }
 
-  const stored = await ResumeFileModel.findOne({ versionId }).lean().exec();
-  if (stored?.data) {
-    return {
-      buffer: Buffer.from(stored.data),
-      fileName: safeFileName(version.originalName || doc.fileName || "resume.pdf"),
-    };
+  const fileName = safeFileName(version.originalName || doc.fileName || "resume.pdf");
+
+  // Older versions saved during the Mongo storage fix. Do not use .lean()
+  // here: it returns the bytes as a BSON Binary object, not a Buffer.
+  const stored = await ResumeFileModel.findOne({ versionId }).exec();
+  if (stored?.data && stored.data.length > 0) {
+    const buffer = Buffer.from(stored.data);
+    if (isPdfBuffer(buffer)) {
+      return { buffer, fileName };
+    }
   }
 
-  // Older versions were saved on Cloudinary or on local disk. Try the saved
-  // URL on the server so the browser never depends on that host.
+  // Local disk files (development and tests).
+  if (version.provider === "local" && LEGACY_LOCAL_ASSET.test(version.publicId)) {
+    const local = await readStoredLocalFile(version.publicId);
+    if (local && isPdfBuffer(local)) {
+      return { buffer: local, fileName };
+    }
+  }
+
+  // Cloudinary (and any other remote URL). The server fetches the file, so
+  // the browser uses our same-origin route with the correct PDF headers.
   if (version.url && /^https?:\/\//i.test(version.url)) {
+    let response: Response;
     try {
-      const response = await fetch(version.url);
-      if (response.ok) {
-        const buffer = Buffer.from(await response.arrayBuffer());
-        if (buffer.subarray(0, 5).toString("latin1") === "%PDF-") {
-          return {
-            buffer,
-            fileName: safeFileName(version.originalName || "resume.pdf"),
-          };
-        }
-      }
+      response = await fetch(version.url);
     } catch (error) {
-      logger.warn({ error }, "Legacy resume file could not be fetched");
+      logger.warn({ error, versionId }, "Resume file could not be fetched");
+      throw new ApiError(
+        502,
+        "RESUME_FETCH_FAILED",
+        "The resume file could not be loaded from storage. Try again.",
+      );
+    }
+
+    if (response.status === 401 || response.status === 403) {
+      logger.warn(
+        { versionId, status: response.status, cloudinaryError: response.headers.get("x-cld-error") },
+        "Storage blocked resume delivery",
+      );
+      throw new ApiError(
+        502,
+        "RESUME_DELIVERY_BLOCKED",
+        "Cloudinary blocked the resume PDF link. Enable 'Allow delivery of PDF and ZIP files' in Cloudinary Security settings, then try again.",
+      );
+    }
+
+    if (response.ok) {
+      const buffer = Buffer.from(await response.arrayBuffer());
+      if (isPdfBuffer(buffer)) {
+        return { buffer, fileName };
+      }
     }
   }
 
@@ -138,38 +172,26 @@ export async function updateResume(input: ResumeUpdateInput, req?: Request) {
 }
 
 export async function uploadResume(file: UploadedResumeFile, req?: Request) {
-  if (file.buffer.length === 0) {
-    throw ApiError.badRequest("EMPTY_FILE", "The selected file is empty.");
-  }
-  if (file.buffer.length > MAX_PDF_BYTES) {
-    throw new ApiError(413, "FILE_TOO_LARGE", "Resume files must be 10 MB or smaller.");
-  }
-  const detected = detectFileKind(file.buffer);
-  if (!detected || detected.kind !== "pdf") {
-    throw ApiError.badRequest("INVALID_FILE_TYPE", "Resume must be a valid PDF file.");
-  }
+  // Validates the file (size and PDF magic bytes) and sends it to Cloudinary
+  // when credentials are set. Local disk is the development/test fallback.
+  const asset = await storeFile({
+    buffer: file.buffer,
+    originalName: file.originalname,
+    category: "resume",
+  });
 
   const id = randomBytes(8).toString("hex");
-  const originalName = safeFileName(file.originalname);
-
-  // Store the PDF bytes in the database so preview and download always work,
-  // even when the storage provider blocks public PDF links.
-  await ResumeFileModel.create({
-    versionId: id,
-    data: file.buffer,
-    mimeType: "application/pdf",
-    bytes: file.buffer.length,
-  });
+  const originalName = safeFileName(asset.originalName || file.originalname);
 
   const version = {
     id,
-    url: `/api/resume/file/${id}`,
-    publicId: id,
-    provider: "local" as const,
-    resourceType: "raw" as const,
+    url: asset.url,
+    publicId: asset.publicId,
+    provider: asset.provider,
+    resourceType: asset.resourceType,
     originalName,
-    mimeType: "application/pdf",
-    bytes: file.buffer.length,
+    mimeType: asset.mimeType,
+    bytes: asset.bytes,
     createdAt: new Date(),
   };
 

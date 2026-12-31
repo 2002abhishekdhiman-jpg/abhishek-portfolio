@@ -27,10 +27,20 @@ export async function GET(
   }
 
   if (!upstream.ok) {
-    return new Response(
-      "This resume file is not available. Upload the resume again.",
-      { status: upstream.status === 404 ? 404 : 502 },
-    );
+    // Pass the API's clear reason (for example, a Cloudinary delivery block).
+    let message = "This resume file is not available. Upload the resume again.";
+    try {
+      const body = (await upstream.json()) as { error?: { message?: string } };
+      if (body?.error?.message) {
+        message = body.error.message;
+      }
+    } catch {
+      // Keep the default message when the API body is not JSON.
+    }
+    return new Response(message, {
+      status: upstream.status === 404 ? 404 : 502,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
   }
 
   const buffer = Buffer.from(await upstream.arrayBuffer());

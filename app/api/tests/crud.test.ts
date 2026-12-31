@@ -619,6 +619,8 @@ describe("uploads and resume versions", () => {
     expect(fileRes.status).toBe(200);
     expect(fileRes.headers["content-type"]).toContain("application/pdf");
     expect(fileRes.headers["content-disposition"]).toContain("inline");
+    expect(Buffer.from(fileRes.body).subarray(0, 5).toString("latin1")).toBe("%PDF-");
+    expect(Buffer.from(fileRes.body).length).toBe(pdfBuffer.length);
 
     const active = await admin
       .post(`/api/admin/resume/versions/${firstVersion}/activate`)
