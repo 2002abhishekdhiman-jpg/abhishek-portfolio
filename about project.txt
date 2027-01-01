@@ -7,30 +7,19 @@ Abhishek Portfolio is an AI-powered full-stack developer portfolio website showc
 This is a comprehensive portfolio platform consisting of a public-facing website and an administrative dashboard. The public site includes home, about, projects, skills, experience, education, services, blog, and contact sections. The admin dashboard enables content CRUD operations, message management, analytics tracking, AI Studio configuration, and settings management. The chatbot leverages retrieval-augmented generation to answer questions about the portfolio owner, with configurable AI providers (OpenAI, Anthropic, Google Gemini). The project serves as both a professional showcase and a demonstration of full-stack development capabilities.
 
 3. TECHNOLOGIES
-- Frontend: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
-- UI Components: Framer Motion, GSAP, Radix UI, Lucide React, React Icons
-- Backend: Express 5, TypeScript, MongoDB (Mongoose) 9
-- Database: MongoDB (local or Atlas cloud)
-- Storage: Cloudinary for production image/ file uploads
-- Validation: Zod (runtime) + Mongoose schema validation
-- Authentication: JWT with httpOnly cookies, bcryptjs, CSRF protection
-- HTTP Helpers: helmet, express-rate-limit, pino logging
-- Testing: Vitest + supertest (44 test cases)
-- Build Tools: Next.js code generation, ESLint, TypeScript type-checking
+This is a comprehensive portfolio platform consisting of a public-facing website and an administrative dashboard. The public site includes home, about, projects, skills, experience, education, services, blog, and contact sections. The admin dashboard enables content CRUD operations, message management, analytics tracking, AI Studio configuration, and settings management. The chatbot leverages retrieval-augmented generation to answer questions about the portfolio owner, with configurable AI providers (OpenAI, Anthropic, Google Gemini). The project serves as both a professional showcase and a demonstration of full-stack development capabilities.
 
 4. KEY FEATURES
-- AI-powered chatbot with retrieval-augmented generation and streaming responses
-- Complete admin dashboard with role-based access (admin, editor)
-- Content management system for projects, skills, experience, education, blog posts
-- Message inbox for contact form submissions
-- Analytics tracking and AI Studio for prompt/configuration management
-- Responsive design with modern UI/UX interactions
-- Configurable AI providers (OpenAI, Anthropic, Google Gemini)
-- Cloudinary integration for image and file storage
-- Rate limiting and security headers (helmet)
-- JWT authentication with httpOnly cookies and CSRF protection
-- Full-text search and retrieval for chatbot knowledge base
-- Multi-environment configuration (development, production, Vercel/Netlify deployment)
+- AI Chatbot, RAG, Streaming
+- Admin Dashboard, RBAC
+- CMS, CRUD Operations
+- Contact Inbox, Analytics
+- AI Studio, Multi-AI
+- Cloudinary Storage
+- Full-text Search
+- JWT Auth, CSRF
+- Responsive Design
+- Vercel Deployment
 
 5. LIVE DEMO URL
 https://abhishek-portfolio.vercel.app
