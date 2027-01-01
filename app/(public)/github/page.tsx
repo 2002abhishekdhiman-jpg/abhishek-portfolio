@@ -97,6 +97,8 @@ async function GitHubContent() {
               alt={`${user.name ?? user.login} GitHub avatar`}
               width={96}
               height={96}
+              loading="lazy"
+              decoding="async"
               className="size-24 rounded-full border border-border object-cover"
             />
             <div className="flex min-w-0 flex-1 flex-col gap-3">

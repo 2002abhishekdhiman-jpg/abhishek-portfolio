@@ -9,6 +9,7 @@ import { SocialLinks } from "@/features/shared/social-links";
 import { Button } from "@/components/ui/button";
 import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { Container } from "@/components/ui/container";
+import { IDCardLanyard } from "@/components/ui/id-card-lanyard";
 import dynamic from "next/dynamic";
 import { prefersReducedMotion } from "@/lib/animations/gsap";
 import type { Profile } from "@/types/portfolio";
@@ -95,6 +96,15 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
       gsap.set(jumper, { clearProps: "transform" });
     };
   }, []);
+
+  const githubUrl =
+    profile.socials.find((link) => link.platform === "github")?.href ??
+    "https://github.com/2002abhishekdhiman-jpg";
+  const linkedinUrl =
+    profile.socials.find((link) => link.platform === "linkedin")?.href ??
+    "https://www.linkedin.com/in/abhishek-dhiman-7a3a623b8/";
+  const profileImage =
+    profile.profileImage || "https://avatars.githubusercontent.com/u/247941091?v=4";
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
@@ -203,6 +213,28 @@ export const Hero = React.memo(function Hero({ profile }: { profile: Profile }) 
 
         <SocialLinks links={profile.socials} />
       </Container>
+
+      <div className="pointer-events-none absolute inset-0 z-20 hidden xl:block">
+        <IDCardLanyard
+          contained
+          name={profile.name}
+          role={profile.title}
+          brand={profile.name.toUpperCase()}
+          brandTagline={profile.title}
+          pillars={["Build", "Ship", "Scale"]}
+          location={profile.location || "Noida, India"}
+          idNumber="AD-2002"
+          validThru="12/2029"
+          site="abhishekdhiman.com"
+          imageUrl={profileImage}
+          githubUrl={githubUrl}
+          linkedinUrl={linkedinUrl}
+          anchorX="calc(100% - 150px)"
+          anchorY={10}
+          zIndex={30}
+          showHint={false}
+        />
+      </div>
     </div>
   );
 });
