@@ -7,7 +7,11 @@ Abhishek Portfolio is an AI-powered full-stack developer portfolio website showc
 This is a comprehensive portfolio platform consisting of a public-facing website and an administrative dashboard. The public site includes home, about, projects, skills, experience, education, services, blog, and contact sections. The admin dashboard enables content CRUD operations, message management, analytics tracking, AI Studio configuration, and settings management. The chatbot leverages retrieval-augmented generation to answer questions about the portfolio owner, with configurable AI providers (OpenAI, Anthropic, Google Gemini). The project serves as both a professional showcase and a demonstration of full-stack development capabilities.
 
 3. TECHNOLOGIES
-This is a comprehensive portfolio platform consisting of a public-facing website and an administrative dashboard. The public site includes home, about, projects, skills, experience, education, services, blog, and contact sections. The admin dashboard enables content CRUD operations, message management, analytics tracking, AI Studio configuration, and settings management. The chatbot leverages retrieval-augmented generation to answer questions about the portfolio owner, with configurable AI providers (OpenAI, Anthropic, Google Gemini). The project serves as both a professional showcase and a demonstration of full-stack development capabilities.
+- Next.js 16, React 19, TypeScript, Tailwind CSS 4
+- Framer Motion, GSAP, Radix UI, Lucide React
+- Express 5, MongoDB, Mongoose, Zod
+- JWT, bcryptjs, CSRF, helmet
+- Cloudinary, Vitest, ESLint
 
 4. KEY FEATURES
 - AI Chatbot, RAG, Streaming
