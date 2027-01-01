@@ -112,9 +112,11 @@
   --radius-xl: var(--radius-xl);
   --radius-2xl: var(--radius-2xl);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-array-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-array-face), ui-sans-serif, system-ui, sans-serif;
+  --font-array: var(--font-array-face), ui-sans-serif, system-ui, sans-serif;
+  --font-array-wide: var(--font-array-wide-face), ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade-in: fade-in 200ms ease-out both;
   --animate-slide-up: slide-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
