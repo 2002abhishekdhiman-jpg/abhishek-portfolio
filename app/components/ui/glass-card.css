@@ -1,4 +1,5 @@
 .glass-slot{display:flex}
 .glass-card{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;
-  border-radius:10px;border:1px solid var(--border);color:var(--foreground);background:var(--surface)}
+  border-radius:10px;border:1px solid var(--border);color:var(--foreground);background:#000}
+.light .glass-card{background:#fff}
 .glass-content{position:relative;z-index:2;flex:1}

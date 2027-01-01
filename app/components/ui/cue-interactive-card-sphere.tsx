@@ -155,7 +155,7 @@ const logoMarkup = (o: Card, size: number) =>
 const cardMarkup = (o: Card) => {
   const label = escapeHtml(o.label);
   if (o.hero) {
-    return `<div class="csph-art">${logoMarkup(o, o.w * 0.4)}<span class="csph-label" style="font-size:${Math.max(
+    return `<div class="csph-art">${logoMarkup(o, o.w * 0.52)}<span class="csph-label" style="font-size:${Math.max(
       12,
       o.w * 0.072,
     )}px">${label}</span></div>`;
@@ -167,7 +167,7 @@ const cardMarkup = (o: Card) => {
           o.w * 0.085,
         )}px">${label}</span>`
       : "";
-  return `<div class="csph-art csph-art-small">${logoMarkup(o, o.w * 0.46)}${caption}</div>`;
+  return `<div class="csph-art csph-art-small">${logoMarkup(o, o.w * 0.58)}${caption}</div>`;
 };
 
 /** builds the same field every time (seeded); logos repeat as needed */
@@ -230,10 +230,10 @@ function buildCards(logos: CardSphereLogo[]): Card[] {
 }
 
 const CSS = `
-.csph{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;background:transparent;contain:strict;user-select:none;-webkit-user-select:none;outline:none;touch-action:pan-y;cursor:grab;font-family:var(--font-sans,Inter,system-ui,sans-serif);--csph-card:#1d1d1d;--csph-card-2:#242424;--csph-border:rgba(255,255,255,.09);--csph-fg:#f2f2f2;--csph-muted:#a1a1aa;--csph-shadow:rgba(0,0,0,.55)}
-.csph.light{--csph-card:#ffffff;--csph-card-2:#f4f4f5;--csph-border:#e4e4e7;--csph-fg:#18181b;--csph-muted:#71717a;--csph-shadow:rgba(24,24,27,.14)}
+.csph{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;background:transparent;contain:strict;user-select:none;-webkit-user-select:none;outline:none;touch-action:pan-y;cursor:grab;font-family:var(--font-sans,Inter,system-ui,sans-serif);--csph-card:transparent;--csph-card-2:transparent;--csph-border:rgba(255,255,255,.09);--csph-fg:#f2f2f2;--csph-muted:#a1a1aa;--csph-shadow:transparent}
+.csph.light{--csph-card:transparent;--csph-card-2:transparent;--csph-border:#e4e4e7;--csph-fg:#18181b;--csph-muted:#71717a;--csph-shadow:transparent}
 .csph.grabbing{cursor:grabbing}
-.csph-c{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;overflow:hidden;backface-visibility:hidden;box-sizing:border-box;background:var(--csph-card);border:1px solid var(--csph-border);box-shadow:0 14px 34px -18px var(--csph-shadow)}
+.csph-c{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;overflow:hidden;backface-visibility:hidden;box-sizing:border-box;background:var(--csph-card);border:none;box-shadow:0 14px 34px -18px var(--csph-shadow)}
 .csph-c.csph-c-2{background:var(--csph-card-2)}
 .csph-art{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:8%;box-sizing:border-box;text-align:center}
 .csph-art-small{gap:10%}
