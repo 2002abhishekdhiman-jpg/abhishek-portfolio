@@ -86,7 +86,9 @@ function ProjectForm({
     const next: Record<string, string> = {};
     if (!values.title.trim()) next.title = "Title is required.";
     if (!values.summary.trim()) next.summary = "Summary is required.";
+    if (values.summary.trim().length > 400) next.summary = "Summary must be 400 characters or fewer.";
     if (!values.description.trim()) next.description = "Description is required.";
+    if (values.description.trim().length > 400) next.description = "Description must be 400 characters or fewer.";
     if (!values.category.trim()) next.category = "Category is required.";
     if (values.slug.trim() && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.slug.trim())) {
       next.slug = "Use lowercase letters, numbers, and hyphens.";
@@ -186,10 +188,11 @@ function ProjectForm({
           />
         </Field>
         <div className="sm:col-span-2">
-          <Field label="Summary" htmlFor="project-summary" required error={errors.summary}>
+          <Field label="Summary" htmlFor="project-summary" required error={errors.summary} hint={`${values.summary.length}/400 characters`}>
             <Textarea
               id="project-summary"
               rows={2}
+              maxLength={400}
               value={values.summary}
               onChange={(event) => setValues((prev) => ({ ...prev, summary: event.target.value }))}
               disabled={saving}
@@ -198,10 +201,11 @@ function ProjectForm({
           </Field>
         </div>
         <div className="sm:col-span-2">
-          <Field label="Description" htmlFor="project-description" required error={errors.description}>
+          <Field label="Description" htmlFor="project-description" required error={errors.description} hint={`${values.description.length}/400 characters`}>
             <Textarea
               id="project-description"
               rows={5}
+              maxLength={400}
               value={values.description}
               onChange={(event) => setValues((prev) => ({ ...prev, description: event.target.value }))}
               disabled={saving}
