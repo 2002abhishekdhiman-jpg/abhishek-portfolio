@@ -34,7 +34,6 @@ export const adminProjectListQuerySchema = projectListQuerySchema.extend({
 });
 
 export const projectCreateSchema = z.object({
-  slug: slugSchema.optional(),
   title: z.string().trim().min(1).max(160),
   summary: z.string().trim().min(1).max(400),
   description: z.string().trim().min(1).max(10000),
@@ -52,7 +51,6 @@ export const projectCreateSchema = z.object({
 
 export const projectUpdateSchema = z
   .object({
-    slug: slugSchema.optional(),
     title: z.string().trim().min(1).max(160).optional(),
     summary: z.string().trim().min(1).max(400).optional(),
     description: z.string().trim().min(1).max(10000).optional(),

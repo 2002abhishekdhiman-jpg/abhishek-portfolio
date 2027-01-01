@@ -1,7 +1,6 @@
 import type { QueryFilter } from "mongoose";
 import { createCrudService } from "../../services/crud.service";
 import { findPaginated } from "../../services/repository";
-import { ApiError } from "../../utils/api-error";
 import { buildSearchFilter, buildSort } from "../../utils/query";
 import { ensureUniqueSlug, toSlug } from "../../utils/slug";
 import { ProjectModel, type Project } from "./model";
@@ -55,26 +54,12 @@ const baseCrud = createCrudService(ProjectModel, "Project");
 export const projectCrud = {
   ...baseCrud,
   async create(data: ProjectCreateInput, req?: Parameters<typeof baseCrud.create>[1]) {
-    if (data.slug) {
-      const duplicate = await ProjectModel.exists({ slug: data.slug });
-      if (duplicate) {
-        throw ApiError.conflict("A project with this slug already exists.");
-      }
-    }
-    const slug =
-      data.slug ??
-      (await ensureUniqueSlug(toSlug(data.title), async (candidate) =>
-        Boolean(await ProjectModel.exists({ slug: candidate })),
-      ));
+    const slug = await ensureUniqueSlug(toSlug(data.title), async (candidate) =>
+      Boolean(await ProjectModel.exists({ slug: candidate })),
+    );
     return baseCrud.create({ ...data, slug }, req);
   },
   async update(id: string, data: ProjectUpdateInput, req?: Parameters<typeof baseCrud.update>[2]) {
-    if (data.slug) {
-      const duplicate = await ProjectModel.exists({ slug: data.slug, _id: { $ne: id } });
-      if (duplicate) {
-        throw ApiError.conflict("A project with this slug already exists.");
-      }
-    }
     return baseCrud.update(id, { ...data }, req);
   },
 };

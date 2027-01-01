@@ -57,7 +57,6 @@ function ProjectForm({
 }) {
   const [values, setValues] = useState({
     title: initial?.title ?? "",
-    slug: initial?.slug ?? "",
     summary: initial?.summary ?? "",
     description: initial?.description ?? "",
     category: initial?.category ?? "",
@@ -90,9 +89,6 @@ function ProjectForm({
     if (!values.description.trim()) next.description = "Description is required.";
     if (values.description.trim().length > 400) next.description = "Description must be 400 characters or fewer.";
     if (!values.category.trim()) next.category = "Category is required.";
-    if (values.slug.trim() && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.slug.trim())) {
-      next.slug = "Use lowercase letters, numbers, and hyphens.";
-    }
     if (values.githubUrl.trim() && !URL_PATTERN.test(values.githubUrl.trim())) {
       next.githubUrl = "Use a valid http(s) URL.";
     }
@@ -126,8 +122,6 @@ function ProjectForm({
         githubUrl: values.githubUrl.trim(),
         liveUrl: values.liveUrl.trim(),
       };
-      if (values.slug.trim()) payload.slug = values.slug.trim();
-
       if (initial) {
         await adminApi(`/admin/projects/${initial._id}`, { method: "PATCH", body: payload });
         toast.success("Project updated.");
@@ -153,16 +147,6 @@ function ProjectForm({
             onChange={(event) => setValues((prev) => ({ ...prev, title: event.target.value }))}
             disabled={saving}
             aria-invalid={Boolean(errors.title)}
-          />
-        </Field>
-        <Field label="Slug" htmlFor="project-slug" error={errors.slug} hint="Optional. Leave empty to auto-generate from the title.">
-          <Input
-            id="project-slug"
-            value={values.slug}
-            onChange={(event) => setValues((prev) => ({ ...prev, slug: event.target.value }))}
-            placeholder="my-project"
-            disabled={saving}
-            aria-invalid={Boolean(errors.slug)}
           />
         </Field>
         <Field label="Category" htmlFor="project-category" required error={errors.category}>
@@ -489,10 +473,17 @@ export function ProjectsManager() {
           </Button>
           <Button type="button" variant="outline" size="sm" asChild disabled={!row.published}>
             {row.published ? (
-              <a href={`/projects/${row.slug}`} target="_blank" rel="noreferrer">
-                <ExternalLink aria-hidden="true" />
-                View
-              </a>
+              row.liveUrl ? (
+                <a href={row.liveUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink aria-hidden="true" />
+                  View
+                </a>
+              ) : (
+                <a href={`/projects/${row.slug}`} target="_blank" rel="noreferrer">
+                  <ExternalLink aria-hidden="true" />
+                  View
+                </a>
+              )
             ) : (
               <span>
                 <ExternalLink aria-hidden="true" />
