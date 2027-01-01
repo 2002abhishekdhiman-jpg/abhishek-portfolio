@@ -153,7 +153,7 @@ function ProjectForm({
             aria-invalid={Boolean(errors.title)}
           />
         </Field>
-        <Field label="Slug" htmlFor="project-slug" error={errors.slug} hint="Leave empty to generate from the title.">
+        <Field label="Slug" htmlFor="project-slug" error={errors.slug} hint="Optional. Leave empty to auto-generate from the title.">
           <Input
             id="project-slug"
             value={values.slug}

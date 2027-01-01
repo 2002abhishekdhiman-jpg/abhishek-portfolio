@@ -54,10 +54,11 @@ function envelopeError(
     "error" in body &&
     typeof (body as { error?: { message?: unknown } }).error?.message === "string"
   ) {
-    const error = (body as { error: { message: string; code?: string } }).error;
+    const error = (body as { error: { message: string; code?: string; details?: { path?: string; message: string }[] } }).error;
     return new ApiClientError(error.message, {
       status,
       code: error.code,
+      details: error.details,
     });
   }
   return new ApiClientError(fallback, { status });

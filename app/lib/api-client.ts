@@ -25,12 +25,14 @@ export type ApiEnvelope<T> = ApiSuccessBody<T> | ApiErrorBody;
 export class ApiClientError extends Error {
   readonly status?: number;
   readonly code: string;
+  readonly details?: { path?: string; message: string }[];
 
-  constructor(message: string, options: { status?: number; code?: string } = {}) {
+  constructor(message: string, options: { status?: number; code?: string; details?: { path?: string; message: string }[] } = {}) {
     super(message);
     this.name = "ApiClientError";
     this.status = options.status;
     this.code = options.code ?? "API_ERROR";
+    this.details = options.details;
   }
 }
 

@@ -18,6 +18,12 @@ export function adminErrorMessage(
   fallback = "Something went wrong. Please try again.",
 ): string {
   if (error instanceof ApiClientError) {
+    if (error.details && error.details.length > 0) {
+      const detailMessages = error.details
+        .map((d) => (d.path ? `${d.path}: ${d.message}` : d.message))
+        .join("; ");
+      return `${error.message} (${detailMessages})`;
+    }
     return error.message;
   }
   if (error instanceof Error && error.message) {

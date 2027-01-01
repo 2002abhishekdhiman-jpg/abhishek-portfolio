@@ -116,6 +116,7 @@ export type Service = {
   description: string;
   features: string[];
   icon: ServiceIconName;
+  imageUrl?: string;
 };
 
 export type BlogBlock =

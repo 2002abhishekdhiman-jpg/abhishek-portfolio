@@ -61,6 +61,16 @@ async function ServicesContent() {
             </p>
           </div>
 
+          {service.imageUrl && (
+            <div className="mt-4 rounded-lg border border-border bg-secondary/40 overflow-hidden">
+              <img
+                src={service.imageUrl}
+                alt={`${service.title} image`}
+                className="h-48 w-full object-cover"
+              />
+            </div>
+          )}
+
           <ul className="flex flex-col gap-2" aria-label={`${service.title} features`}>
             {service.features.map((feature) => (
               <li

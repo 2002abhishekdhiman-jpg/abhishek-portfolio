@@ -93,6 +93,7 @@ type ApiService = {
   description: string;
   features?: string[];
   icon?: string;
+  imageUrl?: string;
 };
 
 type ApiPost = {
@@ -290,6 +291,7 @@ function mapService(item: ApiService): Service {
     description: item.description,
     features: item.features ?? [],
     icon: mapServiceIcon(item.icon),
+    imageUrl: item.imageUrl || undefined,
   };
 }
 
