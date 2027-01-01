@@ -1,6 +1,7 @@
 import type { QueryFilter } from "mongoose";
 import { createCrudService } from "../../services/crud.service";
 import { findPaginated } from "../../services/repository";
+import { ApiError } from "../../utils/api-error";
 import { buildSearchFilter, buildSort } from "../../utils/query";
 import { ensureUniqueSlug, toSlug } from "../../utils/slug";
 import { ProjectModel, type Project } from "./model";

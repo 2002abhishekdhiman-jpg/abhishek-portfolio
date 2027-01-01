@@ -35,7 +35,7 @@ export function ServicesPreview({ services }: { services: Service[] }) {
             />
           </GlassCard>
         ) : (
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.slice(0, 3).map((service) => (
             <GlassCard
               key={service.slug}

@@ -378,7 +378,8 @@ export const apiPortfolioService: PortfolioService = {
       if (error instanceof ApiClientError && error.status === 404) {
         return null;
       }
-      return null;
+      // Do not turn a server or network error into "Page not found".
+      throw error;
     }
   },
 

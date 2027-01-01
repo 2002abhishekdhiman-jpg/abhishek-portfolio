@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { ArrowLeft, CheckCircle2, Code2, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProjectGallery } from "@/features/projects/project-gallery";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { GlossySliderButton } from "@/components/ui/glossy-slider-button";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Container } from "@/components/ui/container";
+import { ContentSkeleton } from "@/components/layout/content-skeleton";
 import { Separator } from "@/components/ui/separator";
-import { ApiClientError } from "@/lib/api-client";
 import { portfolioService } from "@/services";
 import { ProjectStructuredData } from "@/components/structured-data";
 import { getSiteUrl } from "@/lib/site-url";
@@ -56,20 +57,27 @@ export async function generateMetadata({
   }
 }
 
-export default async function ProjectDetailPage({
+export default function ProjectDetailPage({
   params,
 }: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
+  return (
+    <Suspense
+      fallback={
+        <Container className="py-14 lg:py-20">
+          <ContentSkeleton cards={2} />
+        </Container>
+      }
+    >
+      <ProjectDetail params={params} />
+    </Suspense>
+  );
+}
 
-  let project;
-  try {
-    project = await portfolioService.getProjectBySlug(slug);
-  } catch (error) {
-    if (error instanceof ApiClientError) {
-      throw error;
-    }
-    throw error;
-  }
+type ProjectParams = PageProps<"/projects/[slug]">["params"];
+
+async function ProjectDetail({ params }: { params: ProjectParams }) {
+  const { slug } = await params;
+  const project = await portfolioService.getProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -190,18 +198,16 @@ export default async function ProjectDetailPage({
                       </GlossySliderButton>
                     ) : null}
                     {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "md",
-                        })}
-                      >
-                        <Code2 aria-hidden="true" className="size-4" />
-                        Source code
-                      </a>
+                      <Button asChild variant="outline" size="md">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Code2 aria-hidden="true" className="size-4" />
+                          Source code
+                        </a>
+                      </Button>
                     ) : null}
                   </div>
                 ) : (
